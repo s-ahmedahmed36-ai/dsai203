@@ -184,6 +184,51 @@
 
 مفيش رقم بيتقال قبل ما يتحسب على الشاشة. ومفيش مثال جديد مخترع — كل الأرقام من المحاضرة.
 
+
+---
+
+## English on screen — سطر واحد لكل مشهد (مش بيتقال، بيتكتب على الشاشة)
+
+الدبلجة مصرية، والمصطلح بيتقال إنجليزي. والسطر اللي تحت ده هو الجملة اللي هو هيكتبها في الامتحان — بتظهر على الشاشة في المشهد، وما بتتقريش بصوت.
+
+| المشهد | السطر الإنجليزي على الشاشة |
+|---|---|
+| ١. العمارة | **Five samples with three features each cannot be visualised directly.** |
+| ٢. لوحة الأسعار | **The covariance matrix is symmetric: the diagonal holds the variance of each feature, the off-diagonals the covariances.** |
+| ٣. المحدد | **The eigenvalues of the covariance matrix are 0.8, 1.447 and 0.553.** (scaled roots 4, 7.236, 2.764 divided by 5) |
+| ٤. الخناقة | **Principal components are ordered by eigenvalue in descending order: 1.447, 0.8, 0.553.** |
+| ٥. متجه الاتجاه الأول | **For the scaled λ = 4 the eigenvector is (1, 0, 0).** |
+| ٦. التطبيع | **Every eigenvector is normalised to unit length: (0, 0.526, 0.851) and (0, 0.851, −0.526).** |
+| ٧. المصفوفة | **The modal matrix T stacks the normalised eigenvectors as columns, ordered by descending eigenvalue.** |
+| ٨. التحويل | **The new vectors are y = Tᵗ (x − x̄); the components are uncorrelated.** |
+| ٩. الاقتطاع | **Truncating the third component loses 19.7% of the variance and keeps 80.3%.** |
+| ١٠. المثال التاني | **For the 4-sample, 2-feature example the covariance matrix has eigenvalues λ = 0 and λ = 20.** |
+| ١١. النسبة | **Truncating the component with λ = 0 loses 0% of the information; the retained component holds 100%.** |
+| ١٢. الخلاصة | **PCA rotates the axes to uncorrelated components, then discards the component with the smallest eigenvalue.** |
+
+قاعدة الشاشة: السطر الإنجليزي بيظهر في آخر ثانيتين من المشهد، بعد ما الرقم يثبت. مفيش سطر إنجليزي بيتقال بصوت.
+
+---
+
+## كلمات بتتقال إنجليزي جوّه الحوار (بدون تغيير الترقيم)
+
+لو بتسجّل من النسخة اللي فوق، بدّل الكلمات دي بالإنجليزي وهي بتتقال:
+
+| السطر | بدل ما تقول | قول |
+|---|---|---|
+| ١٣ | المحدد | the determinant |
+| ١٤، ٣٢ | عمارة التغاير / المصفوفة | the covariance matrix |
+| ٢٠–٢٢، ٢٥ | لامدا | lambda |
+| ٢٥–٢٦ | القيم | the eigenvalues |
+| ٤٤، ٥٧ | متجه | eigenvector |
+| ٩ | مطبّع | normalised |
+| ٥٩ | العمود التاني في المصفوفة | the second column of T |
+| ٧٣–٧٤ | المفقود / المحفوظ | the lost variance / the retained variance |
+| ٧٩–٨٦ | بشيل | I truncate |
+| ١٠٧ | زيد وزينة وشبح | Z1, Z2 and the truncated component |
+
+الباقي (أرقام، أسماء، أفعال) يفضل مصري زي ما هو.
+
 ---
 
 ## تقدير صريح
