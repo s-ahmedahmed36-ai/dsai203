@@ -958,3 +958,21 @@ details.qa .qnum { font-family: var(--mono); font-size: 12px; color: var(--accen
 .qa-label { font-size: 11.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .04em; }
 .qa-a p { margin: .3rem 0 0; color: #2a2a24; line-height: 1.9; }
 .slide-src { font-size: 11.5px; color: var(--muted-2); margin: -.5rem 0 .8rem; font-family: var(--mono); }
+
+/* ---------- exam-shaped questions ---------- */
+.q-block { margin-bottom: 1.8rem; }
+.q-sub { margin: 1.4rem 0 .3rem; font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.q-hint { margin: 0 0 .8rem; font-size: 13px; color: var(--muted); }
+ol.opts { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .3rem; }
+ol.opts .opt { padding: .35rem .6rem; border: 1px solid var(--line-soft); border-radius: 8px; font-size: 14.5px; line-height: 1.7; }
+ol.opts .opt b { font-family: var(--mono); font-size: 12px; color: var(--muted-2); margin-inline-end: .5rem; }
+ol.opts .opt.right { border-color: #b9d3bb; background: #f2f8f2; }
+ol.opts .opt.right b { color: #256b32; }
+.qa-a p.why { color: var(--muted); font-size: 14px; }
+.design-q { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 1.1rem 1.2rem; margin-bottom: 1rem; }
+.design-head { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.design-head h3 { margin: 0; font-size: 1.05rem; line-height: 1.6; }
+.design-head .marks { font-family: var(--mono); font-size: 11.5px; color: var(--accent-ink); background: var(--emerald-soft); border-radius: 6px; padding: .1rem .5rem; }
+.design-q > p { margin: .6rem 0; color: #2a2a24; }
+ol.design-parts { margin: .5rem 0 1rem; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
+ol.design-parts li { line-height: 1.85; color: #2a2a24; }

@@ -121,18 +121,64 @@ function renderSlide(s) {
 
 function questionsHTML(q) {
   if (!q || !q.questions || !q.questions.length) return "";
-  const items = q.questions.map((item, i) => `
-    <details class="qa">
-      <summary><span class="qnum">${num(i + 1)}</span>${prose(item.q)}</summary>
-      <div class="qa-a"><span class="qa-label">الإجابة</span><p>${prose(item.a)}</p></div>
-    </details>`).join("");
+  let n = 0;
+  const groups = { mcq: [], blank: [], design: [], open: [] };
+  q.questions.forEach((item) => {
+    const t = item.type || "open";
+    (groups[t] || groups.open).push(item);
+  });
+
+  const mcqHTML = groups.mcq.map((it) => {
+    n++;
+    const opts = (it.options || []).map((o, i) =>
+      `<li class="opt${String.fromCharCode(65 + i) === it.answer ? " right" : ""}"><b>${String.fromCharCode(65 + i)}</b> ${prose(o)}</li>`).join("");
+    return `<details class="qa qa-mcq">
+      <summary><span class="qnum">${num(n)}</span>${prose(it.q)}</summary>
+      <ol class="opts">${opts}</ol>
+      <div class="qa-a"><span class="qa-label">الإجابة ${esc(it.answer || "")}${it.why ? " — ليه" : ""}</span>${it.why ? `<p>${prose(it.why)}</p>` : ""}</div>
+    </details>`;
+  }).join("");
+
+  const blankHTML = groups.blank.map((it) => {
+    n++;
+    return `<details class="qa qa-blank">
+      <summary><span class="qnum">${num(n)}</span>${prose(it.q)}</summary>
+      <div class="qa-a"><span class="qa-label">الإجابة</span><p>${prose(it.a)}</p>${it.why ? `<p class="why">${prose(it.why)}</p>` : ""}</div>
+    </details>`;
+  }).join("");
+
+  const designHTML = groups.design.map((it) => {
+    n++;
+    return `<div class="design-q">
+      <div class="design-head"><span class="qnum">${num(n)}</span><h3>${prose(it.q)}</h3>${it.marks ? `<span class="marks">${esc(it.marks)}</span>` : ""}</div>
+      ${it.prompt ? `<p>${prose(it.prompt)}</p>` : ""}
+      ${(it.parts || []).length ? `<ol class="design-parts">${it.parts.map((p2) => `<li>${prose(p2)}</li>`).join("")}</ol>` : ""}
+      <details class="qa"><summary><span class="qnum">نموذج</span>الإجابة النموذجية</summary>
+        <div class="qa-a">${(it.model || []).map((m) => `<p>${prose(m)}</p>`).join("")}</div>
+      </details>
+    </div>`;
+  }).join("");
+
+  const openHTML = groups.open.map((it) => {
+    n++;
+    return `<details class="qa">
+      <summary><span class="qnum">${num(n)}</span>${prose(it.q)}</summary>
+      <div class="qa-a"><span class="qa-label">الإجابة</span><p>${prose(it.a)}</p></div>
+    </details>`;
+  }).join("");
+
+  const block = (title, body, hint) => body ? `<div class="q-block"><h3 class="q-sub">${title}</h3>${hint ? `<p class="q-hint">${hint}</p>` : ""}${body}</div>` : "";
+
   return `<section class="questions" id="questions">
     <div class="q-head">
       <span class="kicker">اختبر نفسك</span>
       <h2>أسئلة المحاضرة والإجابات</h2>
       <p>${prose(q.intro || "")}</p>
     </div>
-    ${items}
+    ${block("اختيار من متعدد", mcqHTML, "زي أسئلة بنك الأسئلة: أربع اختيارات وإجابة واحدة.")}
+    ${block("أكمل الفراغ", blankHTML, "زي أسئلة الامتحان النصية.")}
+    ${block("سؤال التصميم", designHTML, "زي سؤال الداشبورد في الامتحان: تصميم بأجزاء وإجابة نموذجية.")}
+    ${block("أسئلة مفتوحة", openHTML, "")}
   </section>`;
 }
 

@@ -86,6 +86,10 @@
   .qa { margin: 0 0 2.5mm; page-break-inside: avoid; }
   .qa .qq { margin: 0 0 .8mm; font-weight: 600; }
   .qa .qa-a { margin: 0; color: #2c333d; }
+  ol.opts { list-style: none; margin: 1mm 0; padding: 0; }
+  ol.opts li { font-size: 10pt; margin-bottom: .6mm; }
+  ol.opts li.right { font-weight: 600; }
+  ol.opts li b { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; margin-inline-end: 2mm; }
   .doc-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #d8dde5; font-size: 8.5pt; color: #7a828e; }
 </style>
 </head>
@@ -199,7 +203,23 @@ function doc(course, d, q) {
       <div class="part-range">أسئلة</div>
       <h2 class="part-title">أسئلة المحاضرة والإجابات</h2>
       <p class="part-sum">${P(q.intro || "")}</p>
-      ${q.questions.map((it, i) => `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p><p class="qa-a"><b>الإجابة:</b> ${P(it.a)}</p></div>`).join("")}
+      ${q.questions.map((it, i) => {
+        if (it.type === "mcq") {
+          return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p>
+            <ol class="opts">${(it.options || []).map((o, k) => `<li class="${String.fromCharCode(65 + k) === it.answer ? "right" : ""}"><b>${String.fromCharCode(65 + k)}</b> ${P(o)}</li>`).join("")}</ol>
+            <p class="qa-a"><b>الإجابة ${esc(it.answer || "")}:</b> ${P(it.why || "")}</p></div>`;
+        }
+        if (it.type === "blank") {
+          return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p><p class="qa-a"><b>الإجابة:</b> ${P(it.a)}</p></div>`;
+        }
+        if (it.type === "design") {
+          return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)} ${it.marks ? "[" + P(it.marks) + "]" : ""}</p>
+            ${it.prompt ? `<p>${P(it.prompt)}</p>` : ""}
+            ${(it.parts || []).length ? `<ol class="opts">${it.parts.map((x) => `<li>${P(x)}</li>`).join("")}</ol>` : ""}
+            <p class="qa-a"><b>الإجابة النموذجية:</b> ${(it.model || []).map((m) => P(m)).join(" ")}</p></div>`;
+        }
+        return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p><p class="qa-a"><b>الإجابة:</b> ${P(it.a)}</p></div>`;
+      }).join("")}
     </section>` : "";
   return cover + parts + qsec + `<div class="doc-foot">${esc(course.code)} — ${esc(d.title_ar)} · شرح مبني على شرائح المحاضرة · ${esc(course.institution)}</div>`;
 }
