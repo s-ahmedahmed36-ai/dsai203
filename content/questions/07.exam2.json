@@ -1,0 +1,28 @@
+{
+  "id": "07.exam2",
+  "intro": "الجزء الثاني: إكمال فراغ على المفاهيم والخطوات (بنفس شكل سؤال الـ ٥ درجات في الميدتيرم).",
+  "questions": [
+    {"type":"blank","q":"Variance measures the statistical ……… of values around the mean.","a":"dispersion","why":"شريحة ٦: مقياس تشتت القيم حول القيمة المتوقعة."},
+    {"type":"blank","q":"The range of covariance is from ……… to +∞.","a":"−∞","why":"شريحة ٦: Range (−∞ to +∞)."},
+    {"type":"blank","q":"The range of the correlation coefficient is from −1 to ……… .","a":"+1","why":"شريحة ٦: Range (−1 to +1)."},
+    {"type":"blank","q":"The correlation coefficient equals the covariance divided by the product of the two ……… .","a":"standard deviations (σx · σy)","why":"شريحة ١١: r = cov/(σx σy)."},
+    {"type":"blank","q":"If all variables are uncorrelated, the covariance matrix becomes ……… .","a":"diagonal","why":"شريحة ١٠: التغاير بين كل زوج = 0 فتكون قطرية."},
+    {"type":"blank","q":"The covariance matrix is always ……… because Cov(x1,x2) = Cov(x2,x1).","a":"symmetric","why":"شريحة ١٠: The Covariance matrix is Symmetric."},
+    {"type":"blank","q":"When the axes are rotated, we get different ……… for the same data points.","a":"values of vectors (coordinates)","why":"شريحة ١٢: different values of vectors for the same data points."},
+    {"type":"blank","q":"In PCA we truncate the ……… coordinates of the samples on the red axis.","a":"second","why":"شريحة ١٤: We Truncate the second Coordinates."},
+    {"type":"blank","q":"Axis Z1 is the ……… axis in PCA.","a":"principal","why":"شريحة ١٧: Axis Z1 is the PRINCIPAL axis."},
+    {"type":"blank","q":"Perfectly correlated data gives ……… error when reducing the vector length.","a":"no","why":"شريحة ١٨: Perfect Correlated Data → No Error."},
+    {"type":"blank","q":"Uncorrelated data means no ……… dependency between the two variables.","a":"linear","why":"شريحة ١١: Uncorrelated = no linear dependency."},
+    {"type":"blank","q":"Step 1 of PCA is to get the ……… vector.","a":"mean","why":"شريحة ١٩: [1] Get Mean vector X̄."},
+    {"type":"blank","q":"Step 2 is to calculate the ……… vectors by subtracting the mean.","a":"zero-mean","why":"شريحة ١٩: Calculate Zero-Means Vectors (Xi − X̄)."},
+    {"type":"blank","q":"Step 3 of PCA is calculating the ……… matrix.","a":"covariance","why":"شريحة ١٩: [3] Calculate Covariance Matrix."},
+    {"type":"blank","q":"Step 4 is getting the ……… λi of the covariance matrix.","a":"eigenvalues","why":"شريحة ١٩: [4] Get Eigenvalues λi."},
+    {"type":"blank","q":"Step 6 normalizes the eigenvectors so that the vector length equals ……… .","a":"1","why":"شريحة ١٩ و٢٥: التطبيع لحد طول = 1."},
+    {"type":"blank","q":"The modal matrix T is built by stacking the normalized eigenvectors ordered by λi in ……… order.","a":"descending","why":"شريحة ١٩: ordered by λi in Descending order."},
+    {"type":"blank","q":"The new data vectors are computed as yi = Tᵗ (xi − ………).","a":"x̄ (the mean)","why":"شريحة ١٩: yi = Tᵗ(xi − x̄)."},
+    {"type":"blank","q":"Step 10 truncates the new vectors based on the ……… values.","a":"λ (eigenvalue)","why":"شريحة ١٩: Truncate based on λ values."},
+    {"type":"blank","q":"In PCA example 2, the eigenvalues are λ1 = 0 and λ2 = ……… .","a":"20","why":"شريحة ٣٢: λ(λ − 20) = 0 ⟹ λ1 = 0، λ2 = 20."},
+    {"type":"blank","q":"In PCA example 2, the percentage of information lost is ……… % .","a":"0","why":"شريحة ٣٦: Lost information % = λ1/(λ1+λ2) = 0/20 = 0%."},
+    {"type":"blank","q":"In PCA example 1, the eigenvalues of the covariance matrix after dividing by 5 are 0.8, 1.447 and ……… .","a":"0.553","why":"شريحة ٢١: λ = (10 ± √20)/2 = 7.236 و2.764، وبالقسمة على 5: 1.447 و0.553."}
+  ]
+}
