@@ -1,0 +1,218 @@
+{
+  "id": "p6",
+  "title_ar": "الكود: داشبورد تفاعلي بـ Dash",
+  "range": "٤٥–٥٨",
+  "summary_ar": "آخر جزء: الكود اللي بيبني التفاعل. مثال واحد كامل بـ dropdown وradio وcallback بيبدّل بين جدول وشارت، ومثال تاني بـ checkbox وتغيير ألوان الواجهة.",
+  "slides": [
+    {
+      "n": 45,
+      "title_ar": "Sample Codes: Plotly وDash",
+      "blocks": [
+        { "type": "text", "text": "الجزء ده بيعرض كود تطبيقات تفاعلية كاملة بـ Plotly وDash، بنفس منطق الداشبورد اللي اتصمم في المحاضرة." }
+      ]
+    },
+    {
+      "n": 46,
+      "title_ar": "[1] داشبورد تفاعلي: Radio Buttons وDrop Boxes",
+      "blocks": [
+        { "type": "explain",
+          "what": "المثال الأول: داشبورد فيه قائمة منسدلة تختار منها عمود (Age أو Salary)، وradio يختار طريقة العرض (Table أو Chart).",
+          "why": "لأنه بيطبّق نفس قواعد المحاضرة: قائمة للاختيارات، وradio لخيارين، والنتيجة بتتغير فورًا.",
+          "example": "تختار Salary + Chart → يظهر بار شارت للراتب." },
+        { "type": "term", "t": "dcc.Dropdown", "d": "قائمة منسدلة في Dash: بتاخد options (label وvalue) وvalue للاختيار الافتراضي." }
+      ]
+    },
+    {
+      "n": 47,
+      "title_ar": "عرض Age كجدول",
+      "blocks": [
+        { "type": "explain",
+          "what": "صورة للتطبيق: عمود Age معروض كجدول.",
+          "why": "لأن الجدول هنا بيدّي القيمة الدقيقة لكل شخص.",
+          "example": "اختيار Age + Table." }
+      ]
+    },
+    {
+      "n": 48,
+      "title_ar": "عرض Age كبار شارت",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس العمود معروض كبار شارت.",
+          "why": "لأن نفس البيانات بتتقرا أسرع في الشكل لما يكون السؤال مقارنة.",
+          "example": "اختيار Age + Chart." }
+      ]
+    },
+    {
+      "n": 49,
+      "title_ar": "عرض Salary كبار شارت",
+      "blocks": [
+        { "type": "explain",
+          "what": "العمود التاني (Salary) كبار شارت.",
+          "why": "لأن تغيير الاختيار في القائمة بيغيّر البيانات والرسم مع بعض.",
+          "example": "نفس الشكل، عمود مختلف." }
+      ]
+    },
+    {
+      "n": 50,
+      "title_ar": "عرض Salary كجدول",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس العمود كجدول.",
+          "why": "لأن التبديل بين جدول وشارت هو نفسه السؤال اللي في المحاضرة التانية: قيمة بالظبط ولا صورة سريعة؟",
+          "example": "نفس الأربعة اختيارات = ٤ حالات عرض." }
+      ]
+    },
+    {
+      "n": 51,
+      "title_ar": "Sample Code 1: التخطيط",
+      "blocks": [
+        { "type": "explain",
+          "what": "كود الـ layout: بيانات صغيرة (اسم، سن، راتب)، وقائمة منسدلة للعمود، وradio لطريقة العرض، وجدول وشارت فاضيين مستنيين الـ callback.",
+          "why": "لأن الـ id هو اللي بيربط المكوّنات بالـ callback — من غيره مفيش تفاعل.",
+          "example": "dcc.Dropdown(id='data-selector', options=[...], value='Age') وdcc.RadioItems(id='data-presentation', value='Table')." },
+        { "type": "code", "lines": [
+          "from dash import Dash, html, dash_table, dcc, callback, Output, Input",
+          "import pandas as pd",
+          "import plotly.express as px",
+          "",
+          "app = Dash(__name__)",
+          "",
+          "data = pd.DataFrame({",
+          "    'Name': ['John', 'Alice', 'Bob', 'Carol'],",
+          "    'Age': [28, 24, 32, 29],",
+          "    'Salary': [60000, 55000, 70000, 62000]})",
+          "",
+          "app.layout = html.Div([",
+          "    html.H1('Interactive Dash Dashboard'),",
+          "    dcc.Dropdown(id='data-selector',",
+          "                 options=[{'label': 'Age', 'value': 'Age'}, {'label': 'Salary', 'value': 'Salary'}],",
+          "                 value='Age'),",
+          "    dcc.RadioItems(id='data-presentation',",
+          "                   options=[{'label': 'Table', 'value': 'Table'}, {'label': 'Chart', 'value': 'Chart'}],",
+          "                   value='Table', labelStyle={'display': 'block'}),",
+          "    dash_table.DataTable(id='data-table'),",
+          "    dcc.Graph(id='data-chart')])"
+        ] },
+        { "type": "term", "t": "id", "d": "معرّف المكوّن: الاسم اللي الـ callback بيستخدمه عشان يقرا قيمته أو يحدّثه." }
+      ]
+    },
+    {
+      "n": 52,
+      "title_ar": "Sample Code 2: الـ Callback",
+      "blocks": [
+        { "type": "explain",
+          "what": "دالة update_data بتستقبل العمود المختار وطريقة العرض: بترتّب البيانات على العمود، ولو العرض Table بترجّع صفوف الجدول وشارت فاضي، ولو Chart بترجّع جدول فاضي وشارت بار.",
+          "why": "لأن الـ callback بيرجّع Outputs متعددة في نفس الوقت — وده اللي بيسمح بتبديل العرض.",
+          "example": "return sorted_data.to_dict('records'), {'data': [], 'layout': {}} — الجدول مليان والشارت فاضي.",
+          "trap": "الـ Outputs لازم ترجع بنفس ترتيب تعريفها، وإلا Dash بيرفض." },
+        { "type": "code", "lines": [
+          "@app.callback(",
+          "    [Output('data-table', 'data'), Output('data-chart', 'figure')],",
+          "    [Input('data-selector', 'value'), Input('data-presentation', 'value')])",
+          "def update_data(selected_data, presentation_mode):",
+          "    sorted_data = data.sort_values(by=selected_data)",
+          "",
+          "    if presentation_mode == 'Table':",
+          "        return sorted_data.to_dict('records'), {'data': [], 'layout': {}}",
+          "",
+          "    elif presentation_mode == 'Chart':",
+          "        fig = px.bar(sorted_data, x='Name', y=selected_data,",
+          "                     title=f'{selected_data} by Name')",
+          "        return [], fig",
+          "",
+          "app.run_server(port=8070)"
+        ] },
+        { "type": "term", "t": "Multiple outputs", "d": "أكتر من مخرج: callback واحد بيحدّث أكتر من مكوّن مرة واحدة." }
+      ]
+    },
+    {
+      "n": 53,
+      "title_ar": "[2] داشبورد تفاعلي: Check Boxes وتغيير الألوان",
+      "blocks": [
+        { "type": "explain",
+          "what": "المثال التاني: checkbox وبارات ملوّنة، وتغيير ألوان الواجهة نفسها (خلفية ونص).",
+          "why": "لأن الألوان في Dash مش بس في الشارت — الواجهة كلها ليها colors dict.",
+          "example": "خلفية #111111 ونص #7FDBFF." },
+        { "type": "term", "t": "Checkbox", "d": "مربع اختيار: بيسمح باختيار أكتر من عنصر (أو تشغيل/إطفاء)." }
+      ]
+    },
+    {
+      "n": 54,
+      "title_ar": "عرض قيم San Francisco",
+      "blocks": [
+        { "type": "explain",
+          "what": "صورة للتطبيق بيعرض قيم San Francisco (سلسلة SF).",
+          "why": "لأن كل سلسلة في الشارت ليها name وبتظهر لما تتختار.",
+          "example": "{'x': [1,2,3], 'y': [4,1,2], 'type': 'bar', 'name': 'SF'}." }
+      ]
+    },
+    {
+      "n": 55,
+      "title_ar": "عرض قيم Montreal",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس التطبيق بيعرض قيم Montreal.",
+          "why": "لأن مقارنة مدينتين في نفس الشارت بتحتاج سلسلتين.",
+          "example": "{'x': [1,2,3], 'y': [2,4,5], 'type': 'bar', 'name': 'Montréal'}." }
+      ]
+    },
+    {
+      "n": 56,
+      "title_ar": "Montreal مرة تانية",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريحة بتكمل نفس العرض.",
+          "why": "لأن الشرايح دي صور للنتيجة قبل الكود.",
+          "example": "نفس الشارت ببيانات مختلفة." }
+      ]
+    },
+    {
+      "n": 57,
+      "title_ar": "الكود: ألوان الواجهة والشارت",
+      "blocks": [
+        { "type": "explain",
+          "what": "كود بيحدد colors dict (خلفية ونص)، ويستخدمه في خلفية الصفحة والنص وخلفية الشارت (plot_bgcolor وpaper_bgcolor) ولون الخط.",
+          "why": "لأن تنسيق الواجهة في Dash بيتم بـ style dicts جوه العناصر، مش بملف CSS.",
+          "example": "style={'backgroundColor': colors['background']} على html.Div." },
+        { "type": "code", "lines": [
+          "from dash import Dash, html, dash_table, dcc, callback, Output, Input",
+          "import pandas as pd",
+          "import plotly.express as px",
+          "",
+          "app = Dash(__name__)",
+          "",
+          "colors = {'background': '#111111', 'text': '#7FDBFF'}",
+          "",
+          "app.layout = html.Div(",
+          "    style={'backgroundColor': colors['background']},",
+          "    children=[",
+          "        html.H1(children='Hello Dash',",
+          "                style={'textAlign': 'center', 'color': colors['text']}),",
+          "        html.Div(children='Dash: A web application framework for Python.',",
+          "                 style={'textAlign': 'center', 'color': colors['text']}),",
+          "        dcc.Graph(id='Graph1', figure={",
+          "            'data': [",
+          "                {'x': [1, 2, 3], 'y': [4, 1, 2], 'type': 'bar', 'name': 'SF'},",
+          "                {'x': [1, 2, 3], 'y': [2, 4, 5], 'type': 'bar', 'name': 'Montréal'}],",
+          "            'layout': {",
+          "                'plot_bgcolor': colors['background'],",
+          "                'paper_bgcolor': colors['background'],",
+          "                'font': {'color': colors['text']}}})])"
+        ] },
+        { "type": "term", "t": "plot_bgcolor", "d": "لون خلفية منطقة الرسم. وpaper_bgcolor لون خلفية الشارت كله." }
+      ]
+    },
+    {
+      "n": 58,
+      "title_ar": "خلاصة المحاضرة",
+      "blocks": [
+        { "type": "explain",
+          "what": "المحاضرة قفلت على تلات أمثلة داشبورد كاملة: زيادة الأجور (what-if)، تقييم المقررات (تحليل)، والكود اللي بيبني التفاعل.",
+          "why": "لأن نفس الدورة بتتكرر: مستخدم وأسئلة → رسومات مناسبة → تخطيط → تفاعل → كود.",
+          "example": "من وصف شركة، لقائمة أسئلة، لسلايدرز وشارتات، لكود Dash.",
+          "trap": "لو بدأت بالكود، هتبني شاشة مش بتجاوب سؤال حد." },
+        { "type": "note", "text": "خلاصة: الداشبورد الناجح = سؤال واضح + تشفير أمين + تخطيط متوقع + تفاعل بيوصل للتفاصيل. والكود آخر خطوة، مش أولها." }
+      ]
+    }
+  ]
+}

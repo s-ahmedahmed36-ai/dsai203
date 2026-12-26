@@ -55,8 +55,11 @@
    "n": 4,
    "title_ar": "أمثلة داشبورد (٢)",
    "title_en": "Dashboard Examples 2",
-   "status": "soon",
-   "summary_ar": "تكملة الأمثلة: تخطيط الداشبورد، وترتيب العناصر، والأخطاء الشائعة."
+   "status": "published",
+   "summary_ar": "تكملة الأمثلة: تخطيط الداشبورد، وترتيب العناصر، والأخطاء الشائعة.",
+   "file": "content/lectures/04.json",
+   "pdf": "assets/pdf/DSAI203-L04-Dashboard-Design-2-AR.pdf",
+   "meta": "٥٨ شريحة · ٦ أجزاء · ملف PDF"
   },
   {
    "id": "05",
