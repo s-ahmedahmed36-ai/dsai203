@@ -1,0 +1,17 @@
+{
+  "id": "09",
+  "n": 9,
+  "title_ar": "تصوير البيانات متعددة الفئات بدون تسميات",
+  "title_en": "Visualization of Multi-Class Data With No Class Labels",
+  "subtitle_ar": "لما البيانات مش عليها فئات: بتجمّعها الأول بـK-means، وبعدين بتصوّرها بالفئات المتوقعة. الجزء ده بيغطي الـclustering وK-means بخطواته، واختيار K بالكوع وبـsilhouette، وتطبيق كامل على DIGITS وIRIS.",
+  "pdf": "assets/pdf/DSAI203-L09-Multi-Class-Data-AR.pdf",
+  "stats": { "slides": 45, "parts": 4, "terms": 24, "minutes": 55 },
+  "outcomes": [
+    "تفرّق بين labeled وunlabeled data، وتشرح خط التصوير في كل حالة.",
+    "تشرح K-means بخطواته الخمسة ودور الـcentroids والمسافة الإقليدية.",
+    "تذكر مزايا وعيوب K-means، وتشرح حساسيته للضوضاء مقارنة بـDBSCAN.",
+    "تختار K بطريقة الكوع (SSE/inertia) وطريقة silhouette score، وتفسّر المدى −1 إلى +1.",
+    "تشرح مزايا وعيوب زيادة عدد الكلاسترز.",
+    "تطبّق المسار كامل على DIGITS: PCA لبعدين، K-means على البيانات الأصلية والمخفّضة، ومقارنة التوقّع بالحقيقة."
+  ]
+}

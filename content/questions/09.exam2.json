@@ -1,0 +1,28 @@
+{
+  "id": "09.exam2",
+  "intro": "الجزء الثاني: إكمال فراغ على الـclustering وK-means واختيار K (بنفس شكل سؤال الـ ٥ درجات).",
+  "questions": [
+    {"type":"blank","q":"Clustering converts data points into groups according to similar ……… .","a":"features / patterns","why":"شريحة ٤: according to similar features/patterns."},
+    {"type":"blank","q":"In unlabeled data, the class of each data record is ……… .","a":"unknown (unavailable)","why":"شريحة ٢: Class of each Data Record is Unknown/unavailable."},
+    {"type":"blank","q":"Before visualizing multi-class data, reduce dimensions to 2-D or 3-D using ……… .","a":"PCA (dimensionality reduction)","why":"شريحة ٣: Use Dimensionality Reduction Algorithm (e.g. PCA)."},
+    {"type":"blank","q":"K-means is an ……… model (it does not use labels).","a":"unsupervised","why":"شريحة ٨: An unsupervised model."},
+    {"type":"blank","q":"Each data point in K-means belongs to exactly one cluster with the nearest ……… .","a":"mean (centroid)","why":"شريحة ٨: only one cluster with the nearest mean."},
+    {"type":"blank","q":"Step 1 of K-means is to specify the number of clusters ……… .","a":"K","why":"شريحة ٩: Specify K as a given input."},
+    {"type":"blank","q":"The initial centers must satisfy k = ……… .","a":"K","why":"شريحة ٩: must be K = k."},
+    {"type":"blank","q":"Data points are assigned to clusters using the ……… distance.","a":"Euclidean","why":"شريحة ١٠: using the Euclidean distance equation."},
+    {"type":"blank","q":"Step 4 recalculates each centroid as the ……… of the points in its cluster.","a":"average (mean)","why":"شريحة ١١: calculate the average value μk to be the new centroids."},
+    {"type":"blank","q":"K-means stops when there is no change in the values of the ……… .","a":"centroids","why":"شريحة ١١: until no occurring change in the values of centroids."},
+    {"type":"blank","q":"The model error is measured using the ……… norm.","a":"L2","why":"شريحة ١١: calculated by normalization 'L2 norm'."},
+    {"type":"blank","q":"K-means is ……… to noisy data and outliers.","a":"sensitive","why":"شريحة ١٣: K-means is sensitive to noisy data and outliers."},
+    {"type":"blank","q":"Unlike K-means, the ……… model does not cluster the noise and outliers.","a":"DBSCAN","why":"شريحة ١٣: unlike the DBSCAN model."},
+    {"type":"blank","q":"The two methods to select K are the ……… method and the silhouette score.","a":"elbow","why":"شريحة ١٤: 1- Elbow، 2- silhouette score."},
+    {"type":"blank","q":"The elbow method uses the sum of squared distances, also called ……… .","a":"inertia (SSE)","why":"شريحة ١٥: based on the sum of squared distances (SSE) or inertia."},
+    {"type":"blank","q":"In the elbow method we choose K at the point where the curve starts to become ……… .","a":"more constant (the elbow)","why":"شريحة ١٥: At the elbow where the curve starts to become more constant."},
+    {"type":"blank","q":"The silhouette score ranges between −1 and ……… .","a":"+1","why":"شريحة ١٦: ranges between −1 and +1."},
+    {"type":"blank","q":"In the silhouette score, a is the ……… cluster distance and b is the nearest cluster distance.","a":"intra (entra)","why":"شريحة ١٦: a is the entra cluster distance، b is the nearest cluster distance."},
+    {"type":"blank","q":"Increasing the number of clusters improves the ……… within clusters.","a":"homogeneity","why":"شريحة ١٧: Improve the homogeneity within clusters."},
+    {"type":"blank","q":"Too many clusters may cause ……… the data.","a":"overfitting","why":"شريحة ١٨: (Overfitting the Data)."},
+    {"type":"blank","q":"Increasing the number of clusters is ……… costly because of more iterations.","a":"time","why":"شريحة ١٨: (time costly) leads to more iterations."},
+    {"type":"blank","q":"The DIGITS dataset has ……… samples, each 8×8 pixels.","a":"1797","why":"شريحة ٢٦: digits dataset [1797 Samples, Each 8x8 pixels], 10 classes."}
+  ]
+}

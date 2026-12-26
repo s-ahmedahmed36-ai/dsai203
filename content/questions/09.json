@@ -1,0 +1,1083 @@
+{
+ "id": "09",
+ "intro": "١٠٠ سؤال على محاضرة تصوير البيانات متعددة الفئات: ٧٧ اختيار من متعدد، ٢٢ إكمال فراغ، وسؤال تصميم ١٥ درجة على بناء شرائح عملاء بـK-means. كل إجابة بمصدرها من الشرائح.",
+ "questions": [
+  {
+   "type": "mcq",
+   "q": "في البيانات غير المصنّفة، أول خطوة للتصوير:",
+   "options": [
+    "تطبيق clustering لتوقّع التسميات",
+    "حذف الصفوف",
+    "رسم البيانات مباشرة",
+    "حساب المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: Firstly, we apply a Clustering algorithm to automatically predict class labels."
+  },
+  {
+   "type": "mcq",
+   "q": "البيانات المصنّفة:",
+   "options": [
+    "بتتصوّر مباشرة لأن فئة كل سجل معروفة",
+    "محتاجة clustering",
+    "محتاجة ضغط",
+    "مش بتتصوّر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: We can visualize directly the labeled data records."
+  },
+  {
+   "type": "mcq",
+   "q": "قبل تصوير البيانات متعددة الفئات لازم:",
+   "options": [
+    "تقليل الأبعاد لـ2-D أو 3-D بـPCA",
+    "حذف الفئات",
+    "ترتيب العينات",
+    "حساب الإنتروبيا"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: Use Dimensionality Reduction Algorithm (e.g. PCA) to reduce to 2-D or 3-D."
+  },
+  {
+   "type": "mcq",
+   "q": "في تصوير أجزاء الخلفية:",
+   "options": [
+    "لون مختلف لكل جزء من الخلفية فيه سجلات نفس الفئة",
+    "لون واحد للكل",
+    "مفيش ألوان",
+    "الألوان للنقط بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: Define different color for each segment in the background containing records of same class."
+  },
+  {
+   "type": "mcq",
+   "q": "الـclustering معناه:",
+   "options": [
+    "تحويل نقاط البيانات لمجموعات حسب تشابه الخصائص",
+    "تصنيف بمعلم",
+    "ضغط البيانات",
+    "حساب المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: conversion of the data points into different data groups/clusters according to similar features/patterns."
+  },
+  {
+   "type": "mcq",
+   "q": "الـclustering بيتستخدم:",
+   "options": [
+    "مع مهمة تانية زي التصنيف، مش كتطبيق لوحده",
+    "كتطبيق نهائي دايمًا",
+    "بدل قواعد البيانات",
+    "في الرسم بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Clustering task doesn't used by itself as an application, it used with another task e.g. classification."
+  },
+  {
+   "type": "mcq",
+   "q": "K-means موديل:",
+   "options": [
+    "unsupervised بيقسّم البيانات لـk مجموعات",
+    "supervised بيتنبأ بالفئات",
+    "موديل رسم",
+    "موديل ضغط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨: An unsupervised model used to separate data points into k clusters."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه اسمه K-means؟",
+   "options": [
+    "لأنه بيحسب متوسط النقط لإيجاد المراكز المثلى",
+    "لأنه بيستخدم K خصائص",
+    "لأنه بيحسب المحدد",
+    "لأنه بيعمل K تكرار ثابت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨: Calculate the average of the data points to find the optimum center points (centroids)."
+  },
+  {
+   "type": "mcq",
+   "q": "كل نقطة في K-means بتنتمي لـ:",
+   "options": [
+    "مجموعة واحدة بس (أقرب مركز)",
+    "كل المجموعات",
+    "مجموعتين",
+    "مفيش مجموعة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨: each observation belongs to only one cluster with the nearest mean."
+  },
+  {
+   "type": "mcq",
+   "q": "الخطوة الأولى في K-means:",
+   "options": [
+    "تحديد عدد المجموعات K",
+    "حساب المسافات",
+    "تحديث المراكز",
+    "اختيار المراكز عشوائيًا"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩: [1] Specify a number of the required clusters K as input."
+  },
+  {
+   "type": "mcq",
+   "q": "الخطوة التانية:",
+   "options": [
+    "اختيار k نقطة عشوائية كمراكز أولية، بحيث k = K",
+    "حساب SSE",
+    "تحديد K",
+    "حذف الشواذ"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩: Specify a random number of data points k to be the initial centers، ولازم K = k."
+  },
+  {
+   "type": "mcq",
+   "q": "المسافة المستخدمة في التخصيص:",
+   "options": [
+    "المسافة الإقليدية",
+    "مسافة مانهاتن",
+    "مسافة هامينج",
+    "مسافة كوسينية"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٠: using the Euclidean distance equation."
+  },
+  {
+   "type": "mcq",
+   "q": "الخطوة الرابعة:",
+   "options": [
+    "حساب متوسط نقط كل مجموعة ليكون المركز الجديد",
+    "تحديد K",
+    "اختيار مراكز عشوائية",
+    "حذف مجموعة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: calculate the average value of the data points μk to be the new centroids."
+  },
+  {
+   "type": "mcq",
+   "q": "K-means بيتوقف إمتى؟",
+   "options": [
+    "لما مفيش تغيير في قيم المراكز",
+    "بعد ٣ تكرارات",
+    "لما K يكبر",
+    "لما البيانات تخلص"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: Repeat steps 3 and 4 until no occurring change in the values of centroids."
+  },
+  {
+   "type": "mcq",
+   "q": "خطأ الموديل بيتحسب بـ:",
+   "options": [
+    "معيار L2 (normalization)",
+    "المتوسط",
+    "عدد العينات",
+    "المحدد"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: The error of the model is calculated by normalization 'L2 norm'."
+  },
+  {
+   "type": "mcq",
+   "q": "من مزايا K-means:",
+   "options": [
+    "سريع وبسيط وبيشتغل مع بيانات كبيرة",
+    "دقيق مع الشواذ",
+    "مش بيحتاج K",
+    "بيستخدم labels"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: It is fast، Simplicity، works well with large datasets."
+  },
+  {
+   "type": "mcq",
+   "q": "K-means بيتطبّق على:",
+   "options": [
+    "أنواع بيانات مختلفة، رقمية وفئوية",
+    "بيانات رقمية فقط",
+    "صور فقط",
+    "نصوص فقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: applied to various types of data, including numerical and categorical."
+  },
+  {
+   "type": "mcq",
+   "q": "أكبر عيب في K-means:",
+   "options": [
+    "حساسية للضوضاء والقيم الشاذة",
+    "البطء",
+    "صعوبة التنفيذ",
+    "إنه مش بيستخدم مسافات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: K-means is sensitive to noisy data and outliers."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه K-means بيتأثر بالشواذ؟",
+   "options": [
+    "لأنه بيخصّص كل نقطة لأقرب مجموعة، فالشاذة بتسحب المركز",
+    "لأنه بيحذف النقط",
+    "لأنه مش بيحسب متوسط",
+    "لأنه بيستخدم labels"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: because it assigns every data point to the nearest cluster، فممكن يطلع نتايج ضعيفة."
+  },
+  {
+   "type": "mcq",
+   "q": "الخوارزمية اللي بتختلف عن K-means في التعامل مع الضوضاء:",
+   "options": [
+    "DBSCAN",
+    "PCA",
+    "LDA",
+    "KNN"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: K-means clusters the noise data and outliers, unlike the DBSCAN model."
+  },
+  {
+   "type": "mcq",
+   "q": "في مثال الجينات، x1 وx2 بيمثّلوا:",
+   "options": [
+    "جينات شخصين مختلفين",
+    "عدد الجينات",
+    "الفئات",
+    "المراكز"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: Gen of a person represents x1، Gen of other person represents x2."
+  },
+  {
+   "type": "mcq",
+   "q": "الـclustering بيستخرج:",
+   "options": [
+    "خصائص وأنماط جديدة من الخصائص الأصلية",
+    "قيم مفقودة",
+    "مصفوفة تغاير",
+    "توزيعات طبيعية"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Clustering models are used to detect/extract new features/patterns."
+  },
+  {
+   "type": "mcq",
+   "q": "في K-means، الـcentroid هو:",
+   "options": [
+    "متوسط إحداثيات نقط المجموعة",
+    "أول نقطة في المجموعة",
+    "أبعد نقطة",
+    "عدد النقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨ و١١: المركز بيتحسب كمتوسط النقط (mean)."
+  },
+  {
+   "type": "mcq",
+   "q": "لو K = 3، فعدد المراكز الأولية:",
+   "options": [
+    "٣",
+    "١",
+    "٦",
+    "حسب البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩: must be K = k — عدد المراكز الأولية يساوي K."
+  },
+  {
+   "type": "mcq",
+   "q": "الهدف من التكرار في K-means:",
+   "options": [
+    "الوصول للمواضع المثلى للمراكز",
+    "زيادة عدد المجموعات",
+    "تقليل عدد النقط",
+    "ترتيب البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١–١٢: In order to reach the optimum positions of centroids."
+  },
+  {
+   "type": "mcq",
+   "q": "التخصيص بيتم إزاي؟",
+   "options": [
+    "لكل نقطة، حساب المسافة لكل مركز وتخصيصها لأقرب واحد",
+    "بترتيب النقط",
+    "باختيار عشوائي",
+    "بالمتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٠: calculate the distance between each point and each centroid، وتتحط في أقرب مجموعة."
+  },
+  {
+   "type": "mcq",
+   "q": "أي جملة صح عن التصوير بعد الـclustering؟",
+   "options": [
+    "بنصوّر السجلات حسب الفئات المتوقعة",
+    "بنصوّر حسب الفئات الحقيقية",
+    "مفيش تصوير",
+    "بنحذف النقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: Then, we visualize the data records based on their predicted class labels."
+  },
+  {
+   "type": "mcq",
+   "q": "البيانات غير المصنّفة معناها:",
+   "options": [
+    "فئة كل سجل غير معروفة أو غير متاحة",
+    "كل سجل ليه فئة",
+    "مفيش خصائص",
+    "البيانات ناقصة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: Class of each data record is Unknown/unavailable."
+  },
+  {
+   "type": "blank",
+   "q": "Clustering converts data points into groups according to similar ……… .",
+   "a": "features / patterns",
+   "why": "شريحة ٤: according to similar features/patterns."
+  },
+  {
+   "type": "blank",
+   "q": "In unlabeled data, the class of each data record is ……… .",
+   "a": "unknown (unavailable)",
+   "why": "شريحة ٢: Class of each Data Record is Unknown/unavailable."
+  },
+  {
+   "type": "blank",
+   "q": "Before visualizing multi-class data, reduce dimensions to 2-D or 3-D using ……… .",
+   "a": "PCA (dimensionality reduction)",
+   "why": "شريحة ٣: Use Dimensionality Reduction Algorithm (e.g. PCA)."
+  },
+  {
+   "type": "blank",
+   "q": "K-means is an ……… model (it does not use labels).",
+   "a": "unsupervised",
+   "why": "شريحة ٨: An unsupervised model."
+  },
+  {
+   "type": "blank",
+   "q": "Each data point in K-means belongs to exactly one cluster with the nearest ……… .",
+   "a": "mean (centroid)",
+   "why": "شريحة ٨: only one cluster with the nearest mean."
+  },
+  {
+   "type": "blank",
+   "q": "Step 1 of K-means is to specify the number of clusters ……… .",
+   "a": "K",
+   "why": "شريحة ٩: Specify K as a given input."
+  },
+  {
+   "type": "blank",
+   "q": "The initial centers must satisfy k = ……… .",
+   "a": "K",
+   "why": "شريحة ٩: must be K = k."
+  },
+  {
+   "type": "blank",
+   "q": "Data points are assigned to clusters using the ……… distance.",
+   "a": "Euclidean",
+   "why": "شريحة ١٠: using the Euclidean distance equation."
+  },
+  {
+   "type": "blank",
+   "q": "Step 4 recalculates each centroid as the ……… of the points in its cluster.",
+   "a": "average (mean)",
+   "why": "شريحة ١١: calculate the average value μk to be the new centroids."
+  },
+  {
+   "type": "blank",
+   "q": "K-means stops when there is no change in the values of the ……… .",
+   "a": "centroids",
+   "why": "شريحة ١١: until no occurring change in the values of centroids."
+  },
+  {
+   "type": "blank",
+   "q": "The model error is measured using the ……… norm.",
+   "a": "L2",
+   "why": "شريحة ١١: calculated by normalization 'L2 norm'."
+  },
+  {
+   "type": "blank",
+   "q": "K-means is ……… to noisy data and outliers.",
+   "a": "sensitive",
+   "why": "شريحة ١٣: K-means is sensitive to noisy data and outliers."
+  },
+  {
+   "type": "blank",
+   "q": "Unlike K-means, the ……… model does not cluster the noise and outliers.",
+   "a": "DBSCAN",
+   "why": "شريحة ١٣: unlike the DBSCAN model."
+  },
+  {
+   "type": "blank",
+   "q": "The two methods to select K are the ……… method and the silhouette score.",
+   "a": "elbow",
+   "why": "شريحة ١٤: 1- Elbow، 2- silhouette score."
+  },
+  {
+   "type": "blank",
+   "q": "The elbow method uses the sum of squared distances, also called ……… .",
+   "a": "inertia (SSE)",
+   "why": "شريحة ١٥: based on the sum of squared distances (SSE) or inertia."
+  },
+  {
+   "type": "blank",
+   "q": "In the elbow method we choose K at the point where the curve starts to become ……… .",
+   "a": "more constant (the elbow)",
+   "why": "شريحة ١٥: At the elbow where the curve starts to become more constant."
+  },
+  {
+   "type": "blank",
+   "q": "The silhouette score ranges between −1 and ……… .",
+   "a": "+1",
+   "why": "شريحة ١٦: ranges between −1 and +1."
+  },
+  {
+   "type": "blank",
+   "q": "In the silhouette score, a is the ……… cluster distance and b is the nearest cluster distance.",
+   "a": "intra (entra)",
+   "why": "شريحة ١٦: a is the entra cluster distance، b is the nearest cluster distance."
+  },
+  {
+   "type": "blank",
+   "q": "Increasing the number of clusters improves the ……… within clusters.",
+   "a": "homogeneity",
+   "why": "شريحة ١٧: Improve the homogeneity within clusters."
+  },
+  {
+   "type": "blank",
+   "q": "Too many clusters may cause ……… the data.",
+   "a": "overfitting",
+   "why": "شريحة ١٨: (Overfitting the Data)."
+  },
+  {
+   "type": "blank",
+   "q": "Increasing the number of clusters is ……… costly because of more iterations.",
+   "a": "time",
+   "why": "شريحة ١٨: (time costly) leads to more iterations."
+  },
+  {
+   "type": "blank",
+   "q": "The DIGITS dataset has ……… samples, each 8×8 pixels.",
+   "a": "1797",
+   "why": "شريحة ٢٦: digits dataset [1797 Samples, Each 8x8 pixels], 10 classes."
+  },
+  {
+   "type": "mcq",
+   "q": "طريقة الكوع بتعتمد على:",
+   "options": [
+    "SSE / inertia",
+    "عدد الفئات",
+    "معامل الارتباط",
+    "الإنتروبيا"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥: based on the sum of squared distances (SSE) or inertia."
+  },
+  {
+   "type": "mcq",
+   "q": "SSE بتقيس:",
+   "options": [
+    "مجموع مربعات المسافات بين النقط ومراكزها",
+    "متوسط النقط",
+    "عدد المجموعات",
+    "تباين البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥: the distance is the difference between data points and their centroid points."
+  },
+  {
+   "type": "mcq",
+   "q": "في طريقة الكوع بنختار K عند:",
+   "options": [
+    "نقطة انكسار المنحنى اللي بعدها يبقى شبه ثابت",
+    "أقل قيمة SSE",
+    "أكبر قيمة SSE",
+    "K = عدد العينات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥: At the elbow where the curve starts to become more constant."
+  },
+  {
+   "type": "mcq",
+   "q": "خطوات طريقة الكوع:",
+   "options": [
+    "تدريب K-means بقيم K مختلفة وحساب SSE لكل قيمة",
+    "حساب المتوسط مرة واحدة",
+    "استخدام labels",
+    "حساب المحدد"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥: Define a range of K values، train with different K in a for loop، ثم evaluate SSE."
+  },
+  {
+   "type": "mcq",
+   "q": "الـsilhouette score بيتحسب:",
+   "options": [
+    "لكل نقطة، وبعدها متوسط لكل مجموعة",
+    "مرة واحدة للبيانات",
+    "لكل خاصية",
+    "لكل تكرار"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: silhouette score s is calculated for each data point، ودرجة المجموعة = متوسط الدرجات."
+  },
+  {
+   "type": "mcq",
+   "q": "قيمة silhouette قريبة من +1 معناها:",
+   "options": [
+    "أداء تجميع جيد",
+    "أداء سيئ",
+    "النقطة على الحد",
+    "مفيش مجموعات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: +1 = Good performance for clustering."
+  },
+  {
+   "type": "mcq",
+   "q": "قيمة silhouette قريبة من −1 معناها:",
+   "options": [
+    "أداء تجميع سيئ",
+    "أداء جيد",
+    "تجميع مثالي",
+    "مفيش بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: −1 = Bad performance for clustering."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه silhouette أفضل من inertia؟",
+   "options": [
+    "لأنه بيقيس التماسك والانفصال، وأكثر متانة",
+    "لأنه أسرع",
+    "لأنه مش بيحتاج مسافات",
+    "لأنه بيدي K مباشرة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: Silhouette score is more robust/better than the inertia value، وبيستخدم a (داخلي) وb (أقرب مجموعة)."
+  },
+  {
+   "type": "mcq",
+   "q": "b في حساب silhouette:",
+   "options": [
+    "المسافة لأقرب مجموعة تانية",
+    "المسافة داخل المجموعة",
+    "عدد النقط",
+    "المركز"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: b is the nearest cluster distance."
+  },
+  {
+   "type": "mcq",
+   "q": "زيادة عدد الكلاسترز بتؤدي لـ:",
+   "options": [
+    "تجانس أعلى داخل المجموعات",
+    "تجانس أقل",
+    "مفيش تأثير",
+    "حذف المجموعات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Improve the homogeneity within clusters."
+  },
+  {
+   "type": "mcq",
+   "q": "في بيانات كبيرة أو كثيرة الخصائص، زيادة عدد الكلاسترز:",
+   "options": [
+    "ممكن تكون ضرورية لتمثيل تعقيد البيانات",
+    "ممنوعة",
+    "مش بتأثر",
+    "بتقلل الدقة دايمًا"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: In large datasets or those with many features, a greater number of clusters might be necessary."
+  },
+  {
+   "type": "mcq",
+   "q": "زيادة الكلاسترز بتحسّن استخراج الخصائص وبالتالي:",
+   "options": [
+    "أداء الموديل اللي بعدها",
+    "عدد الصفوف",
+    "حجم الملف",
+    "المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Lead to better feature extraction, improving the downstream model's performance."
+  },
+  {
+   "type": "mcq",
+   "q": "خطر زيادة الكلاسترز:",
+   "options": [
+    "الموديل يلتقط ضوضاء وتغيّرات غير مفيدة",
+    "الموديل يبقى بطيء بس",
+    "يفقد البيانات",
+    "يفقد المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: the model may start capturing noise and irrelevant variations."
+  },
+  {
+   "type": "mcq",
+   "q": "زيادة الكلاسترز مكلفة زمنيًا لأن:",
+   "options": [
+    "بتزود التكرارات والحسابات",
+    "لأنها بتحذف نقط",
+    "لأنها بتحسب المتوسط مرتين",
+    "لأنها بتغيّر البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: (time costly) leads to more iterations and computations."
+  },
+  {
+   "type": "mcq",
+   "q": "في بيانات DIGITS، كل صورة حجمها:",
+   "options": [
+    "8×8 بكسل",
+    "28×28 بكسل",
+    "128×128 بكسل",
+    "16×16 بكسل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: Image data size 8*8، وشبيهة بـMNIST اللي بتكون أكبر."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد خصائص كل عينة في DIGITS:",
+   "options": [
+    "64",
+    "8",
+    "10",
+    "1797"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: Each 8x8 pixels (features) ⟹ ٦٤ خاصية."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد الفئات في DIGITS:",
+   "options": [
+    "10",
+    "8",
+    "64",
+    "1797"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: 10 classes (10 clusters)."
+  },
+  {
+   "type": "mcq",
+   "q": "PCA(n_components=2) في الكود بيعمل إيه؟",
+   "options": [
+    "بيقلل كل سجل من ٦٤ لـ٢ مكون",
+    "بيحذف الفئات",
+    "بيجمّع البيانات",
+    "بيحسب inertia"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: PCA_obj.transform(data) to convert 64*1 into 2*1."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين fit وtransform في PCA:",
+   "options": [
+    "fit بيتعلم المحاور، وtransform بيطبّقها",
+    "الاتنين نفس الحاجة",
+    "fit بيحذف البيانات",
+    "transform بيحسب المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: fit(data) للتعلم، transform(data) للتحويل."
+  },
+  {
+   "type": "mcq",
+   "q": "في الكود، الموديلات اتدربت على:",
+   "options": [
+    "البيانات المخفّضة والبيانات الأصلية (٦٤ بعد)",
+    "البيانات الأصلية بس",
+    "البيانات المخفّضة بس",
+    "التسميات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧: K-means على reduced_data وعلى data الأصلية."
+  },
+  {
+   "type": "mcq",
+   "q": "init='k-means++' معناها:",
+   "options": [
+    "طريقة تهيئة للمراكز الأولية",
+    "عدد الكلاسترز",
+    "عدد التكرارات",
+    "مقياس الخطأ"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧: KMeans(init='k-means++', n_clusters=n_digits, n_init=4)."
+  },
+  {
+   "type": "mcq",
+   "q": "n_init في KMeans:",
+   "options": [
+    "عدد مرات إعادة التهيئة العشوائية",
+    "عدد الكلاسترز",
+    "عدد الخصائص",
+    "عدد التكرارات الداخلية"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧ و٤١: n_init لتقليل أثر العشوائية (الافتراضي 10)."
+  },
+  {
+   "type": "mcq",
+   "q": "في المقارنة بين التوقّع من البيانات الأصلية والمخفّضة:",
+   "options": [
+    "التوقّع من الأصلية أقرب للحقيقة لأن فيه معلومة أكتر",
+    "المخفّضة أدق",
+    "الاتنين متساويين",
+    "مفيش مقارنة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠ و٣٣: مقارنة التوقّع من الأصلية ومن PCA مع ground truth — والتقليل بيخسّر معلومة."
+  },
+  {
+   "type": "mcq",
+   "q": "الألوان في رسم الفئات المتوقعة بتمثّل:",
+   "options": [
+    "التسميات المتوقعة من K-means",
+    "التسميات الحقيقية",
+    "المراكز",
+    "عدد النقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٤: Colors are based on PREDICTED Labels using K-means Alg."
+  },
+  {
+   "type": "mcq",
+   "q": "رسم المراكز للموديل المدرّب على البيانات الأصلية محتاج:",
+   "options": [
+    "تحويل المراكز (٦٤ بعد) لـ٢ بعد بـPCA_obj.transform",
+    "رسمها زي ما هي",
+    "حذفها",
+    "ضربها في K"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٥: centroids_2 = PCA_obj.transform(centroids_1)."
+  },
+  {
+   "type": "mcq",
+   "q": "سبب ظهور أخطاء في تجميع DIGITS:",
+   "options": [
+    "الـclustering بيجمّع بالقرب مش بالفئة الحقيقية",
+    "الكود غلط",
+    "PCA بتغلط",
+    "البيانات ناقصة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٥: See, here the K-means has an error percentage."
+  },
+  {
+   "type": "mcq",
+   "q": "في مثال IRIS، لازم تشيل y لأن:",
+   "options": [
+    "الـclustering غير مُشرَف ومبيستخدمش التسميات",
+    "y فيه أرقام",
+    "y كبير",
+    "PCA بتحتاج كده"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٩: Remove the label of the dataset y to achieve the principle of clustering."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد خصائص IRIS في المثال:",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "10"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٩: Dataset four features (Length1, width1, length2, width2)."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه محتاجين data scaling في IRIS؟",
+   "options": [
+    "لأن الخصائص بمقاييس مختلفة والمسافة بتتأثر بالمقياس",
+    "لأن البيانات ناقصة",
+    "لأن K كبير",
+    "لأن PCA بتحتاج كده"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٠: Display the three feature values, so we need to apply data scaling."
+  },
+  {
+   "type": "mcq",
+   "q": "inertia في sklearn معناها:",
+   "options": [
+    "مجموع مربعات المسافات بين النقط ومراكزها",
+    "المتوسط",
+    "عدد الكلاسترز",
+    "عدد التكرارات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤١: inertia is the sum of the square distances between each data point and its centroid."
+  },
+  {
+   "type": "mcq",
+   "q": "inertia زي أي مقياس في الإحصاء؟",
+   "options": [
+    "MSE",
+    "المتوسط",
+    "الوسيط",
+    "الارتباط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤١: inertia value like MSE."
+  },
+  {
+   "type": "mcq",
+   "q": "قيمة inertia الأفضل:",
+   "options": [
+    "الأقل، والصفر مثالي",
+    "الأكبر",
+    "الصفر ممنوع",
+    "مش بتتأثر بـK"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤١: Low inertia value is better and zero inertia value is ideal."
+  },
+  {
+   "type": "mcq",
+   "q": "في مثال IRIS، الموديل اتدرب على:",
+   "options": [
+    "X فقط",
+    "X وy",
+    "y فقط",
+    "المراكز"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤١: train the k-means model — train X data only due to unsupervised."
+  },
+  {
+   "type": "mcq",
+   "q": "لو اخترت مجموعتين لبيانات IRIS اللي فيها ٣ فئات:",
+   "options": [
+    "هتظهر أخطاء لأن فئتين هيتجمعوا في مجموعة واحدة",
+    "هتطلع دقيقة",
+    "مش هيشتغل",
+    "هيحذف فئة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢: errors will occur compared to the real dataset — we selected two clusters labeled 0 and 1."
+  },
+  {
+   "type": "mcq",
+   "q": "خطوات التنبؤ في K-means:",
+   "options": [
+    "حساب المسافة لكل مركز وتخصيص النقطة لأقرب واحد",
+    "إعادة تدريب الموديل",
+    "حساب inertia من جديد",
+    "حذف النقطة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢ و٤٤: measures the distance between each data point and all centers, then labels it by the closest center."
+  },
+  {
+   "type": "mcq",
+   "q": "ناتج predict لنقطة اختبار في المثال:",
+   "options": [
+    "رقم المجموعة (٢)",
+    "قيمة inertia",
+    "المركز بالإحداثيات",
+    "عدد الكلاسترز"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: The given testing data values are placed in Cluster number 2."
+  },
+  {
+   "type": "mcq",
+   "q": "طباعة cluster_centers_ بتدي:",
+   "options": [
+    "إحداثيات المراكز بعد التدريب",
+    "التسميات",
+    "عدد العينات",
+    "inertia"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢ و٤٤: print the centroid points."
+  },
+  {
+   "type": "mcq",
+   "q": "في رسم IRIS، المحورين بيمثّلوا:",
+   "options": [
+    "الخصيصة الأولى والثانية",
+    "المراكز",
+    "التسميات",
+    "المسافات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٣: x1 # the first feature، x2 # the second feature."
+  },
+  {
+   "type": "mcq",
+   "q": "المراكز الأولية في IRIS بتتحدد:",
+   "options": [
+    "عشوائيًا في بداية التدريب",
+    "من التسميات",
+    "من المتوسط الكلي",
+    "من PCA"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤١: specify the position of centers randomly."
+  },
+  {
+   "type": "mcq",
+   "q": "لو بيانات الاختبار بمقياس مختلف عن التدريب:",
+   "options": [
+    "النتيجة غلط لأن المسافات بتبقى غير متسقة",
+    "مفيش مشكلة",
+    "الموديل بيتدرب تاني",
+    "inertia بتزيد بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٠–٤٢: المسافة أساس التخصيص، فلازم نفس المقياس (data scaling)."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد التسميات الناتجة في مثال IRIS بـK = 3:",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "10"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢: Three Labels for the three clusters."
+  },
+  {
+   "type": "mcq",
+   "q": "الهدف من تصوير الكلاسترز ومراكزها:",
+   "options": [
+    "الحكم على منطقية التجميع بصريًا",
+    "حساب inertia",
+    "تدريب الموديل",
+    "حذف الشواذ"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٣: visualize/display the clusters and their centroids."
+  },
+  {
+   "type": "mcq",
+   "q": "أي جملة صح عن K-means وPCA في المحاضرة؟",
+   "options": [
+    "PCA بتقلل الأبعاد للتصوير، وK-means بتولّد التسميات",
+    "PCA بتجمّع البيانات",
+    "K-means بتقلل الأبعاد",
+    "الاتنين supervised"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢١ و٢٧: PCA للتقليل، وK-means للتجميع على البيانات الأصلية والمخفّضة."
+  },
+  {
+   "type": "mcq",
+   "q": "لو زوّدت عدد الكلاسترز لحد K = عدد النقط:",
+   "options": [
+    "كل نقطة مجموعتها، والنتيجة بلا معنى",
+    "أفضل نتيجة",
+    "نفس النتيجة",
+    "inertia بتزيد"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: overfitting — الموديل بيلتقط الضوضاء بدل الأنماط."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين التجميع والتصنيف:",
+   "options": [
+    "التجميع بيولّد تسميات، والتصنيف بيستخدم تسميات موجودة",
+    "مفيش فرق",
+    "التجميع supervised",
+    "التصنيف مش بيستخدم labels"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤ و٣٩: الـclustering من غير labels، والتصنيف بيستخدمها."
+  },
+  {
+   "type": "mcq",
+   "q": "في DIGITS، كل رسم بيستخدم إحداثيات:",
+   "options": [
+    "المخفّضة (2-D) في كل المقارنات",
+    "الأصلية (٦٤-D)",
+    "المتوسطات",
+    "المراكز"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٨–٣٥: كل الرسومات بتستخدم reduced_data، والفرق في مصدر التسمية."
+  },
+  {
+   "type": "mcq",
+   "q": "أي مقياس بيستخدم في اختيار K وممكن يضلّل لوحده؟",
+   "options": [
+    "inertia، لأنها بتقل دايمًا لما K يزيد",
+    "silhouette",
+    "عدد الفئات",
+    "المسافة الإقليدية"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥–١٦: الكوع بيعتمد على تغيّر SSE، وsilhouette أكثر متانة."
+  },
+  {
+   "type": "mcq",
+   "q": "الـclustering بيفيد التصوير إزاي؟",
+   "options": [
+    "بيولّد ألوان الفئات اللي بنرسم بيها النقط",
+    "بيقلل الأبعاد",
+    "بيحسب المتوسط",
+    "بيرتّب البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: clustering ثم تصوير حسب التسميات المتوقعة."
+  },
+  {
+   "type": "mcq",
+   "q": "في DIGITS، لو رسمت المراكز المدرّبة على البيانات الأصلية بدون تحويل:",
+   "options": [
+    "هتظهر في مكان غلط لأنها ٦٤ بعد",
+    "هتظهر صح",
+    "مش هتظهر",
+    "هتحذف النقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٥: لازم PCA_obj.transform لتحويل المراكز لـ2-D قبل الرسم."
+  },
+  {
+   "type": "design",
+   "q": "سؤال تصميم (١٥ درجة): متجر إلكتروني عنده ٥٠٠٠ عميل و٦ خصائص سلوكية (عدد الطلبات، متوسط قيمة الطلب، أيام آخر طلب، عدد الشكاوى، مدة التصفح، عدد المرتجعات)، ومفيش تصنيف للعملاء. المطلوب: صمّم مسار تحليل وتصوير يطلّع شرائح العملاء، وحدّد عند كل خطوة المخرج، واشرح إزاي تختار عدد الشرائح، وإزاي تحكم إن التقسيم كويس.",
+   "marks": "15",
+   "prompt": "الإدارة عايزة في لمحة: كام شريحة عميل، وحجم كل شريحة، وأهم خصيصة بتميّز كل شريحة، وهل التقسيم موثوق.",
+   "parts": [
+    "Part 1 — التجهيز: توحيد المقاييس واختيار الخصائص.",
+    "Part 2 — التجميع: K-means وخطواته واختيار K.",
+    "Part 3 — التصوير: تقليل الأبعاد لـ2-D وعرض الشرائح.",
+    "Part 4 — التقييم: silhouette وinertia والتحقق من الاستقرار.",
+    "الـ KPIs: عدد الشرائح، حجم كل شريحة، متوسط silhouette، inertia."
+   ],
+   "model": [
+    "Part 1: توحيد المقاييس إلزامي لأن الخصائص بوحدات مختلفة (عدد الطلبات، جنيه، أيام) والمسافة الإقليدية بتتأثر بالمقياس الأكبر. بعدها نستخدم X فقط من غير أي labels.",
+    "Part 2: K-means: تحديد K، اختيار مراكز أولية (k-means++ أفضل من العشوائي)، تخصيص كل عميل لأقرب مركز بالمسافة الإقليدية، تحديث المراكز كمتوسط، تكرار لحد الثبات. اختيار K بطريقة الكوع على منحنى SSE/inertia، وتأكيد بـsilhouette.",
+    "Part 3: PCA لتقليل الست خصائص لبعدين للتصوير فقط (مش للتجميع لو أمكن)، ورسم النقط بلون الشريحة، مع تعليم المراكز. ولو استخدمنا التجميع على البيانات المخفّضة، نلاحظ إن الدقة بتقل.",
+    "Part 4: silhouette لكل نقطة: a المسافة داخل الشريحة وb المسافة لأقرب شريحة، والدرجة من −1 إلى +1. inertia أقل = تماسك أعلى لكنها بتقل لما K يزيد فمش مقياس وحده. إعادة التشغيل بـn_init>1 وبتهيئة مختلفة للتحقق من الاستقرار.",
+    "الـ KPIs: مثلًا ٤ شرائح؛ حجم كل شريحة كنسبة من ٥٠٠٠؛ متوسط silhouette أعلى من 0.5 يعتبر جيد؛ inertia منخفضة وثابتة عبر التشغيلات.",
+    "نقطة يقيّمها المصحّح: لازم يوضّح إن عدد الشرائح لازم يطابق منطق العمل، وإن K-means حساس للشواذ (عملاء بمشتريات ضخمة) فممكن يحتاج معالجة أو DBSCAN، وإن اختيار K بالعين لوحده مش كافٍ."
+   ]
+  }
+ ]
+}

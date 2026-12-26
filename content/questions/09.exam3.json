@@ -1,0 +1,32 @@
+{
+  "id": "09.exam3",
+  "intro": "الجزء الثالث: اختيار K وتطبيق DIGITS بالكود (شرائح ١٤–٣٤).",
+  "questions": [
+    {"type":"mcq","q":"طريقة الكوع بتعتمد على:","options":["SSE / inertia","عدد الفئات","معامل الارتباط","الإنتروبيا"],"answer":"A","why":"شريحة ١٥: based on the sum of squared distances (SSE) or inertia."},
+    {"type":"mcq","q":"SSE بتقيس:","options":["مجموع مربعات المسافات بين النقط ومراكزها","متوسط النقط","عدد المجموعات","تباين البيانات"],"answer":"A","why":"شريحة ١٥: the distance is the difference between data points and their centroid points."},
+    {"type":"mcq","q":"في طريقة الكوع بنختار K عند:","options":["نقطة انكسار المنحنى اللي بعدها يبقى شبه ثابت","أقل قيمة SSE","أكبر قيمة SSE","K = عدد العينات"],"answer":"A","why":"شريحة ١٥: At the elbow where the curve starts to become more constant."},
+    {"type":"mcq","q":"خطوات طريقة الكوع:","options":["تدريب K-means بقيم K مختلفة وحساب SSE لكل قيمة","حساب المتوسط مرة واحدة","استخدام labels","حساب المحدد"],"answer":"A","why":"شريحة ١٥: Define a range of K values، train with different K in a for loop، ثم evaluate SSE."},
+    {"type":"mcq","q":"الـsilhouette score بيتحسب:","options":["لكل نقطة، وبعدها متوسط لكل مجموعة","مرة واحدة للبيانات","لكل خاصية","لكل تكرار"],"answer":"A","why":"شريحة ١٦: silhouette score s is calculated for each data point، ودرجة المجموعة = متوسط الدرجات."},
+    {"type":"mcq","q":"قيمة silhouette قريبة من +1 معناها:","options":["أداء تجميع جيد","أداء سيئ","النقطة على الحد","مفيش مجموعات"],"answer":"A","why":"شريحة ١٦: +1 = Good performance for clustering."},
+    {"type":"mcq","q":"قيمة silhouette قريبة من −1 معناها:","options":["أداء تجميع سيئ","أداء جيد","تجميع مثالي","مفيش بيانات"],"answer":"A","why":"شريحة ١٦: −1 = Bad performance for clustering."},
+    {"type":"mcq","q":"ليه silhouette أفضل من inertia؟","options":["لأنه بيقيس التماسك والانفصال، وأكثر متانة","لأنه أسرع","لأنه مش بيحتاج مسافات","لأنه بيدي K مباشرة"],"answer":"A","why":"شريحة ١٦: Silhouette score is more robust/better than the inertia value، وبيستخدم a (داخلي) وb (أقرب مجموعة)."},
+    {"type":"mcq","q":"b في حساب silhouette:","options":["المسافة لأقرب مجموعة تانية","المسافة داخل المجموعة","عدد النقط","المركز"],"answer":"A","why":"شريحة ١٦: b is the nearest cluster distance."},
+    {"type":"mcq","q":"زيادة عدد الكلاسترز بتؤدي لـ:","options":["تجانس أعلى داخل المجموعات","تجانس أقل","مفيش تأثير","حذف المجموعات"],"answer":"A","why":"شريحة ١٧: Improve the homogeneity within clusters."},
+    {"type":"mcq","q":"في بيانات كبيرة أو كثيرة الخصائص، زيادة عدد الكلاسترز:","options":["ممكن تكون ضرورية لتمثيل تعقيد البيانات","ممنوعة","مش بتأثر","بتقلل الدقة دايمًا"],"answer":"A","why":"شريحة ١٧: In large datasets or those with many features, a greater number of clusters might be necessary."},
+    {"type":"mcq","q":"زيادة الكلاسترز بتحسّن استخراج الخصائص وبالتالي:","options":["أداء الموديل اللي بعدها","عدد الصفوف","حجم الملف","المتوسط"],"answer":"A","why":"شريحة ١٧: Lead to better feature extraction, improving the downstream model's performance."},
+    {"type":"mcq","q":"خطر زيادة الكلاسترز:","options":["الموديل يلتقط ضوضاء وتغيّرات غير مفيدة","الموديل يبقى بطيء بس","يفقد البيانات","يفقد المتوسط"],"answer":"A","why":"شريحة ١٨: the model may start capturing noise and irrelevant variations."},
+    {"type":"mcq","q":"زيادة الكلاسترز مكلفة زمنيًا لأن:","options":["بتزود التكرارات والحسابات","لأنها بتحذف نقط","لأنها بتحسب المتوسط مرتين","لأنها بتغيّر البيانات"],"answer":"A","why":"شريحة ١٨: (time costly) leads to more iterations and computations."},
+    {"type":"mcq","q":"في بيانات DIGITS، كل صورة حجمها:","options":["8×8 بكسل","28×28 بكسل","128×128 بكسل","16×16 بكسل"],"answer":"A","why":"شريحة ٢٠: Image data size 8*8، وشبيهة بـMNIST اللي بتكون أكبر."},
+    {"type":"mcq","q":"عدد خصائص كل عينة في DIGITS:","options":["64","8","10","1797"],"answer":"A","why":"شريحة ٢٦: Each 8x8 pixels (features) ⟹ ٦٤ خاصية."},
+    {"type":"mcq","q":"عدد الفئات في DIGITS:","options":["10","8","64","1797"],"answer":"A","why":"شريحة ٢٦: 10 classes (10 clusters)."},
+    {"type":"mcq","q":"PCA(n_components=2) في الكود بيعمل إيه؟","options":["بيقلل كل سجل من ٦٤ لـ٢ مكون","بيحذف الفئات","بيجمّع البيانات","بيحسب inertia"],"answer":"A","why":"شريحة ٢٦: PCA_obj.transform(data) to convert 64*1 into 2*1."},
+    {"type":"mcq","q":"الفرق بين fit وtransform في PCA:","options":["fit بيتعلم المحاور، وtransform بيطبّقها","الاتنين نفس الحاجة","fit بيحذف البيانات","transform بيحسب المتوسط"],"answer":"A","why":"شريحة ٢٦: fit(data) للتعلم، transform(data) للتحويل."},
+    {"type":"mcq","q":"في الكود، الموديلات اتدربت على:","options":["البيانات المخفّضة والبيانات الأصلية (٦٤ بعد)","البيانات الأصلية بس","البيانات المخفّضة بس","التسميات"],"answer":"A","why":"شريحة ٢٧: K-means على reduced_data وعلى data الأصلية."},
+    {"type":"mcq","q":"init='k-means++' معناها:","options":["طريقة تهيئة للمراكز الأولية","عدد الكلاسترز","عدد التكرارات","مقياس الخطأ"],"answer":"A","why":"شريحة ٢٧: KMeans(init='k-means++', n_clusters=n_digits, n_init=4)."},
+    {"type":"mcq","q":"n_init في KMeans:","options":["عدد مرات إعادة التهيئة العشوائية","عدد الكلاسترز","عدد الخصائص","عدد التكرارات الداخلية"],"answer":"A","why":"شريحة ٢٧ و٤١: n_init لتقليل أثر العشوائية (الافتراضي 10)."},
+    {"type":"mcq","q":"في المقارنة بين التوقّع من البيانات الأصلية والمخفّضة:","options":["التوقّع من الأصلية أقرب للحقيقة لأن فيه معلومة أكتر","المخفّضة أدق","الاتنين متساويين","مفيش مقارنة"],"answer":"A","why":"شريحة ٣٠ و٣٣: مقارنة التوقّع من الأصلية ومن PCA مع ground truth — والتقليل بيخسّر معلومة."},
+    {"type":"mcq","q":"الألوان في رسم الفئات المتوقعة بتمثّل:","options":["التسميات المتوقعة من K-means","التسميات الحقيقية","المراكز","عدد النقط"],"answer":"A","why":"شريحة ٢٤: Colors are based on PREDICTED Labels using K-means Alg."},
+    {"type":"mcq","q":"رسم المراكز للموديل المدرّب على البيانات الأصلية محتاج:","options":["تحويل المراكز (٦٤ بعد) لـ٢ بعد بـPCA_obj.transform","رسمها زي ما هي","حذفها","ضربها في K"],"answer":"A","why":"شريحة ٣٥: centroids_2 = PCA_obj.transform(centroids_1)."},
+    {"type":"mcq","q":"سبب ظهور أخطاء في تجميع DIGITS:","options":["الـclustering بيجمّع بالقرب مش بالفئة الحقيقية","الكود غلط","PCA بتغلط","البيانات ناقصة"],"answer":"A","why":"شريحة ٢٥: See, here the K-means has an error percentage."}
+  ]
+}
