@@ -1,0 +1,193 @@
+/* DSAI 203 — lecture reader.
+   بيقرا content/lectures/NN.json ويرسم المحاضرة: أجزاء، شرائح، شرح، مصطلحات، جداول، وأسئلة محلولة. */
+
+const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+const toArNum = (n) => String(n).replace(/\d/g, (d) => AR_DIGITS[+d]);
+const num = (n) => toArNum(n);
+const pad2 = (n) => toArNum(String(n).padStart(2, "0"));
+
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+/* عزل المصطلح الإنجليزي جوه النص العربي عشان الحروف ما تتلخبطش */
+const isolateParens = (s) => String(s).replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069");
+const isolateLtr = (s) => String(s).replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
+const dirify = (s) => isolateLtr(isolateParens(String(s == null ? "" : s)));
+const prose = (s) => esc(dirify(s));
+
+function idFromURL() {
+  const p = new URLSearchParams(location.search);
+  return p.get("id") || "01";
+}
+
+function renderTable(b) {
+  const head = (b.head || []).map((h) => `<th>${esc(dirify(h))}</th>`).join("");
+  const rows = (b.rows || []).map((r) =>
+    `<tr>${r.map((c) => `<td>${prose(c)}</td>`).join("")}</tr>`).join("");
+  return `<div class="table-wrap"><table class="dtable">${head ? `<thead><tr>${head}</tr></thead>` : ""}<tbody>${rows}</tbody></table></div>`;
+}
+
+function renderBlocks(blocks) {
+  let out = "";
+  let openTerms = false;
+  const closeTerms = () => { if (openTerms) { out += "</dl>"; openTerms = false; } };
+
+  (blocks || []).forEach((b) => {
+    if (b.type === "term") {
+      if (!openTerms) { out += '<dl class="terms">'; openTerms = true; }
+      out += `<div class="term"><dt>${esc(b.t)}</dt><dd>${prose(b.d)}</dd></div>`;
+      return;
+    }
+    closeTerms();
+
+    if (b.type === "explain") {
+      const rows = [["يعني إيه", b.what], ["ليه", b.why], ["مثال", b.example]];
+      if (b.trap) rows.push(["الغلطة", b.trap]);
+      out += `<div class="explain">` + rows.filter(([, v]) => v).map(([k, v]) =>
+        `<div class="ex${k === "الغلطة" ? " ex-trap" : ""}">
+           <span class="ex-k">${k}</span>
+           <div class="ex-body"><p>${prose(v)}</p></div>
+         </div>`).join("") + `</div>`;
+    } else if (b.type === "answer") {
+      const lines = String(b.text).split("\n").filter((l) => l.trim());
+      out += `<div class="worked">
+        <span class="label">محلول</span>
+        <div class="worked-ar">${lines.map((l) => `<p>${prose(l)}</p>`).join("")}</div>
+      </div>`;
+    } else if (b.type === "code") {
+      out += `<div class="code"><button class="copy" type="button">copy</button><pre>${esc((b.lines || []).join("\n"))}</pre></div>`;
+    } else if (b.type === "note") {
+      out += `<div class="note"><span class="label">خد بالك</span><p>${prose(String(b.text).replace(/^خد بالك\s*/, ""))}</p></div>`;
+    } else if (b.type === "table") {
+      out += renderTable(b);
+    } else if (b.type === "steps") {
+      out += `<ol class="steps-list">${(b.items || []).map((i) => `<li>${prose(i)}</li>`).join("")}</ol>`;
+    } else if (b.type === "quote") {
+      out += `<blockquote class="pull">${prose(b.text)}</blockquote>`;
+    } else if (b.type === "text") {
+      out += `<p>${prose(b.text)}</p>`;
+    }
+  });
+  closeTerms();
+  return out;
+}
+
+function renderSlide(s) {
+  return `
+  <article class="slide" id="s${s.n}">
+    <div class="slide-head">
+      <span class="slide-n">${num(s.n)}</span>
+      <h3>${esc(s.title_ar)}</h3>
+    </div>
+    ${renderBlocks(s.blocks)}
+  </article>`;
+}
+
+function renderLecture(course, lec, data) {
+  const idx = course.lectures.findIndex((l) => l.id === lec.id);
+  const prev = course.lectures[idx - 1];
+  const next = course.lectures[idx + 1];
+
+  const toc = data.parts.map((p) => `<a href="#${p.id}"><b>${esc(p.range || "")}</b>${esc(p.title_ar)}</a>`).join("");
+
+  const parts = data.parts.map((p) => `
+    <section class="part" id="${p.id}">
+      <div class="part-head">
+        ${p.range ? `<span class="range">شرائح ${esc(p.range)}</span>` : ""}
+        <h2>${esc(p.title_ar)}</h2>
+      </div>
+      ${p.summary_ar ? `<div class="part-sum"><p>${prose(p.summary_ar)}</p></div>` : ""}
+      ${p.slides.map(renderSlide).join("")}
+    </section>`).join("");
+
+  const pager = (l, kind) => l ? `
+    <a href="lecture.html?id=${l.id}">
+      <span class="k">${kind === "prev" ? "المحاضرة السابقة" : "المحاضرة التالية"}</span>
+      <span class="t">${esc(l.title_ar)}${l.status !== "published" ? " · لسه مش جاهزة" : ""}</span>
+    </a>` : `<span></span>`;
+
+  document.title = `المحاضرة ${num(data.n)}: ${data.title_ar} — DSAI 203`;
+
+  return `
+  <section class="lec-hero">
+    <div class="wrap lec-hero-in">
+      <div class="crumbs">
+        <a href="index.html">DSAI 203</a> <span>/</span>
+        <a href="index.html#lectures">المحاضرات</a> <span>/</span>
+        <span>المحاضرة ${num(data.n)} من ${num(course.lectures.filter((l) => l.kind !== "intro").length)}</span>
+      </div>
+      <h1>${esc(data.title_ar)}</h1>
+      <div class="en-title">${esc(data.title_en || "")}</div>
+      <p class="lede">${esc(data.subtitle_ar || "")}</p>
+      <div class="lec-meta">
+        <span>${num(data.stats.slides)} شريحة</span><span class="sep">·</span>
+        <span>${num(data.stats.parts)} أجزاء</span><span class="sep">·</span>
+        <span>${num(data.stats.terms)} مصطلح</span><span class="sep">·</span>
+        <span>حوالي ${num(data.stats.minutes)} دقيقة قراية</span>
+      </div>
+      <div class="hero-actions" style="margin-top:.4rem">
+        <a class="btn btn-primary" href="#${data.parts[0].id}">ابدأ القراءة <span aria-hidden="true">←</span></a>
+        ${data.pdf ? `<a class="btn btn-ghost" href="${esc(data.pdf)}" download>نزّل الـ PDF</a>` : ""}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="outcomes">
+      <h2>بعد المحاضرة دي هتعرف</h2>
+      <ul>${(data.outcomes || []).map((o) => `<li><span>${prose(o)}</span></li>`).join("")}</ul>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="أجزاء المحاضرة">${toc}</nav>
+    ${parts}
+    <div class="lec-end">
+      ${data.pdf ? `<div class="pdf-card">
+        <div>
+          <strong>الملف الكامل للتحميل</strong>
+          <span>${num(data.stats.slides)} شريحة مشروحة، والمصطلحات، وأسئلة المحاضرة محلولة — جاهز للطبع والتلخيص عليه.</span>
+        </div>
+        <a class="btn btn-ink" href="${esc(data.pdf)}" download>نزّل الـ PDF</a>
+      </div>` : ""}
+      <div class="pager">
+        ${pager(prev, "prev")}
+        ${pager(next, "next")}
+      </div>
+    </div>
+  </div>`;
+}
+
+function wireCopyButtons() {
+  document.querySelectorAll(".copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const pre = btn.parentElement.querySelector("pre");
+      try {
+        await navigator.clipboard.writeText(pre.innerText);
+        btn.textContent = "copied";
+        setTimeout(() => { btn.textContent = "copy"; }, 1400);
+      } catch (e) { btn.textContent = "copy failed"; }
+    });
+  });
+}
+
+async function main() {
+  const id = idFromURL();
+  const [course, data] = await Promise.all([
+    fetch("content/course.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch(`content/lectures/${id}.json`, { cache: "no-cache" }).then((r) => {
+      if (!r.ok) throw new Error("no lecture " + id);
+      return r.json();
+    }),
+  ]);
+  const lec = course.lectures.find((l) => l.id === id) || { id };
+  document.getElementById("app").innerHTML = renderLecture(course, lec, data);
+  wireCopyButtons();
+}
+
+main().catch((e) => {
+  console.error(e);
+  document.getElementById("app").innerHTML =
+    '<div class="wrap"><div class="soon"><h1>المحاضرة دي لسه مش جاهزة</h1><p>الشرح بتاعها بيتكتب دلوقتي. المحاضرات الجاهزة موجودة على <a href="index.html#lectures" style="text-decoration:underline">الصفحة الرئيسية</a>.</p></div></div>';
+});

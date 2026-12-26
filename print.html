@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PDF</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: #14181d; }
+  body {
+    font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "IBM Plex Sans Arabic", serif;
+    font-size: 11.2pt; line-height: 1.85; direction: rtl;
+  }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+  .cover .kicker { font-size: 10pt; letter-spacing: .18em; color: #1d4ed8; font-weight: 700; }
+  .cover h1 { font-size: 27pt; line-height: 1.35; margin: 6mm 0 2mm; font-weight: 700; }
+  .cover .en { font-size: 13pt; color: #5a6270; direction: ltr; text-align: right; margin-bottom: 10mm; }
+  .cover .meta { font-size: 11pt; color: #3a4250; line-height: 2; }
+  .cover .rule { height: 3px; width: 46mm; background: #1d4ed8; margin: 8mm 0; }
+  .cover .note { font-size: 9.5pt; color: #6b7280; max-width: 120mm; line-height: 1.8; }
+  .cover ul { padding-inline-start: 5mm; font-size: 10.5pt; }
+  .cover li { margin-bottom: 1.5mm; }
+
+  h2.part-title {
+    font-size: 16pt; margin: 0 0 2mm; padding-bottom: 2mm; border-bottom: 2px solid #14181d;
+    page-break-after: avoid;
+  }
+  .part { page-break-before: always; }
+  .part:first-of-type { page-break-before: auto; }
+  .part-range { font-size: 9pt; letter-spacing: .1em; color: #1d4ed8; font-weight: 700; margin-bottom: 1mm; }
+  .part-sum { font-size: 10.5pt; color: #3a4250; margin: 0 0 5mm; page-break-after: avoid; }
+
+  .slide { margin: 0 0 5mm; page-break-inside: avoid; }
+  .slide h3 {
+    font-size: 12pt; margin: 0 0 1.5mm; line-height: 1.5; font-weight: 700;
+    page-break-after: avoid;
+  }
+  .slide h3 .n {
+    display: inline-block; min-width: 7mm; height: 7mm; line-height: 7mm; text-align: center;
+    background: #14181d; color: #fff; border-radius: 3px; font-size: 8.5pt; margin-inline-end: 2.5mm;
+    font-family: "Noto Sans Arabic", sans-serif;
+  }
+  p { margin: 0 0 1.8mm; }
+  .ex { margin: 0 0 1.6mm; display: block; }
+  .ex-k {
+    display: inline-block; font-size: 8.6pt; font-weight: 700; color: #1d4ed8;
+    border: 1px solid #c9d6f5; background: #f2f5fd; border-radius: 4px; padding: 0 2mm; margin-inline-end: 2mm;
+    vertical-align: 1px;
+  }
+  .ex-trap .ex-k { color: #a8410c; border-color: #f0cdb8; background: #fdf3ec; }
+  .ex-body { display: block; }
+  .ex-body p { margin: 0 0 1.2mm; }
+
+  dl.terms { margin: 1.5mm 0 2.5mm; padding: 0; }
+  .term { display: block; margin-bottom: 1.2mm; page-break-inside: avoid; }
+  .term dt {
+    display: inline; font-weight: 700; font-size: 10.5pt; color: #14181d;
+    direction: ltr; unicode-bidi: isolate;
+  }
+  .term dd { display: inline; margin: 0; font-size: 10.5pt; color: #2c333d; }
+  .term dd::before { content: " — "; }
+
+  .worked { border-inline-start: 3px solid #1d4ed8; background: #f5f7fc; padding: 2mm 3mm; margin: 1.5mm 0 2.5mm; page-break-inside: avoid; }
+  .worked .label, .note .label { font-size: 8.6pt; font-weight: 700; color: #1d4ed8; display: block; margin-bottom: .8mm; }
+  .note { border: 1px solid #e3e7ee; border-inline-start: 3px solid #a8410c; padding: 2mm 3mm; margin: 1.5mm 0 2.5mm; background: #fdfaf7; page-break-inside: avoid; }
+  .note .label { color: #a8410c; }
+  blockquote.pull {
+    margin: 1.5mm 0 2.5mm; padding: 2mm 3mm; background: #f4f6fb; border-inline-start: 3px solid #1d4ed8;
+    font-size: 11pt; font-weight: 600; page-break-inside: avoid;
+  }
+  ol.steps-list { margin: 1mm 0 2.5mm; padding-inline-start: 6mm; }
+  ol.steps-list li { margin-bottom: 1mm; }
+
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3mm; font-size: 10pt; page-break-inside: avoid; }
+  th { background: #eef2fb; color: #16357f; text-align: right; font-weight: 700; padding: 1.6mm 2mm; border: 1px solid #dbe2ef; font-size: 9.5pt; }
+  td { padding: 1.4mm 2mm; border: 1px solid #e6eaf1; vertical-align: top; }
+
+  .code { background: #f5f6f8; border: 1px solid #e2e6ec; border-radius: 4px; padding: 2mm; margin: 1.5mm 0 2.5mm; direction: ltr; text-align: left; font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; white-space: pre-wrap; page-break-inside: avoid; }
+  .code .copy { display: none; }
+  .code pre { margin: 0; font-family: inherit; white-space: pre-wrap; }
+
+  .doc-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #d8dde5; font-size: 8.5pt; color: #7a828e; }
+</style>
+</head>
+<body>
+<main id="doc"><p style="padding:20mm">…</p></main>
+<script>
+const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const num = (n) => String(n).replace(/\d/g, (d) => AR[+d]);
+const esc = (s) => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const iso = (s) => String(s == null ? "" : s)
+  .replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069")
+  .replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
+const P = (s) => esc(iso(s));
+
+function table(b) {
+  const head = (b.head || []).map((h) => `<th>${esc(iso(h))}</th>`).join("");
+  const rows = (b.rows || []).map((r) => `<tr>${r.map((c) => `<td>${P(c)}</td>`).join("")}</tr>`).join("");
+  return `<table>${head ? `<thead><tr>${head}</tr></thead>` : ""}<tbody>${rows}</tbody></table>`;
+}
+
+function blocks(bs) {
+  let out = "", open = false;
+  const close = () => { if (open) { out += "</dl>"; open = false; } };
+  (bs || []).forEach((b) => {
+    if (b.type === "term") {
+      if (!open) { out += '<dl class="terms">'; open = true; }
+      out += `<div class="term"><dt>${esc(b.t)}</dt><dd>${P(b.d)}</dd></div>`;
+      return;
+    }
+    close();
+    if (b.type === "explain") {
+      const rows = [["يعني إيه", b.what], ["ليه", b.why], ["مثال", b.example]];
+      if (b.trap) rows.push(["الغلطة", b.trap]);
+      out += `<div class="explain">` + rows.filter(([, v]) => v).map(([k, v]) =>
+        `<div class="ex${k === "الغلطة" ? " ex-trap" : ""}"><span class="ex-k">${k}</span><div class="ex-body"><p>${P(v)}</p></div></div>`).join("") + `</div>`;
+    } else if (b.type === "answer") {
+      out += `<div class="worked"><span class="label">محلول</span>${String(b.text).split("\n").filter((l) => l.trim()).map((l) => `<p>${P(l)}</p>`).join("")}</div>`;
+    } else if (b.type === "note") {
+      out += `<div class="note"><span class="label">خد بالك</span><p>${P(String(b.text).replace(/^خد بالك\s*/, ""))}</p></div>`;
+    } else if (b.type === "quote") {
+      out += `<blockquote class="pull">${P(b.text)}</blockquote>`;
+    } else if (b.type === "table") {
+      out += table(b);
+    } else if (b.type === "steps") {
+      out += `<ol class="steps-list">${(b.items || []).map((i) => `<li>${P(i)}</li>`).join("")}</ol>`;
+    } else if (b.type === "code") {
+      out += `<div class="code"><pre>${esc((b.lines || []).join("\n"))}</pre></div>`;
+    } else if (b.type === "text") {
+      out += `<p>${P(b.text)}</p>`;
+    }
+  });
+  close();
+  return out;
+}
+
+function slide(s) {
+  return `<section class="slide"><h3><span class="n">${num(s.n)}</span>${esc(s.title_ar)}</h3>${blocks(s.blocks)}</section>`;
+}
+
+function doc(course, d) {
+  const cover = `
+  <section class="cover">
+    <div class="kicker">ZEWAIL CITY · DSAI 203 · FALL 2026</div>
+    <h1>${esc(d.title_ar)}</h1>
+    <div class="en">${esc(d.title_en || "")}</div>
+    <div class="rule"></div>
+    <div class="meta">
+      المحاضرة ${num(d.n)} من ${num(course.lectures.filter((l) => l.kind !== "intro").length)}<br>
+      الكورس: ${esc(course.code)} — ${esc(course.title_ar)}<br>
+      المحاضر: ${esc(course.instructor || "")}
+    </div>
+    <div class="rule"></div>
+    <div class="note">
+      <strong>بعد ما تخلص الملف ده هتعرف:</strong>
+      <ul>${(d.outcomes || []).map((o) => `<li>${P(o)}</li>`).join("")}</ul>
+      الملف مبني على شرائح المحاضرة الرسمية للكورس. المصطلح الإنجليزي سايبه إنجليزي لأنه هو اللي في الامتحان.
+    </div>
+  </section>`;
+
+  const parts = d.parts.map((p) => `
+    <section class="part">
+      <div class="part-range">${esc(p.range || "")}</div>
+      <h2 class="part-title">${esc(p.title_ar)}</h2>
+      ${p.summary_ar ? `<p class="part-sum">${P(p.summary_ar)}</p>` : ""}
+      ${p.slides.map(slide).join("")}
+    </section>`).join("");
+
+  return cover + parts + `<div class="doc-foot">${esc(course.code)} — ${esc(d.title_ar)} · شرح مبني على شرائح المحاضرة · ${esc(course.institution)}</div>`;
+}
+
+(async () => {
+  const id = new URLSearchParams(location.search).get("id") || "01";
+  const course = await (await fetch("content/course.json", { cache: "no-cache" })).json();
+  const d = await (await fetch(`content/lectures/${id}.json`, { cache: "no-cache" })).json();
+  document.title = `DSAI203-L${id}-${d.title_en || d.title_ar}`;
+  document.getElementById("doc").innerHTML = doc(course, d);
+  document.body.setAttribute("data-ready", "1");
+})();
+</script>
+</body>
+</html>

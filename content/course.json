@@ -1,0 +1,112 @@
+{
+  "code": "DSAI 203",
+  "title_ar": "تكامل البيانات وتصويرها",
+  "title_en": "Data Integration and Visualization",
+  "institution": "Zewail City of Science and Technology",
+  "instructor": "Dr. Saeed Mohsen",
+  "source_note": "الشرح مبني على شرائح المحاضرات الرسمية للكورس (DSAI 203 — Fall 2026، د. سعيد محسن)، ١٢ محاضرة نزلت على Moodle.",
+  "exam": "الامتحان النهائي: الثلاثاء ٥ يناير ٢٠٢٧، ٤:٠٠–٦:٠٠ العصر",
+  "total_lectures": 12,
+  "lectures": [
+    {
+      "id": "00",
+      "n": 0,
+      "kind": "intro",
+      "title_ar": "مقدمة الكورس",
+      "title_en": "Course Introduction",
+      "status": "soon",
+      "summary_ar": "شرائح المحاضرة التمهيدية: الكورس بيتكلم عن إيه، وخطة المحاضرات."
+    },
+    {
+      "id": "01",
+      "n": 1,
+      "title_ar": "مقدمة في تصوير البيانات",
+      "title_en": "Introduction to Data Visualization",
+      "status": "published",
+      "file": "content/lectures/01.json",
+      "pdf": "assets/pdf/DSAI203-L01-Introduction-to-Data-Visualization-AR.pdf",
+      "summary_ar": "ليه بنحوّل الأرقام لرسم أصلًا، والـ preattentive attributes، وأنواع البيانات الثلاثة، وإزاي تستخدم اللون صح — وليه الأحمر والأخضر مع بعض غلط.",
+      "meta": "٧٥ شريحة · ٩ أجزاء · ملف PDF"
+    },
+    {
+      "id": "02",
+      "n": 2,
+      "title_ar": "أنواع الرسوم البيانية",
+      "title_en": "Charts Types",
+      "status": "soon",
+      "summary_ar": "كل نوع رسم بياني بيخدم إيه، وإمتى تختاره وإمتى يكون غلط."
+    },
+    {
+      "id": "03",
+      "n": 3,
+      "title_ar": "أمثلة داشبورد (١)",
+      "title_en": "Dashboard Examples 1",
+      "status": "soon",
+      "summary_ar": "داشبوردات حقيقية تتقرا وتتفكك: كل عنصر بيرد على أي سؤال."
+    },
+    {
+      "id": "04",
+      "n": 4,
+      "title_ar": "أمثلة داشبورد (٢)",
+      "title_en": "Dashboard Examples 2",
+      "status": "soon",
+      "summary_ar": "تكملة الأمثلة: تخطيط الداشبورد، وترتيب العناصر، والأخطاء الشائعة."
+    },
+    {
+      "id": "05",
+      "n": 5,
+      "title_ar": "مكتبة amCharts",
+      "title_en": "amCharts Library",
+      "status": "soon",
+      "summary_ar": "بناء الرسوم بالكود: سيريز، محاور، تولتيب، وأول شارت شغال."
+    },
+    {
+      "id": "06",
+      "n": 6,
+      "title_ar": "القيم الذاتية والمتجهات الذاتية",
+      "title_en": "Eigenvalues and Eigenvectors",
+      "status": "soon",
+      "summary_ar": "المتجه اللي المصفوفة بتغيّر طوله بس ومش بتغيّر اتجاهه — والأساس اللي PCA واقف عليه."
+    },
+    {
+      "id": "07",
+      "n": 7,
+      "title_ar": "تحليل المكونات الرئيسية",
+      "title_en": "Principal Component Analysis (PCA)",
+      "status": "soon",
+      "summary_ar": "تقليل الأبعاد: إزاي تختصر ٢٠ عمود في ٢ وتخسر أقل حاجة ممكنة."
+    },
+    {
+      "id": "08",
+      "n": 8,
+      "title_ar": "استخلاص الرؤى من البيانات",
+      "title_en": "Data Insights",
+      "status": "soon",
+      "summary_ar": "من الرسم لاستنتاج: إزاي تقرا الشارت وتطلع منه قرار."
+    },
+    {
+      "id": "09",
+      "n": 9,
+      "title_ar": "تصوير البيانات متعددة الفئات",
+      "title_en": "Visualization of Multi-Class Data",
+      "status": "soon",
+      "summary_ar": "لما البيانات أكتر من فئتين: فصل الفئات، والتشتت، والحدود بينها."
+    },
+    {
+      "id": "10",
+      "n": 10,
+      "title_ar": "تحسين الصور قبل التصوير",
+      "title_en": "Image Enhancement Before Visualization",
+      "status": "soon",
+      "summary_ar": "الصورة كبيانات: تحسين التباين والإضاءة قبل ما ترسمها."
+    },
+    {
+      "id": "11",
+      "n": 11,
+      "title_ar": "تصوير الصور الطبية",
+      "title_en": "Visualization of Medical Images",
+      "status": "soon",
+      "summary_ar": "تصوير الأشعة والصور الطبية: الطبقات، والنوافذ، والقراءة التشخيصية."
+    }
+  ]
+}

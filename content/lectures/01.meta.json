@@ -1,0 +1,17 @@
+{
+  "id": "01",
+  "n": 1,
+  "title_ar": "مقدمة في تصوير البيانات",
+  "title_en": "Introduction to Data Visualization",
+  "subtitle_ar": "ليه بنحوّل الأرقام لرسم أصلًا، وإيه اللي مخنا بيشوفه قبل ما تفكر، وأنواع البيانات الثلاثة، وإزاي تستخدم اللون صح.",
+  "pdf": "assets/pdf/DSAI203-L01-Introduction-to-Data-Visualization-AR.pdf",
+  "stats": { "slides": 75, "parts": 8, "terms": 62, "minutes": 60 },
+  "outcomes": [
+    "تقول بجملة واحدة ليه الجدول مش كفاية والرسم بيكشف حاجة الجدول بيخبيها، وتوضح ده بمثال الأرقام الأربع.",
+    "تعدّد الـ preattentive attributes (اللون، الحجم، الطول، الموضع، الشكل…) وتشرح إزاي بتخلّي عينك تلاقي الحاجة قبل ما تعدّ.",
+    "تفرّق بين categorical وordinal وquantitative، وتفرّق جوه quantitative بين discrete وcontinuous.",
+    "تبص على أي شارت وتقول كل متغير فيه نوعه إيه واترمّز إزاي (موضع، لون، طول…).",
+    "تختار نوع اللون الصح للمهمة: sequential، diverging، categorical، highlight، أو alert — وتقول ليه.",
+    "تشرح color vision deficiency وأنواعها الثلاثة، وتقول ليه «ماتستخدمش أحمر وأخضر وبرتقالي وبنّي مع بعض» أدق من «الأحمر والأخضر»."
+  ]
+}
