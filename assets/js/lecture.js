@@ -236,6 +236,7 @@ function renderLecture(course, lec, data, qdata) {
         <div class="film-badge">فيلم المحاضرة · شوفها الأول</div>
         <div class="film-wrap">
           <video class="film-video" controls preload="metadata" playsinline poster="${esc(data.film_poster || "")}" src="${esc(data.film)}"></video>
+          <button class="film-play" type="button" aria-label="شغّل الفيلم"><span>▶</span> شغّل الفيلم</button>
         </div>
         <div class="film-foot">
           <span>المحاضرة كاملة بالصوت، فصل ورا فصل — كل فصل بيقف على رقم شفته بيتغيّر، وبعده غلطة شائعة، وبعده وقفة.</span>
@@ -284,6 +285,17 @@ function renderLecture(course, lec, data, qdata) {
   </div>`;
 }
 
+function wireFilm() {
+  document.querySelectorAll(".film-wrap").forEach((wrap) => {
+    const v = wrap.querySelector("video");
+    const b = wrap.querySelector(".film-play");
+    if (!v || !b) return;
+    b.addEventListener("click", () => { v.play(); b.classList.add("is-hidden"); });
+    v.addEventListener("play", () => b.classList.add("is-hidden"));
+    v.addEventListener("pause", () => { if (v.currentTime === 0) b.classList.remove("is-hidden"); });
+  });
+}
+
 function wireCopyButtons() {
   document.querySelectorAll(".copy").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -312,6 +324,7 @@ async function main() {
   MANIFEST = manifest || {};
   document.getElementById("app").innerHTML = renderLecture(course, { id }, data, qdata);
   wireCopyButtons();
+  wireFilm();
 }
 
 main().catch((e) => {

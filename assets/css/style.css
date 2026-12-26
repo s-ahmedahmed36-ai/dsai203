@@ -996,3 +996,12 @@ ol.design-parts li { line-height: 1.85; color: #2a2a24; }
 .film-foot span { max-width: 62ch; }
 .film-foot .btn { border-color: rgba(255,255,255,.22); color: #eef0f3; }
 @media (max-width: 640px) { .film-hero { padding: .8rem; border-radius: 16px; } }
+
+/* film card: white, contained, obvious */
+.film-hero { background: #fff; color: #14181f; max-width: 880px; margin: 1.5rem 0 0; padding: 1rem; border-radius: 18px; box-shadow: 0 26px 60px rgba(0,0,0,.35); }
+.film-hero .film-badge { background: rgba(59,108,226,.1); color: #1d4ed8; border-color: rgba(59,108,226,.35); }
+.film-hero .film-foot { color: #5b6069; }
+.film-hero .film-foot .btn { border-color: rgba(20,24,31,.22); color: #14181f; }
+.film-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; border: 0; cursor: pointer; background: linear-gradient(180deg, rgba(6,8,12,.25), rgba(6,8,12,.55)); color: #fff; font-family: inherit; font-size: 1rem; font-weight: 700; border-radius: 14px; transition: opacity .2s ease; }
+.film-play span { width: 84px; height: 84px; border-radius: 50%; background: #3b6ce2; display: grid; place-items: center; font-size: 1.9rem; padding-left: 6px; box-shadow: 0 12px 30px rgba(59,108,226,.5); }
+.film-play.is-hidden { opacity: 0; pointer-events: none; }
