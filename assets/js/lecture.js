@@ -232,6 +232,16 @@ function renderLecture(course, lec, data, qdata) {
       <h1>${esc(data.title_ar)}</h1>
       <div class="en-title">${esc(data.title_en || "")}</div>
       <p class="lede">${esc(data.subtitle_ar || "")}</p>
+      ${data.film ? `<div class="film-hero">
+        <div class="film-badge">فيلم المحاضرة · شوفها الأول</div>
+        <div class="film-wrap">
+          <video class="film-video" controls preload="metadata" playsinline poster="${esc(data.film_poster || "")}" src="${esc(data.film)}"></video>
+        </div>
+        <div class="film-foot">
+          <span>المحاضرة كاملة بالصوت، فصل ورا فصل — كل فصل بيقف على رقم شفته بيتغيّر، وبعده غلطة شائعة، وبعده وقفة.</span>
+          <a class="btn btn-ghost" href="${esc(data.film)}" download>نزّل الفيلم (MP4)</a>
+        </div>
+      </div>` : ""}
       <div class="lec-meta">
         <span>${num(data.stats.slides)} شريحة</span><span class="sep">·</span>
         <span>${num(data.stats.parts)} أجزاء</span><span class="sep">·</span>
@@ -245,20 +255,7 @@ function renderLecture(course, lec, data, qdata) {
     </div>
   </section>
 
-  ${data.film ? `<div class="wrap">
-    <section class="film">
-      <div class="film-head">
-        <span class="kicker">فيلم المحاضرة</span>
-        <h2>المحاضرة كاملة بالصوت، فصل ورا فصل</h2>
-        <p>نفس الشرح اللي في الصفحة، مسموع. كل فصل بيقف على رقم شفته بيتغيّر، وبعدها غلطة شائعة، وبعدها وقفة تفكّر فيها.</p>
-      </div>
-      <video class="film-video" controls preload="metadata" playsinline src="${esc(data.film)}"></video>
-      <div class="film-foot">
-        <a class="btn btn-ghost" href="${esc(data.film)}" download>نزّل الفيلم (MP4)</a>
-        <span>${num(data.film_chapters || 8)} فصول · حوالي ${num(data.film_minutes || 9)} دقايق</span>
-      </div>
-    </section>
-  </div>` : ""}
+
 
   <div class="wrap">
     <section class="outcomes">

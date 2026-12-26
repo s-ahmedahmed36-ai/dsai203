@@ -985,3 +985,14 @@ ol.design-parts li { line-height: 1.85; color: #2a2a24; }
 .film-video { width: 100%; aspect-ratio: 16 / 9; background: #0e1116; border-radius: 16px; margin-top: 1rem; box-shadow: 0 18px 40px rgba(14,17,22,.18); }
 .film-foot { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .9rem; color: #6b6f76; font-size: .92rem; }
 @media (max-width: 640px) { .film-head h2 { font-size: 1.25rem; } }
+
+/* ---- film, above the fold ---- */
+.film-hero { margin: 1.6rem 0 .2rem; background: #0e1116; border-radius: 20px; padding: 1.1rem 1.1rem 1rem; box-shadow: 0 24px 60px rgba(14,17,22,.28); }
+.film-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(59,108,226,.16); color: #9db4ff; border: 1px solid rgba(59,108,226,.4); font-weight: 700; font-size: .84rem; padding: .35rem .8rem; border-radius: 999px; margin-bottom: .8rem; }
+.film-badge::before { content: "▶"; font-size: .7rem; color: #3b6ce2; }
+.film-wrap { position: relative; }
+.film-video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 14px; background: #000; }
+.film-foot { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: .85rem; color: #9aa0aa; font-size: .92rem; line-height: 1.7; }
+.film-foot span { max-width: 62ch; }
+.film-foot .btn { border-color: rgba(255,255,255,.22); color: #eef0f3; }
+@media (max-width: 640px) { .film-hero { padding: .8rem; border-radius: 16px; } }
