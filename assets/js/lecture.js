@@ -12,8 +12,9 @@ const esc = (s) => String(s == null ? "" : s)
 
 /* عزل المصطلح الإنجليزي جوه النص العربي عشان الحروف ما تتلخبطش */
 const isolateParens = (s) => String(s).replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069");
+const isolateMath = (s) => String(s).replace(/\(([0-9λA-Za-z][0-9A-Za-z λ.,;؛+\-*/−·=]*)\)/g, "\u2066($1)\u2069");
 const isolateLtr = (s) => String(s).replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
-const dirify = (s) => isolateLtr(isolateParens(String(s == null ? "" : s)));
+const dirify = (s) => isolateLtr(isolateParens(isolateMath(String(s == null ? "" : s))));
 const AR2LAT = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
 const lat = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AR2LAT[d]);
 let MANIFEST = {};      /* assets/img/manifest.json */

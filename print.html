@@ -100,6 +100,7 @@ const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
 const num = (n) => String(n).replace(/\d/g, (d) => AR[+d]);
 const esc = (s) => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const iso = (s) => String(s == null ? "" : s)
+  .replace(/\(([0-9λA-Za-z][0-9A-Za-z λ.,;؛+\-*/−·=]*)\)/g, "\u2066($1)\u2069")
   .replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069")
   .replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
 const P = (s) => esc(iso(s));
