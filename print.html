@@ -162,7 +162,7 @@ function blocks(bs) {
 }
 
 function slide(s) {
-  return `<section class="slide"><h3><span class="n">${num(s.n)}</span>${esc(s.title_ar)}</h3>${blocks(s.blocks)}</section>`;
+  return `<section class="slide"><h3><span class="n">${num(s.n)}</span>${esc(s.title_ar)}</h3><div class="slide-src">المصدر: شريحة ${num(s.n)} من ملف المحاضرة</div>${blocks(s.blocks)}</section>`;
 }
 
 function doc(course, d, q) {

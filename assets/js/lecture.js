@@ -114,6 +114,7 @@ function renderSlide(s) {
       <span class="slide-n">${num(s.n)}</span>
       <h3>${esc(s.title_ar)}</h3>
     </div>
+    <div class="slide-src">المصدر: شريحة ${num(s.n)} من ملف المحاضرة</div>
     ${renderBlocks(s.blocks)}
   </article>`;
 }
