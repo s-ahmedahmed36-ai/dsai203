@@ -1,0 +1,28 @@
+{
+  "id": "08.exam2",
+  "intro": "الجزء الثاني: إكمال فراغ على المراجعة الإحصائية والتغاير والارتباط والإنتروبيا (بنفس شكل سؤال الـ ٥ درجات).",
+  "questions": [
+    {"type":"blank","q":"Variance measures the variation about the ……… value for one variable.","a":"mean","why":"شريحة ٢: variation about the mean value."},
+    {"type":"blank","q":"Covariance is used to compare the ……… between two different variables.","a":"correlation","why":"شريحة ٢: Covariance is used to compare the correlation between two variables."},
+    {"type":"blank","q":"In a normal distribution with μ = 70 and σ = ±3, about ……… % of the data lies between 67 and 73.","a":"68.2","why":"شريحة ٥: 68.2% بين 67 و73."},
+    {"type":"blank","q":"About ……… % of the data lies between 64 and 76.","a":"95.4","why":"شريحة ٥: 68.2% + 27.2% = 95.4%."},
+    {"type":"blank","q":"If the two distributions overlap, we need a ……… classifier to separate the classes.","a":"complex","why":"شريحة ٣: we will need a complex classifier to separate the classes."},
+    {"type":"blank","q":"If there is no overlap between the features, any model can easily ……… the classes.","a":"separate / classify","why":"شريحة ٣: أي موديل يقدر يفصل/يصنّف بسهولة."},
+    {"type":"blank","q":"Data that has no labels needs ……… .","a":"clustering","why":"شريحة ٣: data needs labels, so make clustering."},
+    {"type":"blank","q":"Two samples with the same mean but different ……… have equal area under their curves.","a":"variances","why":"شريحة ٧: Same Mean، Different Variances، والمساحة متساوية."},
+    {"type":"blank","q":"A ……… covariance indicates that the two variables move in the same direction.","a":"positive","why":"شريحة ١٠: Positive covariance ⟹ heading in the same direction."},
+    {"type":"blank","q":"A ……… covariance indicates that the variables shift in opposite directions.","a":"negative","why":"شريحة ١٠: Negative covariance ⟹ opposite direction."},
+    {"type":"blank","q":"The correlation coefficient measures the strength of a ……… relationship between two variables.","a":"linear","why":"شريحة ١١: strength of a linear relationship."},
+    {"type":"blank","q":"A correlation coefficient of ……… means there is no linear relationship.","a":"0 (zero)","why":"شريحة ١١: coefficient of 0 means no linear relationship."},
+    {"type":"blank","q":"A correlation coefficient of −1 describes a perfect ……… correlation.","a":"negative (inverse)","why":"شريحة ١١: −1 = perfect negative correlation."},
+    {"type":"blank","q":"Correlation between more than two pairs individually is called ……… correlation.","a":"cross","why":"شريحة ١٥: Cross Correlation = correlation between multiple pairs individually."},
+    {"type":"blank","q":"In Excel, the correlation matrix is produced from Data → Data Analysis → ……… .","a":"Correlation","why":"شريحة ١٥: Click Data → Data Analysis → Correlation."},
+    {"type":"blank","q":"In the Excel correlation dialog, Grouped By must be ……… because the data is arranged in columns.","a":"Columns","why":"شريحة ١٥: Ensure Grouped By: Columns."},
+    {"type":"blank","q":"Entropy is the average amount of ……… contained in each message received.","a":"information","why":"شريحة ١٧: average amount of information in each message."},
+    {"type":"blank","q":"The information content of a symbol S is I(S) = log₂(1 / ………).","a":"P(S)","why":"شريحة ١٨: I(S) = Log₂{1/P(S)}."},
+    {"type":"blank","q":"The entropy of a source is H(S) = −Σ P(Si) log₂ ……… .","a":"P(Si)","why":"شريحة ٢٠: H(S) = −Σ P(Si) log₂ P(Si)."},
+    {"type":"blank","q":"For the sequence abaacaadaa, the entropy is about ……… bits/symbol.","a":"1.375","why":"شريحة ٢٣: H(S) = 1.375 بت/رمز."},
+    {"type":"blank","q":"According to Shannon's source coding theorem, the maximum compression for a memoryless system equals the ……… of the source.","a":"entropy","why":"شريحة ٢٢: maximum compression = Entropy H(S) bits/symbol."},
+    {"type":"blank","q":"For the six-symbol example the entropy is ……… bits/symbol.","a":"2.3567","why":"شريحة ٢٥: H(S) = 2.3567 بت/رمز."}
+  ]
+}
