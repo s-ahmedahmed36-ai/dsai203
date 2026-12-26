@@ -1,0 +1,1083 @@
+{
+ "id": "05",
+ "intro": "أسئلة المحاضرة بنفس شكل امتحان الكورس: اختيار من متعدد، وأكمل الفراغ، وسؤال تصميم. كل إجابة جنبها رقم الشريحة اللي منها.",
+ "questions": [
+  {
+   "type": "mcq",
+   "q": "amCharts 5 هي:",
+   "options": [
+    "مكتبة JavaScript للرسوم التفاعلية",
+    "مكتبة بايثون للرسم",
+    "إطار عمل للويب",
+    "قاعدة بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: الإصدار الخامس من مكتبة amCharts للرسم بـ JavaScript، بتستخدم لإنشاء رسوم تفاعلية للمواقع والتطبيقات."
+  },
+  {
+   "type": "mcq",
+   "q": "كام فئة أساسية للشارتات في amCharts 5؟",
+   "options": [
+    "٩",
+    "٣",
+    "٥",
+    "١٢"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: ٩ فئات رئيسية، وتحت كل فئة فئات فرعية."
+  },
+  {
+   "type": "mcq",
+   "q": "أنهي فئة تناسب بيانات على محورين؟",
+   "options": [
+    "XY charts",
+    "Word cloud",
+    "Venn",
+    "Hierarchy"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: XY لعرض بيانات خطية أو متفرقة في بعدين."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Candlestick Series بيعرض إيه؟",
+   "options": [
+    "شموع بقيم open وhigh وlow وclose",
+    "أعمدة",
+    "خطوط ناعمة",
+    "خطوات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Displays candles with open, high, low, and close values."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ StepLine Series بيعرض إيه؟",
+   "options": [
+    "خط متدرّج (خطوات)",
+    "شمعة",
+    "دايرة",
+    "قمع"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Displays stepped line or area."
+  },
+  {
+   "type": "mcq",
+   "q": "O في OHLC معناها:",
+   "options": [
+    "Open: سعر بداية الفترة",
+    "Output",
+    "Order",
+    "Overall"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: O = Open، H = High، L = Low، C = Close."
+  },
+  {
+   "type": "mcq",
+   "q": "L في OHLC معناها:",
+   "options": [
+    "Low: أقل سعر في الفترة",
+    "Length",
+    "Line",
+    "Limit"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين Candlestick وOHLC:",
+   "options": [
+    "الاتنين بيعرضوا نفس الأربع قيم بشكل مختلف (شمعة مقابل أعواد)",
+    "الأول للتواريخ",
+    "التاني للأعمدة",
+    "مفيش فرق"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Candlestick شموع، OHLC أعواد، والاتنين بـ open/high/low/close."
+  },
+  {
+   "type": "mcq",
+   "q": "فئة Pie & Slice بتستخدم لـ:",
+   "options": [
+    "تصوير إزاي إجمالي بيتقسم لفئات",
+    "العلاقة بين متغيرين",
+    "المسارات",
+    "الخرايط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٤: بتساعدك تفهم النسبة اللي كل فئة بتساهم بيها في الكل."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Funnel Series بيعرض إيه؟",
+   "options": [
+    "قمع أفقي أو رأسي",
+    "هرم",
+    "دايرة",
+    "خريطة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٤: A horizontal or vertical funnel."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Pictorial Stacked Series بيعرض إيه؟",
+   "options": [
+    "شكل مخصص أفقي أو رأسي مقسوم لفئات",
+    "قمع",
+    "خط",
+    "شمعة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٤: A horizontal or vertical custom shape."
+  },
+  {
+   "type": "mcq",
+   "q": "فئة Radar بتستخدم لـ:",
+   "options": [
+    "محاور دايرية ثنائية الأبعاد وgauges",
+    "الخرايط",
+    "التدفّق",
+    "الأسهم"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: circular axis-based two-dimensional plots as well as gauges."
+  },
+  {
+   "type": "mcq",
+   "q": "المكافئ في XY لـ Radar Column هو:",
+   "options": [
+    "ColumnSeries",
+    "LineSeries",
+    "XYCursor",
+    "AxisRendererY"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: Radar Column = ColumnSeries."
+  },
+  {
+   "type": "mcq",
+   "q": "المكافئ في XY لـ RadarCursor هو:",
+   "options": [
+    "XYCursor",
+    "LineSeries",
+    "ColumnSeries",
+    "AxisRendererX"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨."
+  },
+  {
+   "type": "mcq",
+   "q": "MapPolygon بيستخدم لـ:",
+   "options": [
+    "أشكال الدول والمناطق",
+    "خطوط على الخريطة",
+    "علامات",
+    "شبكة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: Used to display shapes of countries and other regions."
+  },
+  {
+   "type": "mcq",
+   "q": "MapPoint بيستخدم لـ:",
+   "options": [
+    "علامات على الخريطة",
+    "أشكال الدول",
+    "الشبكة",
+    "الخطوط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Graticule هو:",
+   "options": [
+    "شبكة الخريطة (خطوط الطول والعرض)",
+    "حدود الدولة",
+    "علامة",
+    "خط مسار"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: Used to display a map grid."
+  },
+  {
+   "type": "mcq",
+   "q": "فئة Hierarchy بتستخدم لـ:",
+   "options": [
+    "بيانات متعددة المستويات في شجرة أب-ابن",
+    "الخرايط",
+    "الأسهم",
+    "الجزء من الكل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: branching parent-child tree."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Treemap بيمثّل القيمة بـ:",
+   "options": [
+    "المساحة",
+    "الطول",
+    "اللون",
+    "الشكل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: مستطيلات متداخلة بمساحات نسبية — وتشفير بالمساحة أقل دقة."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Sunburst Chart بيعرض:",
+   "options": [
+    "حلقات متداخلة من المركز للخارج",
+    "أعمدة",
+    "خط",
+    "خريطة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: Fixed أو Drill down، وكل حلقة مستوى."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Sankey Diagram بيمثّل إيه؟",
+   "options": [
+    "مسار قيمة عبر نقاط بمسارات سمكها بنسبة الكمية",
+    "أجزاء من كل",
+    "توزيع",
+    "علاقة متغيرين"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: Flow charts بتوضّح المسار الطبيعي لقيمة عبر نقاط، وأشهرها Sankey."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Chord Diagram من فئة:",
+   "options": [
+    "Flow charts",
+    "Pie charts",
+    "Map charts",
+    "Stock charts"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: Sankey وChord وArc من فئة التدفّق."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Word Cloud بيمثّل إيه؟",
+   "options": [
+    "وزن أو أهمية كل كلمة",
+    "أجزاء من كل",
+    "مسار تدفّق",
+    "تسلسل هرمي"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٨: visualize weight or importance of individual words."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ Venn Diagram بيستخدم لـ:",
+   "options": [
+    "السمات المشتركة بين عناصر بدواير متقاطعة",
+    "التدفّق",
+    "الأسهم",
+    "الخرايط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٩: overlapping circles."
+  },
+  {
+   "type": "mcq",
+   "q": "Stock chart أداة لـ:",
+   "options": [
+    "تصوير وتحليل البيانات الزمنية مع مؤشرات جاهزة",
+    "الخرايط",
+    "الجزء من كل",
+    "الشجرة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠: visualize date/time-based data and analyze it، والـ indicators أدوات جاهزة."
+  },
+  {
+   "type": "mcq",
+   "q": "Bollinger Bands من:",
+   "options": [
+    "المؤشرات المستخدمة كتير في شارت الأسهم",
+    "فئات الخرايط",
+    "أنواع السلاسل",
+    "أنواع المحاور"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠: Frequently Used Indicators."
+  },
+  {
+   "type": "mcq",
+   "q": "الصفحة محتاجة كام لغة عشان تشتغل فيها amCharts؟",
+   "options": [
+    "تلاتة: HTML وCSS وJavaScript",
+    "اتنين",
+    "واحدة",
+    "أربعة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣: HTML للبنية، CSS للشكل، JavaScript للسلوك والتفاعل."
+  },
+  {
+   "type": "mcq",
+   "q": "وظيفة HTML في الصفحة:",
+   "options": [
+    "البنية والحاوية اللي الشارت هيظهر فيها",
+    "الألوان",
+    "المنطق",
+    "البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣: structure/elements والـ container."
+  },
+  {
+   "type": "mcq",
+   "q": "وظيفة CSS:",
+   "options": [
+    "ألوان الصفحة وأحجامها وخطوطها وتخطيطها",
+    "البنية",
+    "المنطق",
+    "التفاعل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣."
+  },
+  {
+   "type": "mcq",
+   "q": "وظيفة JavaScript:",
+   "options": [
+    "منطق الشارت ومعالجة البيانات وإنشاء الرسومات",
+    "البنية",
+    "الألوان",
+    "الخطوط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣: behavior and interactivity."
+  },
+  {
+   "type": "mcq",
+   "q": "الطريقتين لتنظيم كود الصفحة:",
+   "options": [
+    "كل حاجة في ملف HTML واحد، أو فصل الكود في ملفات",
+    "ملف واحد بس",
+    "سيرفر بس",
+    "قاعدة بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٤: Method 1 كل حاجة في ملف، Method 2 فصل الملفات."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين Standalone وCDN في تحميل المكتبة:",
+   "options": [
+    "الأول ملفات محلية على جهازك، والتاني من الإنترنت وبتتخزن في المتصفح",
+    "الاتنين من الإنترنت",
+    "الاتنين محليين",
+    "مفيش فرق"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٦: standalone paths محلية، وCDN من cdn.amcharts.com."
+  },
+  {
+   "type": "mcq",
+   "q": "المتصفح مش بيدعم:",
+   "options": [
+    "تشغيل ملفات exe وقراءة/كتابة ملفات الجهاز",
+    "عرض HTML",
+    "تطبيق CSS",
+    "تشغيل JavaScript"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٧: لأسباب أمنية وخصوصية، لكن بيكتب cookies وcache."
+  },
+  {
+   "type": "mcq",
+   "q": "مين اللي بيوصل لقاعدة البيانات في تطبيق client-server؟",
+   "options": [
+    "سيرفر التطبيق",
+    "المتصفح مباشرة",
+    "الـ CSS",
+    "ملف HTML"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٨: السيرفر بيوصل لقواعد البيانات وينفّذ استعلامات ويصدّرها CSV/JSON."
+  },
+  {
+   "type": "mcq",
+   "q": "البيانات بتوصل لـ amCharts إزاي؟",
+   "options": [
+    "in-line جوه الكود، أو من ملف JSON/CSV محلي أو من URL",
+    "من قاعدة بيانات مباشرة",
+    "من CSS",
+    "من HTML بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٩: in-line أو من ملف بصيغتين JSON أو CSV، من الجهاز أو من سيرفر بعيد."
+  },
+  {
+   "type": "mcq",
+   "q": "ملف xy.js في amCharts مسؤول عن:",
+   "options": [
+    "نوع شارت XY (سلاسل ومحاور XY)",
+    "الثيم",
+    "الألوان",
+    "الخرايط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢: ملفات المكتبة بتتضمّن حسب نوع الشارت، وxy.js لشارتات XY."
+  },
+  {
+   "type": "blank",
+   "q": "amCharts 5 is a ……… library used to create interactive charts for websites and web applications.",
+   "a": "JavaScript charting",
+   "why": "شريحة ٢: مكتبة JavaScript لإنشاء رسوم تفاعلية."
+  },
+  {
+   "type": "blank",
+   "q": "عدد فئات الشارتات الرئيسية في amCharts 5: ………",
+   "a": "٩",
+   "why": "شريحة ٣."
+  },
+  {
+   "type": "blank",
+   "q": "الفئة اللي بتعرض بيانات خطية أو متفرقة في بعدين اسمها ………",
+   "a": "XY charts",
+   "why": "شريحة ٤."
+  },
+  {
+   "type": "blank",
+   "q": "……… displays candles with open, high, low, and close values.",
+   "a": "Candlestick Series",
+   "why": "شريحة ٤."
+  },
+  {
+   "type": "blank",
+   "q": "……… displays stepped line or area.",
+   "a": "StepLine Series",
+   "why": "شريحة ٤."
+  },
+  {
+   "type": "blank",
+   "q": "في OHLC: O = ……… ، H = ……… ، L = ……… ، C = ………",
+   "a": "Open — High — Low — Close",
+   "why": "شريحة ١١: سعر البداية، الأعلى، الأدنى، النهاية."
+  },
+  {
+   "type": "blank",
+   "q": "الفئة اللي بتوضّح إزاي إجمالي بيتقسم لفئات: ………",
+   "a": "Pie & Slice charts",
+   "why": "شريحة ١٤."
+  },
+  {
+   "type": "blank",
+   "q": "……… is a horizontal or vertical funnel.",
+   "a": "Funnel Series",
+   "why": "شريحة ١٤."
+  },
+  {
+   "type": "blank",
+   "q": "المكافئ في XY لـ RadarChart هو ………",
+   "a": "XYChart",
+   "why": "شريحة ١٨."
+  },
+  {
+   "type": "blank",
+   "q": "المكافئ في XY لـ Axis Renderer Radial هو ………",
+   "a": "AxisRendererY",
+   "why": "شريحة ١٨."
+  },
+  {
+   "type": "blank",
+   "q": "……… used to display shapes of countries and other regions.",
+   "a": "MapPolygon",
+   "why": "شريحة ٢٠."
+  },
+  {
+   "type": "blank",
+   "q": "……… used to display a map grid.",
+   "a": "Graticule",
+   "why": "شريحة ٢٠."
+  },
+  {
+   "type": "blank",
+   "q": "رسومات التسلسل الهرمي بتعرض بيانات في شجرة ………",
+   "a": "أب-ابن (parent-child)",
+   "why": "شريحة ٢٢."
+  },
+  {
+   "type": "blank",
+   "q": "……… بتوضّح المسار الطبيعي لقيمة أو عنصر عبر نقاط.",
+   "a": "Flow charts",
+   "why": "شريحة ٢٦: وأشهرها Sankey وChord."
+  },
+  {
+   "type": "blank",
+   "q": "……… used to visualize weight or importance of individual words.",
+   "a": "Word Clouds (tag clouds)",
+   "why": "شريحة ٢٨."
+  },
+  {
+   "type": "blank",
+   "q": "……… used to depict common characteristics between items via overlapping circles.",
+   "a": "Venn Diagrams",
+   "why": "شريحة ٢٩."
+  },
+  {
+   "type": "blank",
+   "q": "……… are ready made tools for analysis in stock charts.",
+   "a": "Indicators (المؤشرات)",
+   "why": "شريحة ٣٠."
+  },
+  {
+   "type": "blank",
+   "q": "التلات لغات اللي الصفحة محتاجاها: ……… و……… و………",
+   "a": "HTML — CSS — JavaScript",
+   "why": "شريحة ٣٣: بنية، شكل، سلوك."
+  },
+  {
+   "type": "blank",
+   "q": "المتصفح مش بيدعم قراءة وكتابة ……… على جهاز المستخدم لأسباب أمنية.",
+   "a": "الملفات",
+   "why": "شريحة ٣٧: بس بيكتب cookies وcache."
+  },
+  {
+   "type": "blank",
+   "q": "في تطبيق client-server، السيرفر بيوصل لـ ……… وينفّذ استعلامات.",
+   "a": "قواعد البيانات (database servers)",
+   "why": "شريحة ٣٨."
+  },
+  {
+   "type": "blank",
+   "q": "صيغتين الملفات اللي amCharts بتقراها: ……… و………",
+   "a": "JSON وCSV",
+   "why": "شريحة ٣٩."
+  },
+  {
+   "type": "blank",
+   "q": "الحاوية اللي الشارت بيترسم جواها في المثال اسمها ………",
+   "a": "chartdiv",
+   "why": "شريحة ٤٢–٤٣: div id='chartdiv' بارتفاع 80vh في CSS."
+  },
+  {
+   "type": "design",
+   "q": "سؤال تصميم (١٥ درجة): شركة عندها موقع بيبيع تذاكر فعاليات، وعايزة صفحة تحليلات (dashboard) لمدير التسويق. البيانات المتاحة: عدد الزيارات اليومية، عدد التسجيلات، عدد التذاكر المبيعة، الإيراد، وقنوات الوصول (search، social، email، direct). المطلوب: صمّم الداشبورد بأربع أجزاء، حدّد لكل جزء نوع الشارت المناسب من فئات amCharts، واشرح سبب الاختيار.",
+   "marks": "15",
+   "prompt": "المدير عايز في لمحة: الزيارات، نسبة التحويل من زيارة لتذكرة، الإيراد، وأفضل قناة.",
+   "parts": [
+    "Part 1 — القمع: زيارات → تسجيلات → تذاكر مبيعة.",
+    "Part 2 — الاتجاه: الزيارات والإيراد على آخر ٩٠ يوم.",
+    "Part 3 — القنوات: مساهمة كل قناة في الزيارات والإيراد.",
+    "Part 4 — المقارنة: أداء كل قناة مقابل هدف شهري.",
+    "الـ KPIs: الزيارات، نسبة التحويل، الإيراد، أفضل قناة."
+   ],
+   "model": [
+    "Part 1: Funnel Series من فئة Pie & Slice — لأنها معمولة لتصوير مراحل بتضيق (١٠٠٠ زائر → ٣٠٠ مسجل → ٥٠ مشتري)، وهي أنسب من الـ pie لأن فيها تدفّق ومراحل.",
+    "Part 2: XY chart بسلاسل Line (أو Smoothed Line) على محور DateAxis — الزمن على X والقيمة على Y، والزوم على مستوى اليوم بيسمح بالتفاصيل. لو محتاج مقارنة الأداء بين فترات، استخدم index chart منفصل.",
+    "Part 3: Pie chart أو XY chart بسلاسل Column — الـ pie للجزء من الكل بفئات قليلة (٤ قنوات)، والـ column للمقارنة الدقيقة بين القنوات. لو عايز تدفّق الزيارات للإيراد لكل قناة، Sankey من فئة Flow.",
+    "Part 4: XY chart بسلاسل Column مع خط مرجعي للهدف، أو Bullet graph لو متاح — لأن السؤال «إحنا فوق الهدف ولا تحته» بيحتاج الهدف ظاهر على الشارت مش في جدول منفصل.",
+    "الـ KPIs: ٤ أرقام نصية كبيرة أعلى الشمال بمقارنة بالفترة السابقة، لأن السؤال التنفيذي الأول هو «إحنا أحسن ولا أوحش».",
+    "قرارات تقنية تذكرها: تحميل ملفات amCharts (index.js + xy.js + الثيم) قبل ملف الكود، حاوية بارتفاع محدد في CSS، بيانات JSON/CSV من السيرفر مش من المتصفح، محاور DateAxis للتواريخ وValueAxis للأرقام، وlegend يوضّح كل سلسلة بلونها."
+   ]
+  },
+  {
+   "type": "mcq",
+   "q": "أول خطوة في بناء XY chart:",
+   "options": [
+    "إنشاء root",
+    "إنشاء المحاور",
+    "تحميل البيانات",
+    "إضافة legend"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: [1] Create root element — وهو بيتمرر لأي new() بعد كده."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ root بيتعمل إزاي؟",
+   "options": [
+    "am5.Root.new('chartdiv')",
+    "am5.Chart.new()",
+    "root = document.body",
+    "am5.XYChart.new()"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: root بيتولد على حاوية chartdiv."
+  },
+  {
+   "type": "mcq",
+   "q": "الشارت بيتضاف فين؟",
+   "options": [
+    "root.container.children",
+    "document.body",
+    "chartdiv مباشرة",
+    "ملف CSS"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: root.container.children.push(am5xy.XYChart.new(...))."
+  },
+  {
+   "type": "mcq",
+   "q": "wheelY: 'zoomX' معناها:",
+   "options": [
+    "عجلة الماوس بتزوم على المحور الأفقي",
+    "بتزوّم رأسي",
+    "بتعمل pan",
+    "بتشيل الشارت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: wheelX للتحريك الأفقي وwheelY للزوم الأفقي."
+  },
+  {
+   "type": "mcq",
+   "q": "baseInterval في المحور الزمني بيحدد إيه؟",
+   "options": [
+    "أقل وحدة زمنية في المحور (زي يوم)",
+    "لون المحور",
+    "عدد السلاسل",
+    "حجم الخط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٥: baseInterval: {timeUnit: 'day', count: 1}."
+  },
+  {
+   "type": "mcq",
+   "q": "minGridDistance بتحدد إيه؟",
+   "options": [
+    "أقل مسافة بين خطوط الشبكة/التسميات",
+    "سُمك المحور",
+    "لون الشبكة",
+    "عدد المحاور"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٥ و٦٨: المسافة بتحدد كام تسمية تظهر."
+  },
+  {
+   "type": "mcq",
+   "q": "نوع المحور X للتواريخ:",
+   "options": [
+    "DateAxis",
+    "ValueAxis",
+    "CategoryAxis",
+    "RadarAxis"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٦: am5xy.DateAxis.new(root, X_Axis_parameters)."
+  },
+  {
+   "type": "mcq",
+   "q": "نوع المحور Y للقيم:",
+   "options": [
+    "ValueAxis",
+    "DateAxis",
+    "CategoryAxis",
+    "RadialAxis"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٦: am5xy.ValueAxis.new(root, Y_Axis_parameters)."
+  },
+  {
+   "type": "mcq",
+   "q": "إزاي تخفي خط الـ cursor الرأسي؟",
+   "options": [
+    "cursor.lineY.set('visible', false)",
+    "cursor.hide()",
+    "chart.remove()",
+    "root.dispose()"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٧: الكود ده بيخلي الـ cursor خط عمودي ظاهر بس."
+  },
+  {
+   "type": "mcq",
+   "q": "سلوكيات الـ cursor الممكنة:",
+   "options": [
+    "zoomX، zoomY، zoomXY، selectX، selectY، selectXY",
+    "zoom بس",
+    "select بس",
+    "pan بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٧: والـ select معناها اختيار من غير زوم."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ scrollbar الأفقي بيتمرر إزاي؟",
+   "options": [
+    "chart.set('scrollbarX', am5.Scrollbar.new(root, {orientation:'horizontal'}))",
+    "chart.scrollbar = true",
+    "root.scroll()",
+    "CSS بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٨."
+  },
+  {
+   "type": "mcq",
+   "q": "شكل بيانات الاختبار:",
+   "options": [
+    "قاموس بمفتاحين date وvalue",
+    "مصفوفة أرقام",
+    "نص",
+    "صورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٩: {'date': xxx, 'value': yyy}."
+  },
+  {
+   "type": "mcq",
+   "q": "xField وyField بيربطوا إيه؟",
+   "options": [
+    "مفاتيح البيانات بالمحاور",
+    "الألوان بالسلاسل",
+    "المحاور بالـ legend",
+    "الملفات ببعضها"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٠: valueXField: 'date' وvalueYField: 'value'."
+  },
+  {
+   "type": "mcq",
+   "q": "labelText: '{valueY}' في التولتيب بيعرض إيه؟",
+   "options": [
+    "قيمة المحور Y",
+    "قيمة المحور X",
+    "اسم السلسلة",
+    "عدد النقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٠: التولتيب بيعرض القيمة على Y مش X."
+  },
+  {
+   "type": "mcq",
+   "q": "إزاي تعمل سلسلة عمود بدل خط؟",
+   "options": [
+    "ColumnSeries بدل LineSeries بنفس data_params",
+    "تغيّر المحاور",
+    "تغيّر البيانات",
+    "تضيف legend"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥١: نفس data_params بتشتغل مع الأنواع المختلفة."
+  },
+  {
+   "type": "mcq",
+   "q": "الـ bullets بتتضاف لمين؟",
+   "options": [
+    "الخط (LineSeries) عشان تبيّن النقط",
+    "الأعمدة بس",
+    "المحور",
+    "الـ legend"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٢: bullets وstrokeWidth للخط فقط."
+  },
+  {
+   "type": "mcq",
+   "q": "إزاي تخلي لون النقطة نفس لون السلسلة؟",
+   "options": [
+    "fill: my_data_series_1.get('fill')",
+    "fill: 'blue'",
+    "fill: am5.color('#fff')",
+    "مفيش طريقة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٢: use Bullet color same as series color."
+  },
+  {
+   "type": "mcq",
+   "q": "صيغة التاريخ الجاهزة للاستخدام مباشرة:",
+   "options": [
+    "مللي ثانية",
+    "نص بصيغة yyyy-mm-dd",
+    "كائن Date",
+    "سنة بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٣: date in datasets is in milliseconds، جاهز من غير معالجة."
+  },
+  {
+   "type": "mcq",
+   "q": "لو التاريخ كائن Date، إيه اللي لازم تعمله؟",
+   "options": [
+    "تمرره على processor السلسلة",
+    "تحوّله لصورة",
+    "تحذفه",
+    "تغيّر المحور"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٦: استدعاء processor السلسلة قبل ربط البيانات."
+  },
+  {
+   "type": "mcq",
+   "q": "لو البيانات فئوية، إيه نوع المحور؟",
+   "options": [
+    "CategoryAxis بـ categoryField",
+    "DateAxis",
+    "ValueAxis",
+    "RadialAxis"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٨: لازم تغيّر X-Axis type لـ Category Field."
+  },
+  {
+   "type": "mcq",
+   "q": "strokeDasharray: [6, 3, 2] بيعمل إيه؟",
+   "options": [
+    "خط متقطّع بنمط محدد",
+    "خط سميك",
+    "لون متغير",
+    "نقطة كبيرة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٣: نمط متقطّع — بيفرّق بين الخطوط من غير لون."
+  },
+  {
+   "type": "mcq",
+   "q": "إزاي تغيّر لون الأعمدة بعد إنشاء السلسلة؟",
+   "options": [
+    "my_data_series_2.set('fill', am5.color(0x0000ff))",
+    "تعدّل ملف CSS",
+    "تعيد إنشاء الشارت",
+    "تغيّر البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٧: set('fill', ...) على السلسلة."
+  },
+  {
+   "type": "mcq",
+   "q": "baseValue: 100 على محور Y بيعمل إيه؟",
+   "options": [
+    "الأعمدة بتبدأ من ١٠٠ بدل الصفر",
+    "بيغيّر لون المحور",
+    "بيحذف الأعمدة",
+    "بيزوّم الشارت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٩: Change/Define Base Line Value of Y-Axis."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه خطر baseValue مش صفر؟",
+   "options": [
+    "بيكبّر الفروق بصريًا فيضلّل القارئ",
+    "بيبطّأ الشارت",
+    "بيشيل المحور",
+    "مفيش خطر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٩: عمود من ١٠٠ لـ ١٢٠ بيبان قصير رغم إن الفرق ٢٠٪."
+  },
+  {
+   "type": "mcq",
+   "q": "التكليف الأخير في المحاضرة:",
+   "options": [
+    "إنشاء legend للشارت",
+    "إنشاء خريطة",
+    "إنشاء pie",
+    "إنشاء قاعدة بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧٠: Create Legend — Do it yourself لـ Series_1 وSeries_2."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه الـ legend مهم؟",
+   "options": [
+    "لأنه بيقول معنى كل سلسلة/لون",
+    "لأنه بيزيّن الشارت",
+    "لأنه بيحسب المتوسط",
+    "لأنه بيزوّم"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧٠: من غيره القارئ مش عارف الخط والأعمدة معناهم إيه."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه اللي لازم يتحمّل قبل ملف الكود بتاعك؟",
+   "options": [
+    "ملفات المكتبة (index.js والثيم وxy.js)",
+    "ملف CSS بس",
+    "البيانات",
+    "الـ legend"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٢: ترتيب الـ script مهم — المكتبة قبل كودك."
+  },
+  {
+   "type": "mcq",
+   "q": "لو #chartdiv ملهاش ارتفاع في CSS:",
+   "options": [
+    "الشارت مش هيبان",
+    "الشارت هيبان أعرض",
+    "الألوان هتبوظ",
+    "مفيش مشكلة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٣: height: 80vh هو اللي بيدي مساحة الرسم."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض توزيع طلاب على ٦ كليات:",
+   "options": [
+    "Pie & Slice أو XY (Column)",
+    "Map",
+    "Stock",
+    "Venn"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣ و١٤: الجزء من الكل بـ pie، والمقارنة الدقيقة بعمود."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض بيانات سهم يومي:",
+   "options": [
+    "XY بـ Candlestick أو OHLC، أو Stock chart",
+    "Word cloud",
+    "Venn",
+    "Pie"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤ و١١ و٣٠: الشموع والأعواد للأسعار، وشارت الأسهم للتحليل بمؤشرات."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض مسار الطلاب من كلية لبرنامج لسوق العمل:",
+   "options": [
+    "Flow (Sankey)",
+    "Pie",
+    "Word cloud",
+    "Radar"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٦: تدفّق قيمة عبر نقاط — مسارات بسمك نسبي."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض تقييم لاعب على ٦ صفات:",
+   "options": [
+    "Radar",
+    "Stock",
+    "Venn",
+    "Map"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: محاور دايرية متعددة في شكل واحد."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض الكلمات المتكررة في تقييمات الطلبة:",
+   "options": [
+    "Word cloud",
+    "Stock",
+    "Map",
+    "Funnel"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٨: حجم الكلمة = وزنها."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض التداخل بين مجموعتين من الطلاب:",
+   "options": [
+    "Venn",
+    "Funnel",
+    "Stock",
+    "Radar"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٩: دواير متقاطعة للسمات المشتركة."
+  },
+  {
+   "type": "mcq",
+   "q": "أفضل فئة لعرض هيكل الجامعة (كليات → برامج → مقررات):",
+   "options": [
+    "Hierarchy (Treemap/Sunburst/Tree)",
+    "Pie",
+    "Stock",
+    "Venn"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: بيانات متعددة المستويات في شجرة."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه اللي بيميّز تطبيق client-side؟",
+   "options": [
+    "بيشتغل في المتصفح من غير سيرفر تطبيق",
+    "بيحتاج سيرفر دايمًا",
+    "بيشتغل على قاعدة بيانات مباشرة",
+    "مش بيستخدم JavaScript"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٧: المتصفح بيعرض ويعالج ويشغّل JS، لكن مش بيقرا ملفات الجهاز."
+  },
+  {
+   "type": "mcq",
+   "q": "أمثلة على سيرفرات تطبيقات:",
+   "options": [
+    "Apache، WebLogic، WebSphere، MS IIS، Dash",
+    "Chrome وFirefox",
+    "Windows وLinux",
+    "Excel وWord"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٨."
+  },
+  {
+   "type": "mcq",
+   "q": "لو عايز تعرض الشارت أوفلاين على جهازك، إيه الأنسب؟",
+   "options": [
+    "Standalone installation بملفات محلية",
+    "CDN",
+    "سيرفر بعيد",
+    "قاعدة بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٦: الـ standalone مش محتاج إنترنت."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه اللي بيحدد كام تسمية تظهر على المحور؟",
+   "options": [
+    "minGridDistance",
+    "strokeWidth",
+    "baseValue",
+    "radius"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٥ و٦٨: مسافة الشبكة بتحدد كثافة التسميات."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه الفرق بين zoomX وselectX في الـ cursor؟",
+   "options": [
+    "zoomX بتزوم، وselectX بتختار من غير زوم",
+    "الاتنين زوم",
+    "الاتنين اختيار",
+    "مفيش فرق"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٧: selectX/Y/XY اختيار من غير زوم."
+  },
+  {
+   "type": "mcq",
+   "q": "إيه أهم درس في المحاضرة؟",
+   "options": [
+    "اختيار الفئة بيتحدد بسؤال البيانات، والكود تفاصيل بعد كده",
+    "الكود أهم حاجة",
+    "الألوان أهم حاجة",
+    "الملفات أهم حاجة"
+   ],
+   "answer": "A",
+   "why": "الشرايح ٣–٣١: تسع فئات، كل واحدة لسؤال مختلف — والكود بعدها."
+  }
+ ]
+}

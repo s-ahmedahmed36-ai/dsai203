@@ -1,0 +1,25 @@
+{
+  "questions": [
+    { "type": "mcq", "q": "أول خطوة في بناء XY chart:", "options": ["إنشاء root", "إنشاء المحاور", "تحميل البيانات", "إضافة legend"], "answer": "A", "why": "شريحة ٤٤: [1] Create root element — وهو بيتمرر لأي new() بعد كده." },
+    { "type": "mcq", "q": "الـ root بيتعمل إزاي؟", "options": ["am5.Root.new('chartdiv')", "am5.Chart.new()", "root = document.body", "am5.XYChart.new()"], "answer": "A", "why": "شريحة ٤٤: root بيتولد على حاوية chartdiv." },
+    { "type": "mcq", "q": "الشارت بيتضاف فين؟", "options": ["root.container.children", "document.body", "chartdiv مباشرة", "ملف CSS"], "answer": "A", "why": "شريحة ٤٤: root.container.children.push(am5xy.XYChart.new(...))." },
+    { "type": "mcq", "q": "wheelY: 'zoomX' معناها:", "options": ["عجلة الماوس بتزوم على المحور الأفقي", "بتزوّم رأسي", "بتعمل pan", "بتشيل الشارت"], "answer": "A", "why": "شريحة ٤٤: wheelX للتحريك الأفقي وwheelY للزوم الأفقي." },
+    { "type": "mcq", "q": "baseInterval في المحور الزمني بيحدد إيه؟", "options": ["أقل وحدة زمنية في المحور (زي يوم)", "لون المحور", "عدد السلاسل", "حجم الخط"], "answer": "A", "why": "شريحة ٤٥: baseInterval: {timeUnit: 'day', count: 1}." },
+    { "type": "mcq", "q": "minGridDistance بتحدد إيه؟", "options": ["أقل مسافة بين خطوط الشبكة/التسميات", "سُمك المحور", "لون الشبكة", "عدد المحاور"], "answer": "A", "why": "شريحة ٤٥ و٦٨: المسافة بتحدد كام تسمية تظهر." },
+    { "type": "mcq", "q": "نوع المحور X للتواريخ:", "options": ["DateAxis", "ValueAxis", "CategoryAxis", "RadarAxis"], "answer": "A", "why": "شريحة ٤٦: am5xy.DateAxis.new(root, X_Axis_parameters)." },
+    { "type": "mcq", "q": "نوع المحور Y للقيم:", "options": ["ValueAxis", "DateAxis", "CategoryAxis", "RadialAxis"], "answer": "A", "why": "شريحة ٤٦: am5xy.ValueAxis.new(root, Y_Axis_parameters)." },
+    { "type": "mcq", "q": "إزاي تخفي خط الـ cursor الرأسي؟", "options": ["cursor.lineY.set('visible', false)", "cursor.hide()", "chart.remove()", "root.dispose()"], "answer": "A", "why": "شريحة ٤٧: الكود ده بيخلي الـ cursor خط عمودي ظاهر بس." },
+    { "type": "mcq", "q": "سلوكيات الـ cursor الممكنة:", "options": ["zoomX، zoomY، zoomXY، selectX، selectY، selectXY", "zoom بس", "select بس", "pan بس"], "answer": "A", "why": "شريحة ٤٧: والـ select معناها اختيار من غير زوم." },
+    { "type": "mcq", "q": "الـ scrollbar الأفقي بيتمرر إزاي؟", "options": ["chart.set('scrollbarX', am5.Scrollbar.new(root, {orientation:'horizontal'}))", "chart.scrollbar = true", "root.scroll()", "CSS بس"], "answer": "A", "why": "شريحة ٤٨." },
+    { "type": "mcq", "q": "شكل بيانات الاختبار:", "options": ["قاموس بمفتاحين date وvalue", "مصفوفة أرقام", "نص", "صورة"], "answer": "A", "why": "شريحة ٤٩: {'date': xxx, 'value': yyy}." },
+    { "type": "mcq", "q": "xField وyField بيربطوا إيه؟", "options": ["مفاتيح البيانات بالمحاور", "الألوان بالسلاسل", "المحاور بالـ legend", "الملفات ببعضها"], "answer": "A", "why": "شريحة ٥٠: valueXField: 'date' وvalueYField: 'value'." },
+    { "type": "mcq", "q": "labelText: '{valueY}' في التولتيب بيعرض إيه؟", "options": ["قيمة المحور Y", "قيمة المحور X", "اسم السلسلة", "عدد النقط"], "answer": "A", "why": "شريحة ٥٠: التولتيب بيعرض القيمة على Y مش X." },
+    { "type": "mcq", "q": "إزاي تعمل سلسلة عمود بدل خط؟", "options": ["ColumnSeries بدل LineSeries بنفس data_params", "تغيّر المحاور", "تغيّر البيانات", "تضيف legend"], "answer": "A", "why": "شريحة ٥١: نفس data_params بتشتغل مع الأنواع المختلفة." },
+    { "type": "mcq", "q": "الـ bullets بتتضاف لمين؟", "options": ["الخط (LineSeries) عشان تبيّن النقط", "الأعمدة بس", "المحور", "الـ legend"], "answer": "A", "why": "شريحة ٥٢: bullets وstrokeWidth للخط فقط." },
+    { "type": "mcq", "q": "إزاي تخلي لون النقطة نفس لون السلسلة؟", "options": ["fill: my_data_series_1.get('fill')", "fill: 'blue'", "fill: am5.color('#fff')", "مفيش طريقة"], "answer": "A", "why": "شريحة ٥٢: use Bullet color same as series color." },
+    { "type": "mcq", "q": "صيغة التاريخ الجاهزة للاستخدام مباشرة:", "options": ["مللي ثانية", "نص بصيغة yyyy-mm-dd", "كائن Date", "سنة بس"], "answer": "A", "why": "شريحة ٥٣: date in datasets is in milliseconds، جاهز من غير معالجة." },
+    { "type": "mcq", "q": "لو التاريخ كائن Date، إيه اللي لازم تعمله؟", "options": ["تمرره على processor السلسلة", "تحوّله لصورة", "تحذفه", "تغيّر المحور"], "answer": "A", "why": "شريحة ٥٦: استدعاء processor السلسلة قبل ربط البيانات." },
+    { "type": "mcq", "q": "لو البيانات فئوية، إيه نوع المحور؟", "options": ["CategoryAxis بـ categoryField", "DateAxis", "ValueAxis", "RadialAxis"], "answer": "A", "why": "شريحة ٥٨: لازم تغيّر X-Axis type لـ Category Field." },
+    { "type": "mcq", "q": "strokeDasharray: [6, 3, 2] بيعمل إيه؟", "options": ["خط متقطّع بنمط محدد", "خط سميك", "لون متغير", "نقطة كبيرة"], "answer": "A", "why": "شريحة ٦٣: نمط متقطّع — بيفرّق بين الخطوط من غير لون." }
+  ]
+}

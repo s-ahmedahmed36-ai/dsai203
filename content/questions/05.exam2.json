@@ -1,0 +1,38 @@
+{
+  "questions": [
+    { "type": "blank", "q": "amCharts 5 is a ……… library used to create interactive charts for websites and web applications.", "a": "JavaScript charting", "why": "شريحة ٢: مكتبة JavaScript لإنشاء رسوم تفاعلية." },
+    { "type": "blank", "q": "عدد فئات الشارتات الرئيسية في amCharts 5: ………", "a": "٩", "why": "شريحة ٣." },
+    { "type": "blank", "q": "الفئة اللي بتعرض بيانات خطية أو متفرقة في بعدين اسمها ………", "a": "XY charts", "why": "شريحة ٤." },
+    { "type": "blank", "q": "……… displays candles with open, high, low, and close values.", "a": "Candlestick Series", "why": "شريحة ٤." },
+    { "type": "blank", "q": "……… displays stepped line or area.", "a": "StepLine Series", "why": "شريحة ٤." },
+    { "type": "blank", "q": "في OHLC: O = ……… ، H = ……… ، L = ……… ، C = ………", "a": "Open — High — Low — Close", "why": "شريحة ١١: سعر البداية، الأعلى، الأدنى، النهاية." },
+    { "type": "blank", "q": "الفئة اللي بتوضّح إزاي إجمالي بيتقسم لفئات: ………", "a": "Pie & Slice charts", "why": "شريحة ١٤." },
+    { "type": "blank", "q": "……… is a horizontal or vertical funnel.", "a": "Funnel Series", "why": "شريحة ١٤." },
+    { "type": "blank", "q": "المكافئ في XY لـ RadarChart هو ………", "a": "XYChart", "why": "شريحة ١٨." },
+    { "type": "blank", "q": "المكافئ في XY لـ Axis Renderer Radial هو ………", "a": "AxisRendererY", "why": "شريحة ١٨." },
+    { "type": "blank", "q": "……… used to display shapes of countries and other regions.", "a": "MapPolygon", "why": "شريحة ٢٠." },
+    { "type": "blank", "q": "……… used to display a map grid.", "a": "Graticule", "why": "شريحة ٢٠." },
+    { "type": "blank", "q": "رسومات التسلسل الهرمي بتعرض بيانات في شجرة ………", "a": "أب-ابن (parent-child)", "why": "شريحة ٢٢." },
+    { "type": "blank", "q": "……… بتوضّح المسار الطبيعي لقيمة أو عنصر عبر نقاط.", "a": "Flow charts", "why": "شريحة ٢٦: وأشهرها Sankey وChord." },
+    { "type": "blank", "q": "……… used to visualize weight or importance of individual words.", "a": "Word Clouds (tag clouds)", "why": "شريحة ٢٨." },
+    { "type": "blank", "q": "……… used to depict common characteristics between items via overlapping circles.", "a": "Venn Diagrams", "why": "شريحة ٢٩." },
+    { "type": "blank", "q": "……… are ready made tools for analysis in stock charts.", "a": "Indicators (المؤشرات)", "why": "شريحة ٣٠." },
+    { "type": "blank", "q": "التلات لغات اللي الصفحة محتاجاها: ……… و……… و………", "a": "HTML — CSS — JavaScript", "why": "شريحة ٣٣: بنية، شكل، سلوك." },
+    { "type": "blank", "q": "المتصفح مش بيدعم قراءة وكتابة ……… على جهاز المستخدم لأسباب أمنية.", "a": "الملفات", "why": "شريحة ٣٧: بس بيكتب cookies وcache." },
+    { "type": "blank", "q": "في تطبيق client-server، السيرفر بيوصل لـ ……… وينفّذ استعلامات.", "a": "قواعد البيانات (database servers)", "why": "شريحة ٣٨." },
+    { "type": "blank", "q": "صيغتين الملفات اللي amCharts بتقراها: ……… و………", "a": "JSON وCSV", "why": "شريحة ٣٩." },
+    { "type": "blank", "q": "الحاوية اللي الشارت بيترسم جواها في المثال اسمها ………", "a": "chartdiv", "why": "شريحة ٤٢–٤٣: div id='chartdiv' بارتفاع 80vh في CSS." },
+    { "type": "design", "q": "سؤال تصميم (١٥ درجة): شركة عندها موقع بيبيع تذاكر فعاليات، وعايزة صفحة تحليلات (dashboard) لمدير التسويق. البيانات المتاحة: عدد الزيارات اليومية، عدد التسجيلات، عدد التذاكر المبيعة، الإيراد، وقنوات الوصول (search، social، email، direct). المطلوب: صمّم الداشبورد بأربع أجزاء، حدّد لكل جزء نوع الشارت المناسب من فئات amCharts، واشرح سبب الاختيار.", "marks": "15", "prompt": "المدير عايز في لمحة: الزيارات، نسبة التحويل من زيارة لتذكرة، الإيراد، وأفضل قناة.", "parts": [
+      "Part 1 — القمع: زيارات → تسجيلات → تذاكر مبيعة.",
+      "Part 2 — الاتجاه: الزيارات والإيراد على آخر ٩٠ يوم.",
+      "Part 3 — القنوات: مساهمة كل قناة في الزيارات والإيراد.",
+      "Part 4 — المقارنة: أداء كل قناة مقابل هدف شهري.",
+      "الـ KPIs: الزيارات، نسبة التحويل، الإيراد، أفضل قناة." ], "model": [
+      "Part 1: Funnel Series من فئة Pie & Slice — لأنها معمولة لتصوير مراحل بتضيق (١٠٠٠ زائر → ٣٠٠ مسجل → ٥٠ مشتري)، وهي أنسب من الـ pie لأن فيها تدفّق ومراحل.",
+      "Part 2: XY chart بسلاسل Line (أو Smoothed Line) على محور DateAxis — الزمن على X والقيمة على Y، والزوم على مستوى اليوم بيسمح بالتفاصيل. لو محتاج مقارنة الأداء بين فترات، استخدم index chart منفصل.",
+      "Part 3: Pie chart أو XY chart بسلاسل Column — الـ pie للجزء من الكل بفئات قليلة (٤ قنوات)، والـ column للمقارنة الدقيقة بين القنوات. لو عايز تدفّق الزيارات للإيراد لكل قناة، Sankey من فئة Flow.",
+      "Part 4: XY chart بسلاسل Column مع خط مرجعي للهدف، أو Bullet graph لو متاح — لأن السؤال «إحنا فوق الهدف ولا تحته» بيحتاج الهدف ظاهر على الشارت مش في جدول منفصل.",
+      "الـ KPIs: ٤ أرقام نصية كبيرة أعلى الشمال بمقارنة بالفترة السابقة، لأن السؤال التنفيذي الأول هو «إحنا أحسن ولا أوحش».",
+      "قرارات تقنية تذكرها: تحميل ملفات amCharts (index.js + xy.js + الثيم) قبل ملف الكود، حاوية بارتفاع محدد في CSS، بيانات JSON/CSV من السيرفر مش من المتصفح، محاور DateAxis للتواريخ وValueAxis للأرقام، وlegend يوضّح كل سلسلة بلونها." ] }
+  ]
+}
