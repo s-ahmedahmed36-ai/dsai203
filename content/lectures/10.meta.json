@@ -1,0 +1,16 @@
+{
+  "id": "10",
+  "n": 10,
+  "title_ar": "تحسين الصورة قبل التصوير",
+  "title_en": "Image Enhancement Before Visualization",
+  "subtitle_ar": "الصورة قبل ما تتعرض لازم تتحسّن: تحويلات على قيمة البكسل (Negative وGamma وHistogram Equalization)، وفلاتر على جيران البكسل (Smoothing وOrder-statistics وSharpening).",
+  "pdf": "assets/pdf/DSAI203-L10-Image-Enhancement-AR.pdf",
+  "stats": { "slides": 28, "parts": 3, "terms": 18, "minutes": 40 },
+  "outcomes": [
+    "تصنّف طرق تحسين الصورة لمجموعتين: على قيمة البكسل، وعلى جيران البكسل.",
+    "تطبّق Negative وGamma Correction وتحسب الناتج.",
+    "تشرح الهيستوجرام وكيف تستخرج منه التباين، وتحسب Histogram Equalization يدويًا.",
+    "تشرح Smoothing وOrder-statistics (median) والفرق بينهم في التعامل مع الضوضاء.",
+    "تشرح Sharpening والمشتقات الأولى والتانية، وتتابع خطوات Laplacian."
+  ]
+}

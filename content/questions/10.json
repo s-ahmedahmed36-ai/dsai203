@@ -1,0 +1,1071 @@
+{
+ "id": "10",
+ "intro": "١٠٠ سؤال على محاضرة تحسين الصورة: ٧٧ اختيار من متعدد، ٢٢ إكمال فراغ، وسؤال تصميم ١٥ درجة على معالجة صور الأشعة. كل إجابة بمصدرها من الشرائح.",
+ "questions": [
+  {
+   "type": "mcq",
+   "q": "طرق تحسين الصورة بتغيّر قيم البكسلات بهدف:",
+   "options": [
+    "تحسين التباين وتقريب الصورة من الأسود أو الأبيض",
+    "تقليل حجم الملف",
+    "زيادة عدد البكسلات",
+    "تحويل الصورة لنص"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: used to change the values of pixels to improve the contrast of the image."
+  },
+  {
+   "type": "mcq",
+   "q": "الطرق اللي بتشتغل على قيمة البكسل نفسها:",
+   "options": [
+    "Negative وGamma Correction وHistogram Equalization",
+    "Median وAverage",
+    "Laplacian وSobel",
+    "PCA وK-means"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: [1] Pixel Value Based: Negative، Gamma Correction، Histogram equalization."
+  },
+  {
+   "type": "mcq",
+   "q": "الطرق اللي بتشتغل على جيران البكسل:",
+   "options": [
+    "Spatial filtering (Smoothing وOrdered statistics وSharpening)",
+    "Negative Transformation",
+    "Gamma Correction",
+    "Histogram Equalization"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢: [2] Pixels Neighbors Based (Local Enhancement): Spatial filtering."
+  },
+  {
+   "type": "mcq",
+   "q": "في الصورة الرمادية، القيمة 0 معناها:",
+   "options": [
+    "أسود",
+    "أبيض",
+    "رمادي متوسط",
+    "شفاف"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: 0 means black color."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد مستويات الرمادي L في الصورة 8-بت:",
+   "options": [
+    "256",
+    "255",
+    "8",
+    "512"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: L: number of Gray levels = 256."
+  },
+  {
+   "type": "mcq",
+   "q": "r وs في التحويل بيمثّلوا:",
+   "options": [
+    "مستوى الرمادي الداخل والخارج",
+    "عدد الصفوف والأعمدة",
+    "المتوسط والتباين",
+    "الأبعاد"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: r: Input image gray level، s: Output image gray level."
+  },
+  {
+   "type": "mcq",
+   "q": "لو منحنى التحويل فوق الخط المستقيم:",
+   "options": [
+    "قيم البكسل بتكبر فالصورة تفتح ناحية الأبيض",
+    "الصورة تغمق",
+    "مفيش تغيير",
+    "الصورة تتشوّه"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: منحنى أعلى ⟹ القيمة أكبر ⟹ أقرب للأبيض."
+  },
+  {
+   "type": "mcq",
+   "q": "لو منحنى التحويل تحت الخط المستقيم:",
+   "options": [
+    "قيم البكسل بتصغر فالصورة تغمق",
+    "الصورة تفتح",
+    "مفيش تغيير",
+    "التباين يزيد"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: منحنى أقل ⟹ القيمة أصغر ⟹ أقرب للأسود."
+  },
+  {
+   "type": "mcq",
+   "q": "معادلة Negative Transformation:",
+   "options": [
+    "s = 255 − r",
+    "s = r",
+    "s = c·r^γ",
+    "s = r/255"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: s = 255 − r."
+  },
+  {
+   "type": "mcq",
+   "q": "Negative بيستخدم لما:",
+   "options": [
+    "عايزين نشوف تفاصيل معيّنة بوضوح أكبر (مثلًا في صورة طبية)",
+    "عايزين نصغّر الصورة",
+    "عايزين نضيف ضوضاء",
+    "عايزين نحسب الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: Used if a doctor wants to see/visualize some details more clearly."
+  },
+  {
+   "type": "mcq",
+   "q": "لو r = 200، فالناتج في Negative:",
+   "options": [
+    "55",
+    "200",
+    "255",
+    "45"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: s = 255 − 200 = 55."
+  },
+  {
+   "type": "mcq",
+   "q": "لو r = 0، فالناتج في Negative:",
+   "options": [
+    "255",
+    "0",
+    "1",
+    "−255"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: s = 255 − 0 = 255."
+  },
+  {
+   "type": "mcq",
+   "q": "معادلة Gamma Correction:",
+   "options": [
+    "s = c · r^γ",
+    "s = 255 − r",
+    "s = r + γ",
+    "s = r·γ"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: s = c r^γ for different γ، Let c = 1."
+  },
+  {
+   "type": "mcq",
+   "q": "قبل تطبيق Gamma لازم:",
+   "options": [
+    "تطبيع قيم r لتكون من 0 لـ1",
+    "تحويل الصورة لرمادي",
+    "حساب الهيستوجرام",
+    "تقليل الأبعاد"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: Firstly, normalize r pixel values to be from 0 to 1 before applying the transformation."
+  },
+  {
+   "type": "mcq",
+   "q": "لو γ زادت، الناتج s:",
+   "options": [
+    "يقل",
+    "يزيد",
+    "يثبت",
+    "يبقى سالب"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: If γ increased, s will decrease, and vise versa."
+  },
+  {
+   "type": "mcq",
+   "q": "γ = 0.6 مع c = 1 بيأدي لـ:",
+   "options": [
+    "تفاصيل أوضح في الصورة",
+    "صورة أغمق",
+    "مفيش تغيير",
+    "حذف التفاصيل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩: Gamma Correction Transformation بـγ = 0.6 ⟹ Details become clearer."
+  },
+  {
+   "type": "mcq",
+   "q": "γ = 0.4 مقارنة بـγ = 0.6:",
+   "options": [
+    "التفاصيل أوضح أكتر",
+    "أقل وضوحًا",
+    "نفس النتيجة",
+    "الصورة تبقى سوداء"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٠: γ = 0.4 ⟹ Details become more clearer."
+  },
+  {
+   "type": "mcq",
+   "q": "قيمة c في أمثلة المحاضرة:",
+   "options": [
+    "1",
+    "0",
+    "255",
+    "γ"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧ و٩: Let c = 1."
+  },
+  {
+   "type": "mcq",
+   "q": "الناتج بعد Gamma بيكون:",
+   "options": [
+    "مطبّع كذلك (من 0 لـ1)",
+    "من 0 لـ255 مباشرة",
+    "من −1 لـ1",
+    "ثنائي"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: The output image s will be normalized as well."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق الأساسي بين Negative وGamma:",
+   "options": [
+    "Negative بيعكس القيم، وGamma بتغيّر انحناء التوزيع",
+    "الاتنين نفس الحاجة",
+    "Gamma بتحذف القيم",
+    "Negative بتحسب الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦–٧: السالب خط مستقيم معكوس، وGamma منحنى بقوة γ."
+  },
+  {
+   "type": "mcq",
+   "q": "أي تحويل بيستخدم منحنى غير خطي؟",
+   "options": [
+    "Gamma Correction",
+    "Negative",
+    "s = r",
+    "s = r/255"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧–٨: s = c r^γ بيدي منحنى مختلف لكل γ."
+  },
+  {
+   "type": "mcq",
+   "q": "صورة تباينها منخفض جدًا (كل القيم بين 100 و150) — أنسب طريقة من دول:",
+   "options": [
+    "Histogram Equalization",
+    "Negative",
+    "s = r",
+    "حذف البكسلات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: Low contrast image ⟹ After Equalization بيبان الفرق."
+  },
+  {
+   "type": "mcq",
+   "q": "لو عايزين نقلب الصورة بالكامل (أسود يبقى أبيض):",
+   "options": [
+    "Negative",
+    "Gamma بـγ = 1",
+    "Histogram Equalization",
+    "Median filter"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: Negative بيقلب قيمة اللون."
+  },
+  {
+   "type": "mcq",
+   "q": "في Negative، القيم الغامقة (قريبة من 0) بتتحوّل لـ:",
+   "options": [
+    "قيم فاتحة قريبة من 255",
+    "قيم غامقة أكتر",
+    "نفس القيم",
+    "صفر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: s = 255 − r، فالقيمة الصغيرة تطلع كبيرة."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه Gamma محتاجة تطبيع؟",
+   "options": [
+    "لأن الأس γ على قيم 0–255 بيدي نتايج مش في المدى الصحيح",
+    "لأن الصورة كبيرة",
+    "لأن c = 1",
+    "لأن الهيستوجرام مطلوب"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: التطبيع خطوة أولى قبل المعادلة، والمخرج مطبّع كذلك."
+  },
+  {
+   "type": "mcq",
+   "q": "التحسين بطريقة قيمة البكسل بيعتمد على:",
+   "options": [
+    "قيمة البكسل نفسها فقط",
+    "قيمة جيرانه",
+    "عدد الأبعاد",
+    "حجم الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢ و٥: Pixel Value Based — التحويل دالة في r بس."
+  },
+  {
+   "type": "mcq",
+   "q": "لو التحويل s = r، النتيجة:",
+   "options": [
+    "الصورة زي ما هي بدون تحسين",
+    "صورة سالبة",
+    "صورة باهتة",
+    "صورة محدّدة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: الخط المستقيم يعني s = r، ومفيش تغيير في التوزيع."
+  },
+  {
+   "type": "mcq",
+   "q": "في Gamma، تقليل γ أكتر من اللازم بيأدي لـ:",
+   "options": [
+    "صورة باهتة فاقدة للتباين",
+    "صورة أغمق",
+    "حواف حادة",
+    "ضوضاء أقل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧–١٠: γ أصغر بتفتّح أكتر؛ والزيادة في التفتيح بتقلل التباين."
+  },
+  {
+   "type": "blank",
+   "q": "Image enhancement changes pixel values to improve the ……… of the image.",
+   "a": "contrast",
+   "why": "شريحة ٢: to improve the contrast of the image."
+  },
+  {
+   "type": "blank",
+   "q": "The negative transformation is s = 255 − ……… .",
+   "a": "r",
+   "why": "شريحة ٦: s = 255 − r."
+  },
+  {
+   "type": "blank",
+   "q": "The number of gray levels L for an 8-bit image is ……… .",
+   "a": "256",
+   "why": "شريحة ٤: L = 256."
+  },
+  {
+   "type": "blank",
+   "q": "Gamma correction is s = c · r^……… .",
+   "a": "γ",
+   "why": "شريحة ٧: s = c r^γ."
+  },
+  {
+   "type": "blank",
+   "q": "Before applying gamma correction, pixel values must be normalized to the range ……… .",
+   "a": "0 to 1",
+   "why": "شريحة ٧: normalize r to be from 0 to 1."
+  },
+  {
+   "type": "blank",
+   "q": "A histogram of gray level K gives the number of pixels with gray level ……… .",
+   "a": "K",
+   "why": "شريحة ١١: Histogram of Gray level K = Number of pixels with gray level K."
+  },
+  {
+   "type": "blank",
+   "q": "A dark image has its histogram concentrated near the ……… values.",
+   "a": "low",
+   "why": "شريحة ١٢: Dark Image تكراراتها ناحية القيم الصغيرة."
+  },
+  {
+   "type": "blank",
+   "q": "A low-contrast image has its histogram concentrated in a ……… range.",
+   "a": "narrow",
+   "why": "شريحة ١٢: Low Contrast Image — مدى ضيق."
+  },
+  {
+   "type": "blank",
+   "q": "The goal of histogram equalization is to produce a ……… histogram.",
+   "a": "uniform",
+   "why": "شريحة ١٣: Our Goal: produce an uniform histogram."
+  },
+  {
+   "type": "blank",
+   "q": "In the worked example, the maximum intensity value used in the transformation is ……… .",
+   "a": "7",
+   "why": "شريحة ١٧: Max Pixel Value = 7، Total 50 pixels."
+  },
+  {
+   "type": "blank",
+   "q": "In the worked example, T(1) = round(7 × (0.2 + 0.4)) = ……… .",
+   "a": "4",
+   "why": "شريحة ١٧: T(1) = round(7 × 0.6) = 4."
+  },
+  {
+   "type": "blank",
+   "q": "In the worked example, intensity level 3 maps to ……… .",
+   "a": "7",
+   "why": "شريحة ١٧: T(3) = round(7 × 1) = 7."
+  },
+  {
+   "type": "blank",
+   "q": "The spatial domain for a 2-D image is the space of ……… .",
+   "a": "x and y",
+   "why": "شريحة ١٩: Spatial domain means the space in x,y."
+  },
+  {
+   "type": "blank",
+   "q": "Smoothing spatial filtering is used for blurring reduction and for ……… reduction.",
+   "a": "noise",
+   "why": "شريحة ٢٠: used for blurring reduction and for noise reduction."
+  },
+  {
+   "type": "blank",
+   "q": "In an average filter, we divide by the ……… of the filter weights.",
+   "a": "summation",
+   "why": "شريحة ٢٠: Divide on the summation of values."
+  },
+  {
+   "type": "blank",
+   "q": "As the filter size increases, the image becomes ……… .",
+   "a": "blurrier",
+   "why": "شريحة ٢١: If you increase the size of the filter, the image becomes blurrier."
+  },
+  {
+   "type": "blank",
+   "q": "Order-statistics filters sort the neighborhood values and then replace the pixel with a selected ……… value.",
+   "a": "ordered (ranked)",
+   "why": "شريحة ٢٢: Sort in increasing order ثم اختيار القيمة."
+  },
+  {
+   "type": "blank",
+   "q": "In the example, the pixel value 50 is replaced by the median ……… .",
+   "a": "23",
+   "why": "شريحة ٢٢: Replace the pixel value 50 by the median value 23."
+  },
+  {
+   "type": "blank",
+   "q": "The ……… filter removes isolated high or low pixels.",
+   "a": "median",
+   "why": "شريحة ٢٢: median filter — remove isolated high/low pixels."
+  },
+  {
+   "type": "blank",
+   "q": "Sharpening makes an image ……… and clearer than smoothing.",
+   "a": "sharper",
+   "why": "شريحة ٢٤: Sharpening filtering makes an image sharper/clearer."
+  },
+  {
+   "type": "blank",
+   "q": "Sharpening uses first and second order partial ……… in digital form.",
+   "a": "derivatives",
+   "why": "شريحة ٢٥: it uses first and second-order partial derivatives."
+  },
+  {
+   "type": "blank",
+   "q": "Types of sharpening filters include Laplacian and ……… filtering.",
+   "a": "Sobel (Sobol)",
+   "why": "شريحة ٢٦: Laplacian filtering, and Sobol filtering."
+  },
+  {
+   "type": "mcq",
+   "q": "الهيستوجرام بيمثّل:",
+   "options": [
+    "تكرار كل مستوى رمادي في الصورة",
+    "مكان كل بكسل",
+    "حجم الصورة",
+    "عدد الألوان"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: Histogram is Statistics of the pixel gray-levels of an image."
+  },
+  {
+   "type": "mcq",
+   "q": "صورة فاتحة (bright) هيستوجرامها:",
+   "options": [
+    "متجمّع ناحية القيم الكبيرة",
+    "متجمّع ناحية القيم الصغيرة",
+    "موزّع على كل القيم",
+    "كله أصفار"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١–١٢: Bright Image — تكراراتها ناحية القيم الكبيرة."
+  },
+  {
+   "type": "mcq",
+   "q": "صورة تباينها عالي هيستوجرامها:",
+   "options": [
+    "موزّع على كل مستويات الرمادي",
+    "متجمّع في مدى ضيق",
+    "كله في قيمة واحدة",
+    "مفيش هيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٢: High Contrast Image — توزيع على كل القيم بتدرجات مختلفة."
+  },
+  {
+   "type": "mcq",
+   "q": "صورة واضحة جدًا بتحتاج:",
+   "options": [
+    "إنها تاخد كل قيم البكسلات وفيها تدرجات مختلفة",
+    "قيمة واحدة فقط",
+    "مدى ضيق",
+    "قيم غامقة فقط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٢: This image is very clear because it takes all pixel values."
+  },
+  {
+   "type": "mcq",
+   "q": "هدف معادلة الهيستوجرام:",
+   "options": [
+    "توزيع قيم البكسل بالتساوي (هيستوجرام منتظم)",
+    "تقليل عدد البكسلات",
+    "زيادة التباين للأقصى دايمًا",
+    "حذف الضوضاء"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٢–١٣: produce an uniform histogram."
+  },
+  {
+   "type": "mcq",
+   "q": "تحويل المعادلة s = T(r) بيربط:",
+   "options": [
+    "المستوى القديم بالمستوى الجديد",
+    "الصفوف بالأعمدة",
+    "التباين بالمتوسط",
+    "الفلتر بالبكسل"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣: s = T(r) — التحويل من الهيستوجرام غير المنتظم للمنتظم."
+  },
+  {
+   "type": "mcq",
+   "q": "في المثال المحلول، عدد البكسلات الكلي:",
+   "options": [
+    "50",
+    "8",
+    "256",
+    "7"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Total 50 pixels، 8 intensity levels (0 to 7)."
+  },
+  {
+   "type": "mcq",
+   "q": "احتمال المستوى 0 في المثال:",
+   "options": [
+    "0.2",
+    "0.4",
+    "0.24",
+    "0.16"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Probability = 10/50 = 0.2."
+  },
+  {
+   "type": "mcq",
+   "q": "احتمال المستوى 1 في المثال:",
+   "options": [
+    "0.4",
+    "0.2",
+    "0.24",
+    "0.16"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: 20/50 = 0.4."
+  },
+  {
+   "type": "mcq",
+   "q": "في الحساب بنستخدم:",
+   "options": [
+    "مجموع الاحتمالات التراكمي (CDF)",
+    "الاحتمال المفرد",
+    "عدد البكسلات مباشرة",
+    "المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Each time, we also take the previous probabilities — الاحتمال التراكمي."
+  },
+  {
+   "type": "mcq",
+   "q": "T(0) = round(7 × 0.2) =",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "1.4"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: round(7 × 0.2) = 1."
+  },
+  {
+   "type": "mcq",
+   "q": "T(2) = round(7 × (0.2+0.4+0.24)) =",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "4"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: round(7 × 0.84) = round(5.88) = 6."
+  },
+  {
+   "type": "mcq",
+   "q": "T(3) = round(7 × 1) =",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "3"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: round(7 × 1) = 7."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه بنقرّب بـround؟",
+   "options": [
+    "لأن مستوى الرمادي لازم يكون عددًا صحيحًا",
+    "لأن الأرقام كبيرة",
+    "لأن الهيستوجرام تقريبي",
+    "لتقليل الضوضاء"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Transformation T(r) مع round، ومستويات الرمادي أعداد صحيحة."
+  },
+  {
+   "type": "mcq",
+   "q": "بعد المعادلة في المثال، المستوى 1 بيتحوّل لـ:",
+   "options": [
+    "4",
+    "1",
+    "6",
+    "7"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧–١٨: New Intensity Level للمستوى 1 هو 4."
+  },
+  {
+   "type": "mcq",
+   "q": "الهيستوجرام بعد المعادلة في المثال بيستخدم المستويات:",
+   "options": [
+    "1، 4، 6، 7",
+    "0، 1، 2، 3",
+    "2، 3، 4، 5",
+    "0 و7 بس"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: New Intensity Levels = 1، 4، 6، 7."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد البكسلات بعد المعادلة:",
+   "options": [
+    "ثابت ٥٠",
+    "بيزيد",
+    "بيقل",
+    "بيبقى ٨"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: Number of Pixels 10، 20، 12، 8 زي ما هي — اللي بيتغير المستوى."
+  },
+  {
+   "type": "mcq",
+   "q": "معادلة الهيستوجرام بتفيد أكتر في:",
+   "options": [
+    "الصور منخفضة التباين",
+    "الصور عالية التباين",
+    "الصور الملوّنة فقط",
+    "الصور الصغيرة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: Low contrast image ⟹ After Equalization بيبان الفرق الكبير."
+  },
+  {
+   "type": "mcq",
+   "q": "أشهر غلطة في حساب المعادلة:",
+   "options": [
+    "استخدام p(r) المفردة بدل الاحتمال التراكمي",
+    "استخدام round",
+    "استخدام أقصى قيمة 7",
+    "ضرب في 7"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: الحساب بيجمع الاحتمالات السابقة في كل خطوة."
+  },
+  {
+   "type": "mcq",
+   "q": "المستويات 4 و5 و6 و7 في المثال قبل المعادلة:",
+   "options": [
+    "عدد بكسلاتها صفر",
+    "فيها أكثر البكسلات",
+    "مستخدمة جزئيًا",
+    "ممنوعة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Number of pixels = 0 للمستويات 4 إلى 7."
+  },
+  {
+   "type": "mcq",
+   "q": "المعادلة بتحسّن التباين إزاي؟",
+   "options": [
+    "بتوزّع البكسلات على مستويات كانت فاضية",
+    "بتحذف البكسلات الغامقة",
+    "بتزوّد عدد البكسلات",
+    "بتقلل الأبعاد"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٨: الهيستوجرام بعد المعادلة بيستخدم 4 و6 و7 اللي كانت فاضية."
+  },
+  {
+   "type": "mcq",
+   "q": "الهيستوجرام مبيقولش:",
+   "options": [
+    "مكان البكسل في الصورة",
+    "عدد البكسلات في كل مستوى",
+    "توزيع القيم",
+    "هل الصورة غامقة ولا فاتحة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١–١٢: الهيستوجرام إحصائية للتكرارات، مش خريطة مكانية."
+  },
+  {
+   "type": "mcq",
+   "q": "لو الصورة أصلًا تباينها عالي، معادلة الهيستوجرام ممكن:",
+   "options": [
+    "تخسّر التباين",
+    "تزوّده أكتر",
+    "مفيش تأثير",
+    "تحذف البيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٢–١٦: المعادلة بتفيد الصور منخفضة التباين؛ الصورة عالية التباين أصلًا موزّعة."
+  },
+  {
+   "type": "mcq",
+   "q": "أقصى قيمة في معادلة المثال (7) بتمثّل:",
+   "options": [
+    "أعلى مستوى رمادي ممكن في الصورة",
+    "عدد البكسلات",
+    "عدد المستويات",
+    "المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Max Pixel Value = 7 (8 levels من 0 إلى 7)."
+  },
+  {
+   "type": "mcq",
+   "q": "التحويل T(r) في المثال بيدي لكل مستوى:",
+   "options": [
+    "مستوى جديد واحد",
+    "مجموعة مستويات",
+    "قيمة كسرية",
+    "قيمة سالبة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧: Intensity Levels Mapping — لكل مستوى قديم مستوى جديد واحد."
+  },
+  {
+   "type": "mcq",
+   "q": "لو مستوى معيّن مفيش فيه بكسلات، فالتحويل بتاعه:",
+   "options": [
+    "مش مستخدم (N/A)",
+    "بيساوي صفر",
+    "بيساوي 255",
+    "بيتحسب عادي"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٧–١٨: المستويات 4–7 مكتوب لها N/A في جدول التحويل."
+  },
+  {
+   "type": "mcq",
+   "q": "قاعدة الفلترة المكانية:",
+   "options": [
+    "g(x,y) = T[f(x,y)] على جيرة البكسل",
+    "g = 255 − f",
+    "g = f²",
+    "g = Σ f"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩: g(x,y)=T[f(x,y)]، وT بتشتغل على neighborhood pixels."
+  },
+  {
+   "type": "mcq",
+   "q": "في الصور، المجال المكاني هو:",
+   "options": [
+    "الفضاء x,y",
+    "مجال الترددات",
+    "مجال الزمن",
+    "مجال الألوان"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩: Spatial domain means the space in x,y."
+  },
+  {
+   "type": "mcq",
+   "q": "فلترة التنعيم بتستخدم لـ:",
+   "options": [
+    "تقليل التشويش والضوضاء",
+    "زيادة الحواف",
+    "عكس الألوان",
+    "حساب الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: used for blurring reduction and for noise reduction."
+  },
+  {
+   "type": "mcq",
+   "q": "من أنواع فلاتر التنعيم الخطية:",
+   "options": [
+    "Average filters وlow-pass filters",
+    "Median وMax",
+    "Laplacian وSobel",
+    "Negative وGamma"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: Smoothing linear filters such as (Average filters, low-pass filters)."
+  },
+  {
+   "type": "mcq",
+   "q": "في الفلتر المتوسط نقسم على:",
+   "options": [
+    "مجموع أوزان الفلتر",
+    "عدد الصفوف",
+    "255",
+    "عدد البكسلات الكلي في الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: Divide on the summation of values."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين الفلتر المتوسط والموزون:",
+   "options": [
+    "الموزون بيدي أوزان أعلى لبعض البكسلات",
+    "الموزون أسرع",
+    "المتوسط أدق",
+    "مفيش فرق"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠: weighted average filter gives higher weight for some pixels."
+  },
+  {
+   "type": "mcq",
+   "q": "لو زوّدت مقاس الفلتر:",
+   "options": [
+    "الصورة تبقى أكثر ضبابية",
+    "الصورة تبقى أحدّ",
+    "مفيش تغيير",
+    "الضوضاء تزيد"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢١: If you increase the size of the filter, the image becomes blurrier."
+  },
+  {
+   "type": "mcq",
+   "q": "الـblurring بيستخدم لـ:",
+   "options": [
+    "تركيز الانتباه على المقدمة وإهمال الخلفية (أو العكس)",
+    "زيادة التباين",
+    "كشف الحواف",
+    "ضغط الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢١: Blurring is used if we want to focus on the foreground/face and neglect the background."
+  },
+  {
+   "type": "mcq",
+   "q": "بلورينج بمقاس 35×35 بيسبب:",
+   "options": [
+    "ضبابية شديدة وتأثيرات على الحدود",
+    "وضوح أعلى",
+    "حذف الضوضاء بالكامل",
+    "نفس 3×3"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢١: مقاسات كبيرة ⟹ ضبابية وتأثيرات حدود (border effects)."
+  },
+  {
+   "type": "mcq",
+   "q": "فلاتر الإحصاء الترتيبي بتعتمد على:",
+   "options": [
+    "ترتيب قيم الجيرة واختيار واحدة",
+    "جمع القيم",
+    "طرح القيم",
+    "ضرب القيم"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: Sort in increasing order ثم اختيار min أو median أو max."
+  },
+  {
+   "type": "mcq",
+   "q": "في مثال الفلتر، القيم بعد الترتيب:",
+   "options": [
+    "7، 10، 15، 19، 23، 30، 35، 42، 50",
+    "35، 30، 10، 7، 50، 19، 15، 23، 42",
+    "50، 42، 35، 30، 23، 19، 15، 10، 7",
+    "7، 50، 10، 42"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: Sort in increasing order: 7 10 15 19 23 30 35 42 50."
+  },
+  {
+   "type": "mcq",
+   "q": "الوسيط في المثال:",
+   "options": [
+    "23",
+    "50",
+    "19",
+    "7"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: median = 23، والبكسل 50 بيتغيّر لـ23."
+  },
+  {
+   "type": "mcq",
+   "q": "الـmedian filter بيشيل:",
+   "options": [
+    "البكسلات المعزولة العالية والمنخفضة",
+    "كل الحواف",
+    "التفاصيل الكبيرة",
+    "الخلفية"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: remove isolated high/low pixels."
+  },
+  {
+   "type": "mcq",
+   "q": "الـmin filter بيرجّع:",
+   "options": [
+    "أصغر قيمة في الجيرة",
+    "الوسيط",
+    "أكبر قيمة",
+    "المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٢: min filter بياخد أصغر قيمة بعد الترتيب."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه الوسيط أفضل من المتوسط في مثال الضوضاء؟",
+   "options": [
+    "لأنه بيتأثر أقل بالقيم الشاذة ويحافظ على الحواف",
+    "لأنه أسرع",
+    "لأنه بيحذف النقط",
+    "لأنه بيحسب المتوسط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٣: In this example, the median is better than the average value."
+  },
+  {
+   "type": "mcq",
+   "q": "خطوات الـsharpening:",
+   "options": [
+    "استخراج الحواف ← تحجيم ← إضافة للأصل",
+    "حذف الحواف",
+    "تنعيم ثم تكبير",
+    "عكس الألوان"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٤: filter to extract edges، apply scaling، adds edge values to the original pixel values."
+  },
+  {
+   "type": "mcq",
+   "q": "المشتقة الأولى في الصور:",
+   "options": [
+    "f(x+1) − f(x)",
+    "f(x+1) + f(x−1)",
+    "2f(x)",
+    "f(x)²"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٥: ∂f/∂x = [f(x+1) − f(x)]/1."
+  },
+  {
+   "type": "mcq",
+   "q": "المشتقة التانية في الصور:",
+   "options": [
+    "f(x+1) + f(x−1) − 2f(x)",
+    "f(x+1) − f(x)",
+    "f(x+1) − f(x−1)",
+    "2f(x)"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٥: ∂²f/∂x² = f(x+1) + f(x−1) − 2f(x)."
+  },
+  {
+   "type": "mcq",
+   "q": "Laplacian filtering بيستخدم:",
+   "options": [
+    "المشتقة التانية",
+    "المشتقة الأولى",
+    "المتوسط",
+    "الوسيط"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٥–٢٦: Laplacian مبني على المشتقة التانية اللي بتظهر الحواف والتفاصيل."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين المشتقة الأولى والتانية في الصور:",
+   "options": [
+    "التانية أدق في الحواف الرفيعة لأنها بتقيس تغيّر الميل",
+    "التانية أسرع",
+    "الأولى أدق",
+    "مفيش فرق"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٥: التانية بتحسب فرق الفروق (f(x+1)+f(x−1)−2f(x)) فبتكشف التغيّر الحاد."
+  },
+  {
+   "type": "mcq",
+   "q": "لو أضفت الحواف للأصل بدون تحجيم:",
+   "options": [
+    "الصورة تطلع مشوّهة (غامقة أو فاتحة أوي)",
+    "الصورة تبقى أحدّ بشكل مثالي",
+    "مفيش تغيير",
+    "الحواف تختفي"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٤: apply scaling to the edge values قبل الإضافة."
+  },
+  {
+   "type": "mcq",
+   "q": "التنعيم مقابل التحديد:",
+   "options": [
+    "التنعيم بيقلل التفاصيل، والتحديد بيبرزها",
+    "الاتنين بيقللوا التفاصيل",
+    "الاتنين بيبرزوها",
+    "التنعيم بيحذف الحواف نهائيًا"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٠ و٢٤: smoothing للضوضاء والضبابية، sharpening للتفاصيل والحواف."
+  },
+  {
+   "type": "design",
+   "q": "سؤال تصميم (١٥ درجة): مستشفى عنده صور أشعة غامقة وتفاصيلها مش باينة، وصور تانية فيها ضوضاء ملح وفلفل، وصور تالتة باهتة تباينها منخفض. المطلوب: صمّم خط معالجة لكل نوع، وحدّد الطريقة والسبب، واشرح إزاي تتحقق إن التحسين نجح، مع مثال حسابي لصورة ٥٠ بكسل و٨ مستويات (تكرارات: 10، 20، 12، 8، 0، 0، 0، 0).",
+   "marks": "15",
+   "prompt": "الإدارة عايزة الصور تبقى واضحة للأطباء من غير ما تضيع تفاصيل حقيقية، وعايزة تقرير يوضّح إيه اللي اتعمل على كل نوع صورة.",
+   "parts": [
+    "Part 1 — التصنيف: نوع كل مشكلة وإزاي تتقرأ من الهيستوجرام.",
+    "Part 2 — التحسين على مستوى البكسل: أي تحويل لكل نوع وليه.",
+    "Part 3 — الفلاتر المكانية: إزالة الضوضاء مع الحفاظ على الحواف.",
+    "Part 4 — الحساب والتحقق: معادلة الهيستوجرام للمثال، وقياس النجاح.",
+    "الـ KPIs: الهيستوجرام قبل وبعد، مدى القيم المستخدمة، حدة الحواف، نسبة الضوضاء."
+   ],
+   "model": [
+    "Part 1: الصورة الغامقة: هيستوجرامها متجمّع ناحية القيم الصغيرة. الباهتة: متجمّع في مدى ضيق. اللي فيها ضوضاء: توزيع فيه قيم متطرفة معزولة (ملح وفلفل) وحوافها مهزوزة.",
+    "Part 2: الغامقة والباهتة: Histogram Equalization لإعادة توزيع القيم على المدى كله (s = T(r) بالاحتمال التراكمي). ولو عايزين نفتّح تفاصيل في منطقة معيّنة بدون تغيير الصورة كلها: Gamma Correction بـγ أقل من 1 (s = c r^γ بعد التطبيع 0–1). ولو المطلوب عكس التباين لعرض معيّن: Negative (s = 255 − r).",
+    "Part 3: الضوضاء الملح والفلفل: Median filter 3×3 — لأنه بيشيل القيم المعزولة ويحافظ على الحواف، بخلاف Average filter اللي بيضبّب الحواف. لو الضوضاء منتشرة: smoothing بـaverage أو weighted average مع مقاس صغير (3×3) لتقليل الضبابية. ولو الصورة محتاجة وضوح أعلى: sharpening (Laplacian) بخطوات: استخراج الحواف، تحجيم، إضافة للأصل.",
+    "Part 4: المثال: الاحتمالات 0.2، 0.4، 0.24، 0.16، والتحويل بأقصى قيمة 7: T(0) = round(7×0.2) = 1، T(1) = round(7×0.6) = 4، T(2) = round(7×0.84) = 6، T(3) = round(7×1) = 7. الهيستوجرام بعد المعادلة بيستخدم 1، 4، 6، 7 بدل 0، 1، 2، 3.",
+    "الـ KPIs: الهيستوجرام بعد المعالجة موزّع على المدى كله؛ عدد المستويات المستخدمة زاد من 4 لـ4 لكن على مدى أوسع (1–7)؛ حدة الحواف بعد median مقارنة بالـaverage؛ نسبة البكسلات المتطرفة المتبقية.",
+    "نقطة يقيّمها المصحّح: لازم يوضّح إن المعادلة بتزوّد الضوضاء في المناطق الهادية وإن التحديد بيزوّد الضوضاء كذلك، فترتيب المعالجة مهم: إزالة الضوضاء الأول ثم التحسين، وإن الحساب بيستخدم الاحتمال التراكمي مش المفرد."
+   ]
+  }
+ ]
+}

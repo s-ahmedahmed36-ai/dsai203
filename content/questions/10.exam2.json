@@ -1,0 +1,28 @@
+{
+  "id": "10.exam2",
+  "intro": "الجزء الثاني: إكمال فراغ على التحسين والهيستوجرام والفلاتر (بنفس شكل سؤال الـ ٥ درجات).",
+  "questions": [
+    {"type":"blank","q":"Image enhancement changes pixel values to improve the ……… of the image.","a":"contrast","why":"شريحة ٢: to improve the contrast of the image."},
+    {"type":"blank","q":"The negative transformation is s = 255 − ……… .","a":"r","why":"شريحة ٦: s = 255 − r."},
+    {"type":"blank","q":"The number of gray levels L for an 8-bit image is ……… .","a":"256","why":"شريحة ٤: L = 256."},
+    {"type":"blank","q":"Gamma correction is s = c · r^……… .","a":"γ","why":"شريحة ٧: s = c r^γ."},
+    {"type":"blank","q":"Before applying gamma correction, pixel values must be normalized to the range ……… .","a":"0 to 1","why":"شريحة ٧: normalize r to be from 0 to 1."},
+    {"type":"blank","q":"A histogram of gray level K gives the number of pixels with gray level ……… .","a":"K","why":"شريحة ١١: Histogram of Gray level K = Number of pixels with gray level K."},
+    {"type":"blank","q":"A dark image has its histogram concentrated near the ……… values.","a":"low","why":"شريحة ١٢: Dark Image تكراراتها ناحية القيم الصغيرة."},
+    {"type":"blank","q":"A low-contrast image has its histogram concentrated in a ……… range.","a":"narrow","why":"شريحة ١٢: Low Contrast Image — مدى ضيق."},
+    {"type":"blank","q":"The goal of histogram equalization is to produce a ……… histogram.","a":"uniform","why":"شريحة ١٣: Our Goal: produce an uniform histogram."},
+    {"type":"blank","q":"In the worked example, the maximum intensity value used in the transformation is ……… .","a":"7","why":"شريحة ١٧: Max Pixel Value = 7، Total 50 pixels."},
+    {"type":"blank","q":"In the worked example, T(1) = round(7 × (0.2 + 0.4)) = ……… .","a":"4","why":"شريحة ١٧: T(1) = round(7 × 0.6) = 4."},
+    {"type":"blank","q":"In the worked example, intensity level 3 maps to ……… .","a":"7","why":"شريحة ١٧: T(3) = round(7 × 1) = 7."},
+    {"type":"blank","q":"The spatial domain for a 2-D image is the space of ……… .","a":"x and y","why":"شريحة ١٩: Spatial domain means the space in x,y."},
+    {"type":"blank","q":"Smoothing spatial filtering is used for blurring reduction and for ……… reduction.","a":"noise","why":"شريحة ٢٠: used for blurring reduction and for noise reduction."},
+    {"type":"blank","q":"In an average filter, we divide by the ……… of the filter weights.","a":"summation","why":"شريحة ٢٠: Divide on the summation of values."},
+    {"type":"blank","q":"As the filter size increases, the image becomes ……… .","a":"blurrier","why":"شريحة ٢١: If you increase the size of the filter, the image becomes blurrier."},
+    {"type":"blank","q":"Order-statistics filters sort the neighborhood values and then replace the pixel with a selected ……… value.","a":"ordered (ranked)","why":"شريحة ٢٢: Sort in increasing order ثم اختيار القيمة."},
+    {"type":"blank","q":"In the example, the pixel value 50 is replaced by the median ……… .","a":"23","why":"شريحة ٢٢: Replace the pixel value 50 by the median value 23."},
+    {"type":"blank","q":"The ……… filter removes isolated high or low pixels.","a":"median","why":"شريحة ٢٢: median filter — remove isolated high/low pixels."},
+    {"type":"blank","q":"Sharpening makes an image ……… and clearer than smoothing.","a":"sharper","why":"شريحة ٢٤: Sharpening filtering makes an image sharper/clearer."},
+    {"type":"blank","q":"Sharpening uses first and second order partial ……… in digital form.","a":"derivatives","why":"شريحة ٢٥: it uses first and second-order partial derivatives."},
+    {"type":"blank","q":"Types of sharpening filters include Laplacian and ……… filtering.","a":"Sobel (Sobol)","why":"شريحة ٢٦: Laplacian filtering, and Sobol filtering."}
+  ]
+}
