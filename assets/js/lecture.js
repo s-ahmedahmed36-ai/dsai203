@@ -14,6 +14,36 @@ const esc = (s) => String(s == null ? "" : s)
 const isolateParens = (s) => String(s).replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069");
 const isolateLtr = (s) => String(s).replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
 const dirify = (s) => isolateLtr(isolateParens(String(s == null ? "" : s)));
+const AR2LAT = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+const lat = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AR2LAT[d]);
+let MANIFEST = {};      /* assets/img/manifest.json */
+let FIGKEY = "";        /* L01 */
+
+function rangeBounds(range) {
+  const m = lat(range).match(/(\d+)\s*[–\-]\s*(\d+)/);
+  if (!m) return null;
+  return [Math.min(+m[1], +m[2]), Math.max(+m[1], +m[2])];
+}
+function figuresFor(range) {
+  const b = rangeBounds(range);
+  const byPage = MANIFEST[FIGKEY] || {};
+  const pages = Object.keys(byPage).map(Number).sort((a, b2) => a - b2);
+  const out = [];
+  pages.forEach((pg) => {
+    if (b && (pg < b[0] || pg > b[1])) return;
+    byPage[pg].forEach((src, i) => out.push({ src, page: pg, i }));
+  });
+  return out;
+}
+function galleryHTML(range) {
+  const figs = figuresFor(range);
+  if (!figs.length) return "";
+  return `<div class="figs">` + figs.map((f) => `
+    <figure class="fig">
+      <a href="${f.src}" target="_blank" rel="noopener"><img src="${f.src}" loading="lazy" alt="شكل من المحاضرة — شريحة ${num(f.page)}"></a>
+      <figcaption>شريحة ${num(f.page)}</figcaption>
+    </figure>`).join("") + `</div>`;
+}
 const prose = (s) => esc(dirify(s));
 
 function idFromURL() {
@@ -65,6 +95,10 @@ function renderBlocks(blocks) {
       out += `<ol class="steps-list">${(b.items || []).map((i) => `<li>${prose(i)}</li>`).join("")}</ol>`;
     } else if (b.type === "quote") {
       out += `<blockquote class="pull">${prose(b.text)}</blockquote>`;
+    } else if (b.type === "figure") {
+      const src = (MANIFEST[FIGKEY] || {})[String(b.page)] || [];
+      const file = src[b.i || 0];
+      if (file) out += `<figure class="fig fig-inline"><a href="${file}" target="_blank" rel="noopener"><img src="${file}" loading="lazy" alt="${esc(b.cap || "")}"></a>${b.cap ? `<figcaption>${prose(b.cap)}</figcaption>` : ""}</figure>`;
     } else if (b.type === "text") {
       out += `<p>${prose(b.text)}</p>`;
     }
@@ -84,12 +118,30 @@ function renderSlide(s) {
   </article>`;
 }
 
-function renderLecture(course, lec, data) {
+function questionsHTML(q) {
+  if (!q || !q.questions || !q.questions.length) return "";
+  const items = q.questions.map((item, i) => `
+    <details class="qa">
+      <summary><span class="qnum">${num(i + 1)}</span>${prose(item.q)}</summary>
+      <div class="qa-a"><span class="qa-label">الإجابة</span><p>${prose(item.a)}</p></div>
+    </details>`).join("");
+  return `<section class="questions" id="questions">
+    <div class="q-head">
+      <span class="kicker">اختبر نفسك</span>
+      <h2>أسئلة المحاضرة والإجابات</h2>
+      <p>${prose(q.intro || "")}</p>
+    </div>
+    ${items}
+  </section>`;
+}
+
+function renderLecture(course, lec, data, qdata) {
   const idx = course.lectures.findIndex((l) => l.id === lec.id);
   const prev = course.lectures[idx - 1];
   const next = course.lectures[idx + 1];
 
-  const toc = data.parts.map((p) => `<a href="#${p.id}"><b>${esc(p.range || "")}</b>${esc(p.title_ar)}</a>`).join("");
+  let toc = data.parts.map((p) => `<a href="#${p.id}"><b>${esc(p.range || "")}</b>${esc(p.title_ar)}</a>`).join("");
+  if (qdata && qdata.questions && qdata.questions.length) toc += `<a href="#questions"><b>؟</b>أسئلة المحاضرة</a>`;
 
   const parts = data.parts.map((p) => `
     <section class="part" id="${p.id}">
@@ -98,6 +150,7 @@ function renderLecture(course, lec, data) {
         <h2>${esc(p.title_ar)}</h2>
       </div>
       ${p.summary_ar ? `<div class="part-sum"><p>${prose(p.summary_ar)}</p></div>` : ""}
+      ${galleryHTML(p.range)}
       ${p.slides.map(renderSlide).join("")}
     </section>`).join("");
 
@@ -143,6 +196,7 @@ function renderLecture(course, lec, data) {
   <div class="wrap">
     <nav class="toc" aria-label="أجزاء المحاضرة">${toc}</nav>
     ${parts}
+    ${questionsHTML(qdata)}
     <div class="lec-end">
       ${data.pdf ? `<div class="pdf-card">
         <div>
@@ -174,15 +228,18 @@ function wireCopyButtons() {
 
 async function main() {
   const id = idFromURL();
-  const [course, data] = await Promise.all([
+  FIGKEY = "L" + id;
+  const [manifest, course, data, qdata] = await Promise.all([
+    fetch("assets/img/manifest.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({})),
     fetch("content/course.json", { cache: "no-cache" }).then((r) => r.json()),
     fetch(`content/lectures/${id}.json`, { cache: "no-cache" }).then((r) => {
       if (!r.ok) throw new Error("no lecture " + id);
       return r.json();
     }),
+    fetch(`content/questions/${id}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
   ]);
-  const lec = course.lectures.find((l) => l.id === id) || { id };
-  document.getElementById("app").innerHTML = renderLecture(course, lec, data);
+  MANIFEST = manifest || {};
+  document.getElementById("app").innerHTML = renderLecture(course, { id }, data, qdata);
   wireCopyButtons();
 }
 

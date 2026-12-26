@@ -934,3 +934,26 @@ blockquote.pull {
 }
 .part-sum { margin: -.6rem 0 1.4rem; }
 .part-sum p { margin: 0; color: #3c4249; font-size: 15.5px; line-height: 1.9; max-width: var(--measure); }
+
+/* ---------- figures from the deck ---------- */
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .9rem; margin: .4rem 0 1.6rem; }
+.fig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.fig a { display: block; background: #fff; }
+.fig img { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: 12px; color: var(--muted-2); padding: .5rem .7rem; border-top: 1px solid var(--line-soft); font-family: var(--mono); direction: rtl; }
+.fig-inline { max-width: 640px; margin: .8rem 0 1.2rem; }
+@media (max-width: 560px) { .figs { grid-template-columns: 1fr; } }
+
+/* ---------- questions ---------- */
+.questions { margin: 3rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 84px; }
+.q-head { margin-bottom: 1.2rem; }
+.q-head h2 { margin: .3rem 0 .5rem; font-size: clamp(1.3rem, 2.6vw, 1.7rem); }
+.q-head p { margin: 0; color: var(--muted); max-width: var(--measure); }
+details.qa { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: .9rem 1rem; margin-bottom: .6rem; }
+details.qa[open] { border-color: #c9d6f5; background: #fbfcff; }
+details.qa summary { cursor: pointer; font-weight: 600; line-height: 1.75; list-style: none; display: flex; gap: .6rem; align-items: flex-start; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa .qnum { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); background: var(--emerald-soft); border-radius: 6px; padding: .1rem .45rem; flex: 0 0 auto; margin-top: .25rem; }
+.qa-a { margin-top: .7rem; padding-top: .7rem; border-top: 1px dashed var(--line); }
+.qa-label { font-size: 11.5px; font-weight: 700; color: var(--accent-ink); letter-spacing: .04em; }
+.qa-a p { margin: .3rem 0 0; color: #2a2a24; line-height: 1.9; }

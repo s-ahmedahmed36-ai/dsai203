@@ -79,6 +79,13 @@
   .code .copy { display: none; }
   .code pre { margin: 0; font-family: inherit; white-space: pre-wrap; }
 
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 2mm 0 4mm; }
+  .fig { margin: 0; border: 1px solid #e3e7ee; border-radius: 3px; overflow: hidden; page-break-inside: avoid; }
+  .fig img { display: block; width: 100%; height: auto; }
+  .fig figcaption { font-size: 8pt; color: #7a828e; padding: 1mm 2mm; border-top: 1px solid #eef1f5; }
+  .qa { margin: 0 0 2.5mm; page-break-inside: avoid; }
+  .qa .qq { margin: 0 0 .8mm; font-weight: 600; }
+  .qa .qa-a { margin: 0; color: #2c333d; }
   .doc-foot { margin-top: 8mm; padding-top: 3mm; border-top: 1px solid #d8dde5; font-size: 8.5pt; color: #7a828e; }
 </style>
 </head>
@@ -92,6 +99,26 @@ const iso = (s) => String(s == null ? "" : s)
   .replace(/\(([A-Za-z][A-Za-z0-9 _.,+\-*/&'’#%]*)\)/g, "\u2066($1)\u2069")
   .replace(/\b([A-Za-z][A-Za-z0-9_\-.]{1,}(?:\s+[A-Za-z][A-Za-z0-9_\-.]{1,}){0,3})\b/g, "\u2066$1\u2069");
 const P = (s) => esc(iso(s));
+const AR2LAT = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+const lat = (s) => String(s || "").replace(/[٠-٩]/g, (d) => AR2LAT[d]);
+let MANIFEST = {}, FIGKEY = "";
+function rangeBounds(range) {
+  const m = lat(range).match(/(\d+)\s*[–\-]\s*(\d+)/);
+  return m ? [Math.min(+m[1], +m[2]), Math.max(+m[1], +m[2])] : null;
+}
+function figuresFor(range) {
+  const b = rangeBounds(range), byPage = MANIFEST[FIGKEY] || {}, out = [];
+  Object.keys(byPage).map(Number).sort((a, c) => a - c).forEach((pg) => {
+    if (b && (pg < b[0] || pg > b[1])) return;
+    byPage[pg].forEach((src, i) => out.push({ src, page: pg }));
+  });
+  return out;
+}
+function galleryHTML(range) {
+  const figs = figuresFor(range);
+  if (!figs.length) return "";
+  return `<div class="figs">` + figs.map((f) => `<figure class="fig"><img src="${f.src}" alt=""><figcaption>شريحة ${num(f.page)}</figcaption></figure>`).join("") + `</div>`;
+}
 
 function table(b) {
   const head = (b.head || []).map((h) => `<th>${esc(iso(h))}</th>`).join("");
@@ -138,7 +165,7 @@ function slide(s) {
   return `<section class="slide"><h3><span class="n">${num(s.n)}</span>${esc(s.title_ar)}</h3>${blocks(s.blocks)}</section>`;
 }
 
-function doc(course, d) {
+function doc(course, d, q) {
   const cover = `
   <section class="cover">
     <div class="kicker">ZEWAIL CITY · DSAI 203 · FALL 2026</div>
@@ -163,18 +190,29 @@ function doc(course, d) {
       <div class="part-range">${esc(p.range || "")}</div>
       <h2 class="part-title">${esc(p.title_ar)}</h2>
       ${p.summary_ar ? `<p class="part-sum">${P(p.summary_ar)}</p>` : ""}
+      ${galleryHTML(p.range)}
       ${p.slides.map(slide).join("")}
     </section>`).join("");
 
-  return cover + parts + `<div class="doc-foot">${esc(course.code)} — ${esc(d.title_ar)} · شرح مبني على شرائح المحاضرة · ${esc(course.institution)}</div>`;
+  const qsec = (q && q.questions && q.questions.length) ? `
+    <section class="part">
+      <div class="part-range">أسئلة</div>
+      <h2 class="part-title">أسئلة المحاضرة والإجابات</h2>
+      <p class="part-sum">${P(q.intro || "")}</p>
+      ${q.questions.map((it, i) => `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p><p class="qa-a"><b>الإجابة:</b> ${P(it.a)}</p></div>`).join("")}
+    </section>` : "";
+  return cover + parts + qsec + `<div class="doc-foot">${esc(course.code)} — ${esc(d.title_ar)} · شرح مبني على شرائح المحاضرة · ${esc(course.institution)}</div>`;
 }
 
 (async () => {
   const id = new URLSearchParams(location.search).get("id") || "01";
+  FIGKEY = "L" + id;
+  MANIFEST = await (await fetch("assets/img/manifest.json", { cache: "no-cache" })).json().catch(() => ({}));
   const course = await (await fetch("content/course.json", { cache: "no-cache" })).json();
   const d = await (await fetch(`content/lectures/${id}.json`, { cache: "no-cache" })).json();
+  const q = await (await fetch(`content/questions/${id}.json`, { cache: "no-cache" })).json().catch(() => null);
   document.title = `DSAI203-L${id}-${d.title_en || d.title_ar}`;
-  document.getElementById("doc").innerHTML = doc(course, d);
+  document.getElementById("doc").innerHTML = doc(course, d, q);
   document.body.setAttribute("data-ready", "1");
 })();
 </script>
