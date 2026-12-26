@@ -1,0 +1,17 @@
+{
+  "id": "11",
+  "n": 11,
+  "title_ar": "تصوير الصور الطبية",
+  "title_en": "Visualization of Medical Images",
+  "subtitle_ar": "ليه الصورة الطبية مختلفة عن أي صورة، وإزاي تتحسّن وتُعرض بألوان (colormaps)، وإزاي تُقرأ بالخطوط التشريحية (sagittal وcoronal وtransverse)، وإزاي تتحوّل السلسلة من صور 2-D لمجسّم 3-D متحرك بكود pydicom وplotly.",
+  "pdf": "assets/pdf/DSAI203-L11-Medical-Images-AR.pdf",
+  "stats": { "slides": 70, "parts": 6, "terms": 26, "minutes": 70 },
+  "outcomes": [
+    "تشرح الفروق بين الصورة الطبية والصورة العادية (بت عمق، DICOM، تعدد الإطارات).",
+    "تعرض صورة طبية بـcolormap مناسب وتشرح أثر Gamma وSmoothing وSharpening وHistogram Equalization عليها.",
+    "تحدد الخطوط التشريحية الثلاثة والمحاور اللي بتقسم جسم المريض.",
+    "تشرح تحويل سلسلة صور 2-D لمجسّم 3-D وإزاي يتعرض من أي زاوية.",
+    "تقرأ كود pydicom وplotly: pixel_array، التبديل بين المحاور، animation slider، والأزرار.",
+    "تطبّق فلاتر cv2 للتنعيم والتحديد ومعادلة الهيستوجرام على صور طبية."
+  ]
+}

@@ -1,0 +1,1083 @@
+{
+ "id": "11",
+ "intro": "١٠٠ سؤال على محاضرة تصوير الصور الطبية: ٧٧ اختيار من متعدد، ٢٢ إكمال فراغ، وسؤال تصميم ١٥ درجة على عرض فحص CT كمجسّم متحرك. كل إجابة بمصدرها من الشرائح.",
+ "questions": [
+  {
+   "type": "mcq",
+   "q": "أي فرق أساسي بين الصورة الطبية والصورة العادية؟",
+   "options": [
+    "الصورة الطبية ممكن تكون ١٦ بت بدل ٨",
+    "الصورة الطبية أصغر دايمًا",
+    "الصورة العادية بتتخزن DICOM",
+    "الصورة الطبية مش بتتصوّر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: May be 16 bits — والصورة العادية ٨ بت."
+  },
+  {
+   "type": "mcq",
+   "q": "ملف الصورة الطبية بيتطلع من الجهاز بصيغة:",
+   "options": [
+    "DICOM",
+    "PNG",
+    "JPG",
+    "MP4"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: DICOM file extracted from any medical device."
+  },
+  {
+   "type": "mcq",
+   "q": "مثال الموجات فوق الصوتية في المحاضرة فيه:",
+   "options": [
+    "٧٦ إطار في صورة واحدة، كل إطار 512×512 و١٦ بت",
+    "إطار واحد 512×512",
+    "١٠ إطارات 128×128",
+    "٧٦ صورة منفصلة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: One image contains 76 different frames، Each frame has size 512*512، resolution 16 bits."
+  },
+  {
+   "type": "mcq",
+   "q": "عمق ١٦ بت معناه عدد مستويات:",
+   "options": [
+    "٦٥٥٣٦",
+    "٢٥٦",
+    "١٢٨",
+    "١٠٢٤"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣–٤: 16 bits ⟹ ٢^١٦ = ٦٥٥٣٦ مستوى، مقابل ٢٥٦ في ٨ بت."
+  },
+  {
+   "type": "mcq",
+   "q": "طرق تحسين الصورة الطبية أحادية الإطار في المحاضرة:",
+   "options": [
+    "Gamma وSmoothing وSharpening وHistogram Equalization",
+    "PCA وK-means",
+    "DICOM وPNG",
+    "Zoom وRotate"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: Enhancement using: Gamma correction، Smoothing، Sharpening، Histogram Equalization."
+  },
+  {
+   "type": "mcq",
+   "q": "الـcolormap بيغيّر:",
+   "options": [
+    "طريقة عرض القيم بالألوان",
+    "قيم البكسلات نفسها",
+    "حجم الصورة",
+    "عمق البت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: We can select any color to display a medical image using supported coloring schemes."
+  },
+  {
+   "type": "mcq",
+   "q": "أي واحد من دول colormap في مكتبة Python Plot؟",
+   "options": [
+    "copper",
+    "DICOM",
+    "Sagittal",
+    "Octant"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: القائمة فيها copper وbone وgray وhot وغيرها."
+  },
+  {
+   "type": "mcq",
+   "q": "Gamma correction في المثال اتطبّقت بـ:",
+   "options": [
+    "γ = 0.3 وcolormap copper",
+    "γ = 2 وcolormap gray",
+    "γ = 1 وcolormap bone",
+    "γ = 0.3 وcolormap hot"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨–٩: Gamma Correction γ=0.3، وImage displayed with copper color."
+  },
+  {
+   "type": "mcq",
+   "q": "بعد Gamma، الهيستوجرام:",
+   "options": [
+    "اتغيّر وتوزّع على مدى أوسع",
+    "فضل زي ما هو",
+    "بقى عمود واحد",
+    "بقى كله أصفار"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٠: After applying enhancement, the pixel distribution of the new image is changed."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه الصورة الأصلية كانت محتاجة تحسين؟",
+   "options": [
+    "لأنها غامقة وقيمها متجمّعة ناحية الصفر",
+    "لأنها كبيرة الحجم",
+    "لأن عدد إطاراتها قليل",
+    "لأنها ملوّنة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: Dark image — بنعرف من توزيع البكسلات في الهيستوجرام."
+  },
+  {
+   "type": "mcq",
+   "q": "Smoothing في المحاضرة اتعمل بـ:",
+   "options": [
+    "فلتر kernel مقاسه 3×3 و7×7",
+    "γ = 0.3",
+    "cv2.equalizeHist",
+    "go.Surface"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣–١٤: Filter Kernel = 3x3 ثم 7x7 بـPIL."
+  },
+  {
+   "type": "mcq",
+   "q": "Sharpening في المحاضرة اتعمل بفلاتر:",
+   "options": [
+    "3×3 و5×5",
+    "3×3 بس",
+    "7×7 و9×9",
+    "15×15"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥–١٦: Filter Kernel = 3x3 ثم 5x5."
+  },
+  {
+   "type": "mcq",
+   "q": "Histogram Equalization على الصورة الطبية اتعمل بـ:",
+   "options": [
+    "cv2.equalizeHist",
+    "PIL filter",
+    "pydicom",
+    "plotly"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٤: equ = cv2.equalizeHist(img)."
+  },
+  {
+   "type": "mcq",
+   "q": "بعد معادلة الهيستوجرام، التباين بيبقى:",
+   "options": [
+    "عالي لأن البكسلات اتوزّعت على كل المدى",
+    "منخفض",
+    "صفر",
+    "مش بيتغير"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩–٢٠: High contrast due to the pixels distributed on all scale."
+  },
+  {
+   "type": "mcq",
+   "q": "الـcolormap المستخدم مع معادلة الهيستوجرام في المحاضرة:",
+   "options": [
+    "bone",
+    "copper",
+    "hot",
+    "viridis"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩: Original after Equalization - bone."
+  },
+  {
+   "type": "mcq",
+   "q": "فلترة الصورة الطبية غلط ممكن:",
+   "options": [
+    "تخرّب الصورة (تشيل معلومة مهمة)",
+    "تحسّنها دايمًا",
+    "تكبّرها",
+    "تغيّر صيغتها"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: Due to may filter/remove the tumor region or points — Will corrupt the medical image."
+  },
+  {
+   "type": "mcq",
+   "q": "بيانات المريض في ملف DICOM:",
+   "options": [
+    "لازم تتشال عند العرض",
+    "لازم تظهر",
+    "مالهاش علاقة",
+    "بتتشال من الصورة نفسها"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Removing the information of the patient."
+  },
+  {
+   "type": "mcq",
+   "q": "٧٦ إطار في ملف واحد معناه إن المطلوب:",
+   "options": [
+    "عرضهم بالتسلسل لعمل أنيميشن",
+    "حذف ٧٥ منهم",
+    "دمجهم في إطار واحد",
+    "تحويلهم لـPDF"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: if we want to be displayed sequentially and make an animation."
+  },
+  {
+   "type": "mcq",
+   "q": "نوع الفحص في مثال DICOM:",
+   "options": [
+    "Ultrasound",
+    "MRI",
+    "CT",
+    "X-ray"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Type of scan: Ultrasound."
+  },
+  {
+   "type": "mcq",
+   "q": "مشكلة الصورة ١٦ بت عند العرض على شاشة ٨ بت:",
+   "options": [
+    "بتفقد تفاصيل لأن المدى أكبر من قدرة العرض",
+    "بتبان أحسن",
+    "مفيش مشكلة",
+    "بتتحول لملف DICOM"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: 16 bits عالية الدقة، وبتحتاج تحجيم (brightness factor) للعرض زي ما في الكود (شريحة ٧١)."
+  },
+  {
+   "type": "mcq",
+   "q": "أي ترتيب منطقي للمعالجة؟",
+   "options": [
+    "تنعيم ثم تحسين ثم تحديد",
+    "تحديد ثم تنعيم",
+    "معادلة ثم تنعيم ثم تحديد بقوة",
+    "أي ترتيب بنفس النتيجة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥ و١٣–١٦: التنعيم بيشيل الضوضاء الأول، والتحديد بيبرز التفاصيل بعدها — ولو عكست، التحديد بيكبّر الضوضاء."
+  },
+  {
+   "type": "mcq",
+   "q": "مقارنة قبل وبعد التحسين لازم تكون:",
+   "options": [
+    "بنفس الـcolormap",
+    "بألوان مختلفة",
+    "بحجم مختلف",
+    "بإطارات مختلفة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩ و١٥: المقارنات في المحاضرة كلها بنفس نظام الألوان عشان تكون عادلة."
+  },
+  {
+   "type": "mcq",
+   "q": "التنعيم بـ7×7 مقارنة بـ3×3:",
+   "options": [
+    "أقوى في إزالة التفاصيل والضوضاء",
+    "أضعف",
+    "نفس النتيجة",
+    "بيزيد الحدة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣–١٤: مقاس أكبر ⟹ تنعيم أقوى."
+  },
+  {
+   "type": "mcq",
+   "q": "التحديد بـ5×5 بـcolormap hot بيوضّح:",
+   "options": [
+    "تفاصيل أكتر لكن مع ضوضاء أكتر",
+    "تفاصيل أقل",
+    "نفس 3×3",
+    "صورة غامقة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: Filter Kernel = 5x5 - hot ⟹ Demonstrates details more clearly (مع إبراز الفروق الصغيرة)."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين Gamma ومعادلة الهيستوجرام في الشكل:",
+   "options": [
+    "Gamma بتحوّل بمنحنى ثابت، والمعادلة بتستخدم التكرار الفعلي",
+    "الاتنين نفس الحاجة",
+    "المعادلة أسرع بس",
+    "Gamma بتستخدم الاحتمال التراكمي"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: مقارنة الهيستوجرامات — Gamma بتوسّع التوزيع، والمعادلة بتوزّعه بالتساوي."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد الإطارات في مثال الموجات فوق الصوتية:",
+   "options": [
+    "76",
+    "16",
+    "512",
+    "8"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: One image contains 76 different frames."
+  },
+  {
+   "type": "mcq",
+   "q": "الصورة الطبية ممكن تحتوي على:",
+   "options": [
+    "عشرات المقاطع لنفس المريض (MRI/CT)",
+    "مقطع واحد بس",
+    "نص",
+    "فيديو MP4"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: e.g. Many MRI/CT sections/images."
+  },
+  {
+   "type": "mcq",
+   "q": "لو عرضت صورة طبية ١٦ بت بمدى 0–255 ثابت:",
+   "options": [
+    "هتفقد تفاصيل لأن معظم القيم هتقع برة المدى",
+    "هتبان كاملة",
+    "هتتحول لملف DICOM",
+    "مش هتتأثر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣ و٧١: الصورة الطبية 16 bits، والكود بيحسب min_val وmax_val من الصورة لتحجيم العرض."
+  },
+  {
+   "type": "blank",
+   "q": "Medical images may be ……… bits instead of 8 bits.",
+   "a": "16",
+   "why": "شريحة ٣: May be 16 bits."
+  },
+  {
+   "type": "blank",
+   "q": "Medical image files are extracted from the device in ……… format.",
+   "a": "DICOM",
+   "why": "شريحة ٣: DICOM file extracted from any medical device."
+  },
+  {
+   "type": "blank",
+   "q": "Each frame in the ultrasound example has size ……… .",
+   "a": "512 × 512",
+   "why": "شريحة ٤: Each frame has size 512*512."
+  },
+  {
+   "type": "blank",
+   "q": "The ultrasound DICOM example contains ……… frames.",
+   "a": "76",
+   "why": "شريحة ٤: One image contains 76 different frames."
+  },
+  {
+   "type": "blank",
+   "q": "We can display a medical image in any color using ……… schemes in the Python Plot library.",
+   "a": "coloring (colormap)",
+   "why": "شريحة ٦: Supported coloring schemes in Python Plot Library."
+  },
+  {
+   "type": "blank",
+   "q": "In the example, gamma correction was applied with γ = ……… .",
+   "a": "0.3",
+   "why": "شريحة ٩–١١: Gamma Correction γ=0.3."
+  },
+  {
+   "type": "blank",
+   "q": "After enhancement, the pixel ……… of the new image is changed.",
+   "a": "distribution",
+   "why": "شريحة ١٠: the pixel distribution of the new image is changed."
+  },
+  {
+   "type": "blank",
+   "q": "Histogram equalization produces a ……… contrast image because pixels are distributed over the whole scale.",
+   "a": "high",
+   "why": "شريحة ١٩–٢٠: High contrast due to the pixels distributed on all scale."
+  },
+  {
+   "type": "blank",
+   "q": "The three planes of the patient coordinate system are sagittal, coronal and ……… .",
+   "a": "transverse (axial)",
+   "why": "شريحة ٢٧–٣٠: sagittal، coronal، transverse."
+  },
+  {
+   "type": "blank",
+   "q": "The sagittal plane is the z-y plane and divides the body into left and ……… .",
+   "a": "right",
+   "why": "شريحة ٢٨: A sagittal plane is a z-y plane which separates left from right."
+  },
+  {
+   "type": "blank",
+   "q": "The ……… plane is the only plane that is exactly in the middle of the body.",
+   "a": "mid-sagittal (median)",
+   "why": "شريحة ٢٨: The mid-sagittal plane is the specific sagittal plane exactly in the middle of the body."
+  },
+  {
+   "type": "blank",
+   "q": "The coronal plane is also called the ……… plane.",
+   "a": "frontal",
+   "why": "شريحة ٢٩: A coronal plane (also known as frontal plane)."
+  },
+  {
+   "type": "blank",
+   "q": "The transverse plane is also called the axial or ……… plane.",
+   "a": "horizontal",
+   "why": "شريحة ٣٠: transverse plane (also known as axial or horizontal plane)."
+  },
+  {
+   "type": "blank",
+   "q": "The three planes divide the 3-D space into eight subdivisions called ……… .",
+   "a": "octants",
+   "why": "شريحة ٢٧: eight subdivisions known as octants."
+  },
+  {
+   "type": "blank",
+   "q": "Reconstructing 3-D objects from multiple 2-D frames produces a ……… .",
+   "a": "volume",
+   "why": "شريحة ٣٣: 3-D Views (of frames sequences) → Volume."
+  },
+  {
+   "type": "blank",
+   "q": "In the code, the DICOM file is read with pydicom.……… .",
+   "a": "dcmread",
+   "why": "شريحة ٦١: dicom_data = pydicom.dcmread(file)."
+  },
+  {
+   "type": "blank",
+   "q": "The pixel values are obtained from dicom_data.……… .",
+   "a": "pixel_array",
+   "why": "شريحة ٦١: vol = dicom_data.pixel_array."
+  },
+  {
+   "type": "blank",
+   "q": "For a frontal view the volume is transposed with the order ……… .",
+   "a": "[2,1,0]",
+   "why": "شريحة ٦١: [2,1,0] Frontal."
+  },
+  {
+   "type": "blank",
+   "q": "For an axial view the volume is transposed with the order ……… .",
+   "a": "[1,0,2]",
+   "why": "شريحة ٦١: [1,0,2] Axial."
+  },
+  {
+   "type": "blank",
+   "q": "In plotly, each animation step is created with go.……… .",
+   "a": "Frame",
+   "why": "شريحة ٦٢: data.append(go.Frame(...))."
+  },
+  {
+   "type": "blank",
+   "q": "The smoothing kernel in the cv2 code has all values equal to 1 divided by the number of ……… .",
+   "a": "kernel pixels",
+   "why": "شريحة ٦٢ (ملحق): kernel_pixels = kernel_edge**2، وكل قيمة = 1/kernel_pixels."
+  },
+  {
+   "type": "blank",
+   "q": "The sharpening kernel of 3×3 has −1 in all neighbors and ……… at the center.",
+   "a": "9",
+   "why": "شريحة ٦٣ (ملحق): kernel[1,1] = kernel_pixels = 9 للمقاس 3×3."
+  },
+  {
+   "type": "mcq",
+   "q": "نظام إحداثيات المريض بيتسمى كذلك لأنه:",
+   "options": [
+    "بيمثّل الوضع التشريحي القياسي لجسم الإنسان",
+    "بيستخدم وحدات البكسل",
+    "بيعتمد على مقاس الشاشة",
+    "بيستخدم محاور الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧: the most important model coordinate system is the anatomical coordinate system (patient coordinate system)."
+  },
+  {
+   "type": "mcq",
+   "q": "المستوى السهمي (sagittal) هو:",
+   "options": [
+    "مستوى z-y بيقسّم يمين وشمال",
+    "مستوى x-y بيقسّم أعلى وأسفل",
+    "مستوى x-z بيقسّم أمام وخلف",
+    "مستوى أفقي"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٨: A sagittal plane is a z-y plane which separates left from right."
+  },
+  {
+   "type": "mcq",
+   "q": "المستوى الإكليلي (coronal) هو:",
+   "options": [
+    "مستوى x-z بيقسّم أمام وخلف",
+    "مستوى z-y",
+    "مستوى x-y",
+    "مستوى الرأس والقدم"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٩: A coronal plane is an x-z plane which separates anterior from posterior."
+  },
+  {
+   "type": "mcq",
+   "q": "المستوى المستعرض (transverse) هو:",
+   "options": [
+    "مستوى x-y موازي للأرض بيقسّم أعلى وأسفل",
+    "مستوى z-y",
+    "مستوى x-z",
+    "مستوى مائل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠: A transverse plane is an x-y plane parallel to the ground, separates superior from inferior."
+  },
+  {
+   "type": "mcq",
+   "q": "Anterior معناه:",
+   "options": [
+    "أمامي (بطني)",
+    "خلفي",
+    "أعلى",
+    "أسفل"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٩: anterior = from the front, the ventral."
+  },
+  {
+   "type": "mcq",
+   "q": "Posterior معناه:",
+   "options": [
+    "خلفي (ظهري)",
+    "أمامي",
+    "يمين",
+    "يسار"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٩: posterior = from the back, the dorsal."
+  },
+  {
+   "type": "mcq",
+   "q": "Superior وInferior بيمثّلوا:",
+   "options": [
+    "أعلى وأسفل",
+    "أمام وخلف",
+    "يمين وشمال",
+    "داخلي وخارجي"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠: separates the superior from the inferior، أو الرأس من القدمين."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد الأقسام اللي بتقسمها المستويات التلاتة للفراغ:",
+   "options": [
+    "٨ (octants)",
+    "٤ (quadrants)",
+    "٢",
+    "٦"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧: eight subdivisions known as octants."
+  },
+  {
+   "type": "mcq",
+   "q": "مقطع بيبين المخ من الجنب في المحاضرة اسمه:",
+   "options": [
+    "Sagittal (median) section",
+    "Coronal section",
+    "Horizontal section",
+    "Axial section"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣١: mid-sagittal (median) section."
+  },
+  {
+   "type": "mcq",
+   "q": "مقطع أفقي للمخ اسمه:",
+   "options": [
+    "Horizontal section",
+    "Sagittal section",
+    "Coronal section",
+    "Frontal section"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣١: horizontal section."
+  },
+  {
+   "type": "mcq",
+   "q": "أشهر أسماء مستوى واحد بأكتر من اسم:",
+   "options": [
+    "transverse = axial = horizontal",
+    "sagittal = coronal",
+    "coronal = axial",
+    "median = frontal"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٠: transverse (also known as axial or horizontal)."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه محتاجين تلات مستويات مش مستوى واحد؟",
+   "options": [
+    "لتحديد موقع ثلاثي الأبعاد بدقة",
+    "لأن الصور أحلى",
+    "لتقليل عدد المقاطع",
+    "لأن الجهاز بيطلب كده"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧–٣٢: المستويات التلاتة توصف الوضع التشريحي بالكامل (يمين/شمال، أمام/خلف، أعلى/أسفل)."
+  },
+  {
+   "type": "mcq",
+   "q": "إعادة بناء 3-D من مقاطع 2-D بتعتمد على:",
+   "options": [
+    "ترتيب الإطارات كسلسلة ثم تجميعها في مجسّم",
+    "حذف الإطارات المتشابهة",
+    "متوسط الإطارات",
+    "تحويلها لنص"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣: Frames in Sequences #1, #2, #3 ⟹ Volume."
+  },
+  {
+   "type": "mcq",
+   "q": "View direction في إعادة البناء معناه:",
+   "options": [
+    "اتجاه النظر للمجسّم (أي محور تعرض منه)",
+    "عدد الإطارات",
+    "حجم الصورة",
+    "نوع الملف"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٣: View Direction #1، #2، #3 على المجسّم."
+  },
+  {
+   "type": "mcq",
+   "q": "مشاهدة المجسّم من أي زاوية بتحتاج:",
+   "options": [
+    "بيانات ثلاثية الأبعاد + أداة عرض ثلاثية الأبعاد",
+    "صورة واحدة",
+    "ملف نصي",
+    "هيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢١ و٣٦: We can take an image of the 3D patient from any view — بمشغّل المقاطع."
+  },
+  {
+   "type": "mcq",
+   "q": "تخزين الإطارات في فولدر بيتم بعد:",
+   "options": [
+    "قراءتها من ملف DICOM",
+    "رسمها",
+    "ضغطها",
+    "تحويلها لـCSV"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٤: Store a sequence of frames in a folder, these frames read from a DICOM file."
+  },
+  {
+   "type": "mcq",
+   "q": "عرض سلسلة الإطارات كشبكة بيساعد في:",
+   "options": [
+    "نظرة سريعة على المجسّم كله",
+    "حساب المتوسط",
+    "تقليل الضوضاء",
+    "استخراج النص"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٥: Display Image Sequence files (in folder) as grid."
+  },
+  {
+   "type": "mcq",
+   "q": "مشغّل المقاطع بيسمح بـ:",
+   "options": [
+    "التنقل بين الإطارات وعرض المجسّم من أي مقطع",
+    "تعديل قيم البكسلات",
+    "حذف إطارات",
+    "حساب الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٦: Animated Slices of the Volume — display from any angle/section."
+  },
+  {
+   "type": "mcq",
+   "q": "في مشغّل المقاطع، السلايدر بيعرض:",
+   "options": [
+    "رقم الإطار الحالي (مثلًا Frame 8 من 39)",
+    "حجم الملف",
+    "اسم المريض",
+    "نوع الفحص"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٨: سلايدر Frame 8 … Frame 39."
+  },
+  {
+   "type": "mcq",
+   "q": "الدوران حول Z-Axis بيعمل إيه؟",
+   "options": [
+    "بيلف المجسّم في المستوى الأفقي",
+    "بيغيّر الإطار المعروض",
+    "بيكبّر الصورة",
+    "بيحذف الإطارات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤: Rotation around Z-Axis — المجسّم بيدور حوالين محور Z."
+  },
+  {
+   "type": "mcq",
+   "q": "الدوران حول Y-Axis بيدي:",
+   "options": [
+    "منظور من الجوانب",
+    "منظور من فوق بس",
+    "منظور من تحت بس",
+    "نفس الدوران حول Z"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٨–٥٢: Rotation around Y-Axis — زاوية النظر بتتغيّر حول محور Y."
+  },
+  {
+   "type": "mcq",
+   "q": "Zoom In/Out بيعمل إيه؟",
+   "options": [
+    "يقرّب أو يبعّد المجسّم",
+    "يغيّر الإطار",
+    "يلف المجسّم",
+    "يحذف بيانات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥٢: Zoom In / Out."
+  },
+  {
+   "type": "mcq",
+   "q": "Go Down في الأنيميشن معناه:",
+   "options": [
+    "التنقل بين الإطارات في اتجاه واحد",
+    "إغلاق البرنامج",
+    "تقليل السرعة",
+    "حذف إطار"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣٨–٤٣: Animation – Go Down مع أسهم لأعلى وأسفل."
+  },
+  {
+   "type": "mcq",
+   "q": "أي جملة صح عن العرض ثلاثي الأبعاد؟",
+   "options": [
+    "الدوران والتقريب بيغيّروا العرض مش البيانات",
+    "بيغيّروا البيانات",
+    "بيحذفوا إطارات",
+    "بيقللوا الدقة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤٤–٥٢: كل الأدوات دي بتحرّك زاوية العرض بس."
+  },
+  {
+   "type": "mcq",
+   "q": "Patient coordinate system بيستخدم في:",
+   "options": [
+    "تحديد مكان المقطع في جسم المريض",
+    "حساب الهيستوجرام",
+    "اختيار colormap",
+    "ضغط الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٢٧–٣٠: المحاور والمستويات بتوصف المكان التشريحي للمقطع."
+  },
+  {
+   "type": "mcq",
+   "q": "الفولدر اللي فيه ملفات الإطارات في المحاضرة اسمه:",
+   "options": [
+    "/root/Medical_images/Liver",
+    "/data/images",
+    "/home/mri",
+    "/tmp/frames"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٥: Images folder path: '/root/Medical_images/Liver'."
+  },
+  {
+   "type": "mcq",
+   "q": "pydicom.dcmread(file) بتعمل إيه؟",
+   "options": [
+    "بتقرأ ملف DICOM",
+    "بتكتب ملف DICOM",
+    "بترسم الصورة",
+    "بتضغط الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦١: dicom_data = pydicom.dcmread(file) # Read a DICOM image."
+  },
+  {
+   "type": "mcq",
+   "q": "dicom_data.pixel_array بترجع:",
+   "options": [
+    "مصفوفة البكسلات (ثلاثية الأبعاد للملفات متعددة الإطارات)",
+    "عدد الإطارات",
+    "اسم المريض",
+    "حجم الملف"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦١: get pixels as array (3-D for Multi-frame)، والبعد الأول عدد الإطارات."
+  },
+  {
+   "type": "mcq",
+   "q": "التبديل (0,1,2) بيستخدم لعرض:",
+   "options": [
+    "Sagittal",
+    "Frontal",
+    "Axial",
+    "Zoom"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦١: [0,1,2] Original side view (Sagittal)."
+  },
+  {
+   "type": "mcq",
+   "q": "brightness_factor في الكود بيعمل إيه؟",
+   "options": [
+    "بيحجّم القيم (scale) لتغيير السطوع",
+    "بيحذف الإطارات",
+    "بيحسب المتوسط",
+    "بيقلل الأبعاد"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦١: brightness_factor=2 # Scale Pixel Values to change brightness."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه الإطار الأول بيتعرض في الآخر في الكود؟",
+   "options": [
+    "لأن الأصل في الأسفل، فترتيب الإطارات معكوس",
+    "لأن الكود غلط",
+    "لأن عدد الإطارات فردي",
+    "لأن الإطار الأول تالف"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢: First frame shows up is the last frame (origin at bottom)."
+  },
+  {
+   "type": "mcq",
+   "q": "go.Surface في plotly بتمثّل:",
+   "options": [
+    "سطحًا ثلاثي الأبعاد بيرسم الصورة على محاور",
+    "صورة ثنائية الأبعاد",
+    "نص",
+    "جدول"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢–٦٣: data = go.Surface(z=..., surfacecolor=...) لرسم الإطار."
+  },
+  {
+   "type": "mcq",
+   "q": "colorscale='gray' مع cmin وcmax بيضمن:",
+   "options": [
+    "عرض قيم الصورة على المدى الصحيح",
+    "حذف الضوضاء",
+    "تكبير الصورة",
+    "ضغط الملف"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٣: colorscale='gray'، cmin=min_val، cmax=max_val."
+  },
+  {
+   "type": "mcq",
+   "q": "method='animate' في السلايدر معناه:",
+   "options": [
+    "التنقل بين الإطارات بحركة أنيميشن",
+    "حذف الإطار",
+    "إيقاف الأنيميشن",
+    "تغيير اللون"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٤: 'method': 'animate' في كل خطوة من my_steps."
+  },
+  {
+   "type": "mcq",
+   "q": "duration = 1000 في الأنيميشن معناه:",
+   "options": [
+    "ثانية واحدة لكل إطار",
+    "١٠٠٠ إطار",
+    "١٠٠٠ بكسل",
+    "١٠٠٠ ميجا"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٤: Duration in ms (1000=1 sec)."
+  },
+  {
+   "type": "mcq",
+   "q": "الأزرار (Menu) في المشغّل بتتحكم في:",
+   "options": [
+    "سرعة الأنيميشن (speed / slow)",
+    "حجم الملف",
+    "عدد الإطارات",
+    "نوع الفحص"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٦: button_1 animate speed، button_2 animate slow."
+  },
+  {
+   "type": "mcq",
+   "q": "aspectratio في Scene بيتحكم في:",
+   "options": [
+    "نسبة أبعاد المحاور عشان المجسّم يبان صح",
+    "سرعة الأنيميشن",
+    "عدد الإطارات",
+    "الألوان"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٥: Scene aspectratio محسوبة من أبعاد المجسّم."
+  },
+  {
+   "type": "mcq",
+   "q": "fig.update_layout بتجمّع:",
+   "options": [
+    "العنوان والأبعاد والقوائم والسلايدرات",
+    "البكسلات",
+    "الإطارات بس",
+    "الملفات"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٧: Complete Layout — title، width، height، updatemenus، sliders."
+  },
+  {
+   "type": "mcq",
+   "q": "تشريح الرسم المتحرك بيضم:",
+   "options": [
+    "Title وColor Bar وAnimation Slider وMenu",
+    "ملف DICOM",
+    "مصفوفة التغاير",
+    "الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٩: Anatomy of Animated Graph."
+  },
+  {
+   "type": "mcq",
+   "q": "في دالة التنعيم، kernel_edge = 2 × kernel_size + 1 لأن:",
+   "options": [
+    "حجم النواة لازم يكون عددًا فرديًا",
+    "النواة لازم تكون زوجية",
+    "لتقليل عدد البكسلات",
+    "لأن الصورة كبيرة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢ (ملحق): kernel_edge=2*kernel_size+1 # always odd value."
+  },
+  {
+   "type": "mcq",
+   "q": "لو kernel_size = 2، فالنواة مقاسها:",
+   "options": [
+    "5×5",
+    "4×4",
+    "3×3",
+    "2×2"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢ (ملحق): 2×2+1 = 5 ⟹ 5×5، وكل قيمة 1/25."
+  },
+  {
+   "type": "mcq",
+   "q": "في نواة التحديد 3×3، المركز قيمته:",
+   "options": [
+    "9",
+    "1",
+    "−1",
+    "3"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٣ (ملحق): kernel[1,1] = kernel_pixels = 9 للمقاس 3×3."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه مجموع أوزان النواة لازم يساوي 1؟",
+   "options": [
+    "للحفاظ على سطوع الصورة",
+    "لزيادة التباين",
+    "لتقليل الحجم",
+    "لأن الصورة ١٦ بت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢–٦٣ (ملحق): نواة التنعيم مجموعها 1 (1/25 × 25)، ونواة التحديد 9 − 8 = 1."
+  },
+  {
+   "type": "mcq",
+   "q": "cv2.filter2D(img, −1, kernel) بتعمل إيه؟",
+   "options": [
+    "بتطبّق النواة على الصورة",
+    "بتقرأ الملف",
+    "بترسم الصورة",
+    "بتضغط الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٢–٦٣ (ملحق): return cv2.filter2D(img, -1, kernel)."
+  },
+  {
+   "type": "mcq",
+   "q": "cv2.equalizeHist بتشتغل على:",
+   "options": [
+    "صورة رمادية",
+    "صورة ملوّنة RGB",
+    "ملف DICOM مباشرة",
+    "مجسّم 3-D"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٤ (ملحق): equ = cv2.equalizeHist(img) — بتستخدم على الرمادي."
+  },
+  {
+   "type": "mcq",
+   "q": "zfill(index_len) في أسماء الملفات بتعمل إيه؟",
+   "options": [
+    "بتحط أصفار على الشمال لتثبيت طول الرقم",
+    "بتحذف الملفات",
+    "بتقرأ الصورة",
+    "بتضغط الصورة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٦ (ملحق): base_filename+str(index).zfill(index_len)."
+  },
+  {
+   "type": "mcq",
+   "q": "لو استخدمت zfill(3) على الرقم 1:",
+   "options": [
+    "'001'",
+    "'1'",
+    "'100'",
+    "'0001'"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٥–٦٦: أسماء الملفات XYZ001.png … XYZ067.png بطول ثابت 3."
+  },
+  {
+   "type": "mcq",
+   "q": "plt.subplots(rows, columns) في دالة العرض بتعمل إيه؟",
+   "options": [
+    "بتحدد شبكة الخلايا لعرض الصور",
+    "بتقرأ الملفات",
+    "بتضغط الصور",
+    "بتحسب الهيستوجرام"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٦ (ملحق): fig, ax = plt.subplots(rows, columns) — define grid."
+  },
+  {
+   "type": "mcq",
+   "q": "axis('off') في دالة العرض:",
+   "options": [
+    "بتشيل المحاور من حول الصور",
+    "بتوقف الأنيميشن",
+    "بتحذف الصورة",
+    "بتقلل الحجم"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٦ (ملحق): ax[i,j].axis('off')."
+  },
+  {
+   "type": "design",
+   "q": "سؤال تصميم (١٥ درجة): مستشفى عنده فحص مقطعي (CT) لصدر مريض، ٨٠ مقطعًا 512×512 بدقة ١٦ بت في ملف DICOM واحد. المطلوب: صمّم خط عرض يخلّي الطبيب يقدر يشوف الفحص كمجسّم ويتنقل فيه، وحدّد في كل خطوة إيه اللي بيتعمل، واشرح إزاي تعرض المقاطع بالخطوط التشريحية التلاتة، وإزاي تتحقق إن الصورة معروضة صح.",
+   "marks": "15",
+   "prompt": "الطبيب عايز في لمحة: المقطع الحالي، مكانه في الجسم، وإمكانية الدوران والتقريب، مع تفاصيل واضحة من غير تشويه.",
+   "parts": [
+    "Part 1 — القراءة: استخراج البكسلات من DICOM وإزالة بيانات المريض.",
+    "Part 2 — التحسين: التعامل مع ١٦ بت واختيار العرض والتحسين.",
+    "Part 3 — العرض: المستويات التلاتة والتنقل والدوران والتقريب.",
+    "Part 4 — التحقق: إزاي تتأكد إن الترتيب والنِسب صح.",
+    "الـ KPIs: عدد المقاطع، المدى المستخدم للعرض، الإطار الحالي، زاوية الدوران، مستوى التقريب."
+   ],
+   "model": [
+    "Part 1: pydicom.dcmread لقراءة الملف، ثم vol = dicom_data.pixel_array للحصول على مصفوفة 80×512×512 (البعد الأول عدد الإطارات). إزالة بيانات المريض من العرض، والاحتفاظ بها في التقرير الطبي فقط.",
+    "Part 2: الصورة ١٦ بت (٦٥٥٣٦ مستوى)، فلازم تحجيم للعرض بـcmin وcmax من قيم الصورة نفسها (مش 0–255 ثابتين)، وbrightness_factor للسطوع، واختيار colorscale زي gray أو bone. لو الصورة غامقة: Gamma (γ<1) أو Histogram Equalization بـcv2.equalizeHist بعد التطبيع لـ٨ بت. ولو فيها ضوضاء: تنعيم بنواة 5×5 مجموع أوزانها 1 قبل التحديد.",
+    "Part 3: التبديل بين المحاور: [0,1,2] للسهمي (يمين/شمال)، [2,1,0] للإكليلي (أمام/خلف)، [1,0,2] للمستعرض (أعلى/أسفل). العرض: go.Surface لكل إطار مع frames، سلايدر method='animate' للتنقل، وأزرار للسرعة، وrotation حول Z وY وzoom in/out — وكل دي تغيير زاوية عرض مش تغيير بيانات.",
+    "Part 4: التحقق: (١) عدد الإطارات في السلايدر = ٨٠، (٢) الترتيب معكوس صح (الإطار الأول يظهر أولًا في الأنيميشن رغم أن الأصل في الأسفل)، (٣) aspectratio محسوبة من أبعاد المجسّم فالشكل مش مضغوط، (٤) cmin/cmax من قيم الصورة، (٥) مقارنة مقطع محدد بمقطعه المقابل في المستويين التانيين.",
+    "الـ KPIs: ٨٠ مقطعًا؛ مدى العرض من min_val لـmax_val الحقيقيين؛ الإطار الحالي من السلايدر؛ زاوية الدوران بالدرجات؛ مستوى التقريب.",
+    "نقطة يقيّمها المصحّح: لازم يوضّح إن ١٦ بت مش هتتعرض صح لو استخدم 0–255 كمدى، وإن الترتيب المعكوس للإطارات شرط لصحة الأنيميشن، وإن الدوران والتقريب مش بيغيّروا البيانات الطبية."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "11.exam3",
+  "intro": "الجزء الثالث: نظام إحداثيات المريض والمستويات التشريحية وإعادة بناء المجسّم (شرائح ٢٥–٣٦).",
+  "questions": [
+    {"type":"mcq","q":"نظام إحداثيات المريض بيتسمى كذلك لأنه:","options":["بيمثّل الوضع التشريحي القياسي لجسم الإنسان","بيستخدم وحدات البكسل","بيعتمد على مقاس الشاشة","بيستخدم محاور الصورة"],"answer":"A","why":"شريحة ٢٧: the most important model coordinate system is the anatomical coordinate system (patient coordinate system)."},
+    {"type":"mcq","q":"المستوى السهمي (sagittal) هو:","options":["مستوى z-y بيقسّم يمين وشمال","مستوى x-y بيقسّم أعلى وأسفل","مستوى x-z بيقسّم أمام وخلف","مستوى أفقي"],"answer":"A","why":"شريحة ٢٨: A sagittal plane is a z-y plane which separates left from right."},
+    {"type":"mcq","q":"المستوى الإكليلي (coronal) هو:","options":["مستوى x-z بيقسّم أمام وخلف","مستوى z-y","مستوى x-y","مستوى الرأس والقدم"],"answer":"A","why":"شريحة ٢٩: A coronal plane is an x-z plane which separates anterior from posterior."},
+    {"type":"mcq","q":"المستوى المستعرض (transverse) هو:","options":["مستوى x-y موازي للأرض بيقسّم أعلى وأسفل","مستوى z-y","مستوى x-z","مستوى مائل"],"answer":"A","why":"شريحة ٣٠: A transverse plane is an x-y plane parallel to the ground, separates superior from inferior."},
+    {"type":"mcq","q":"Anterior معناه:","options":["أمامي (بطني)","خلفي","أعلى","أسفل"],"answer":"A","why":"شريحة ٢٩: anterior = from the front, the ventral."},
+    {"type":"mcq","q":"Posterior معناه:","options":["خلفي (ظهري)","أمامي","يمين","يسار"],"answer":"A","why":"شريحة ٢٩: posterior = from the back, the dorsal."},
+    {"type":"mcq","q":"Superior وInferior بيمثّلوا:","options":["أعلى وأسفل","أمام وخلف","يمين وشمال","داخلي وخارجي"],"answer":"A","why":"شريحة ٣٠: separates the superior from the inferior، أو الرأس من القدمين."},
+    {"type":"mcq","q":"عدد الأقسام اللي بتقسمها المستويات التلاتة للفراغ:","options":["٨ (octants)","٤ (quadrants)","٢","٦"],"answer":"A","why":"شريحة ٢٧: eight subdivisions known as octants."},
+    {"type":"mcq","q":"مقطع بيبين المخ من الجنب في المحاضرة اسمه:","options":["Sagittal (median) section","Coronal section","Horizontal section","Axial section"],"answer":"A","why":"شريحة ٣١: mid-sagittal (median) section."},
+    {"type":"mcq","q":"مقطع أفقي للمخ اسمه:","options":["Horizontal section","Sagittal section","Coronal section","Frontal section"],"answer":"A","why":"شريحة ٣١: horizontal section."},
+    {"type":"mcq","q":"أشهر أسماء مستوى واحد بأكتر من اسم:","options":["transverse = axial = horizontal","sagittal = coronal","coronal = axial","median = frontal"],"answer":"A","why":"شريحة ٣٠: transverse (also known as axial or horizontal)."},
+    {"type":"mcq","q":"ليه محتاجين تلات مستويات مش مستوى واحد؟","options":["لتحديد موقع ثلاثي الأبعاد بدقة","لأن الصور أحلى","لتقليل عدد المقاطع","لأن الجهاز بيطلب كده"],"answer":"A","why":"شريحة ٢٧–٣٢: المستويات التلاتة توصف الوضع التشريحي بالكامل (يمين/شمال، أمام/خلف، أعلى/أسفل)."},
+    {"type":"mcq","q":"إعادة بناء 3-D من مقاطع 2-D بتعتمد على:","options":["ترتيب الإطارات كسلسلة ثم تجميعها في مجسّم","حذف الإطارات المتشابهة","متوسط الإطارات","تحويلها لنص"],"answer":"A","why":"شريحة ٣٣: Frames in Sequences #1, #2, #3 ⟹ Volume."},
+    {"type":"mcq","q":"View direction في إعادة البناء معناه:","options":["اتجاه النظر للمجسّم (أي محور تعرض منه)","عدد الإطارات","حجم الصورة","نوع الملف"],"answer":"A","why":"شريحة ٣٣: View Direction #1، #2، #3 على المجسّم."},
+    {"type":"mcq","q":"مشاهدة المجسّم من أي زاوية بتحتاج:","options":["بيانات ثلاثية الأبعاد + أداة عرض ثلاثية الأبعاد","صورة واحدة","ملف نصي","هيستوجرام"],"answer":"A","why":"شريحة ٢١ و٣٦: We can take an image of the 3D patient from any view — بمشغّل المقاطع."},
+    {"type":"mcq","q":"تخزين الإطارات في فولدر بيتم بعد:","options":["قراءتها من ملف DICOM","رسمها","ضغطها","تحويلها لـCSV"],"answer":"A","why":"شريحة ٣٤: Store a sequence of frames in a folder, these frames read from a DICOM file."},
+    {"type":"mcq","q":"عرض سلسلة الإطارات كشبكة بيساعد في:","options":["نظرة سريعة على المجسّم كله","حساب المتوسط","تقليل الضوضاء","استخراج النص"],"answer":"A","why":"شريحة ٣٥: Display Image Sequence files (in folder) as grid."},
+    {"type":"mcq","q":"مشغّل المقاطع بيسمح بـ:","options":["التنقل بين الإطارات وعرض المجسّم من أي مقطع","تعديل قيم البكسلات","حذف إطارات","حساب الهيستوجرام"],"answer":"A","why":"شريحة ٣٦: Animated Slices of the Volume — display from any angle/section."},
+    {"type":"mcq","q":"في مشغّل المقاطع، السلايدر بيعرض:","options":["رقم الإطار الحالي (مثلًا Frame 8 من 39)","حجم الملف","اسم المريض","نوع الفحص"],"answer":"A","why":"شريحة ٣٨: سلايدر Frame 8 … Frame 39."},
+    {"type":"mcq","q":"الدوران حول Z-Axis بيعمل إيه؟","options":["بيلف المجسّم في المستوى الأفقي","بيغيّر الإطار المعروض","بيكبّر الصورة","بيحذف الإطارات"],"answer":"A","why":"شريحة ٤٤: Rotation around Z-Axis — المجسّم بيدور حوالين محور Z."},
+    {"type":"mcq","q":"الدوران حول Y-Axis بيدي:","options":["منظور من الجوانب","منظور من فوق بس","منظور من تحت بس","نفس الدوران حول Z"],"answer":"A","why":"شريحة ٤٨–٥٢: Rotation around Y-Axis — زاوية النظر بتتغيّر حول محور Y."},
+    {"type":"mcq","q":"Zoom In/Out بيعمل إيه؟","options":["يقرّب أو يبعّد المجسّم","يغيّر الإطار","يلف المجسّم","يحذف بيانات"],"answer":"A","why":"شريحة ٥٢: Zoom In / Out."},
+    {"type":"mcq","q":"Go Down في الأنيميشن معناه:","options":["التنقل بين الإطارات في اتجاه واحد","إغلاق البرنامج","تقليل السرعة","حذف إطار"],"answer":"A","why":"شريحة ٣٨–٤٣: Animation – Go Down مع أسهم لأعلى وأسفل."},
+    {"type":"mcq","q":"أي جملة صح عن العرض ثلاثي الأبعاد؟","options":["الدوران والتقريب بيغيّروا العرض مش البيانات","بيغيّروا البيانات","بيحذفوا إطارات","بيقللوا الدقة"],"answer":"A","why":"شريحة ٤٤–٥٢: كل الأدوات دي بتحرّك زاوية العرض بس."},
+    {"type":"mcq","q":"Patient coordinate system بيستخدم في:","options":["تحديد مكان المقطع في جسم المريض","حساب الهيستوجرام","اختيار colormap","ضغط الصورة"],"answer":"A","why":"شريحة ٢٧–٣٠: المحاور والمستويات بتوصف المكان التشريحي للمقطع."},
+    {"type":"mcq","q":"الفولدر اللي فيه ملفات الإطارات في المحاضرة اسمه:","options":["/root/Medical_images/Liver","/data/images","/home/mri","/tmp/frames"],"answer":"A","why":"شريحة ٦٥: Images folder path: '/root/Medical_images/Liver'."}
+  ]
+}

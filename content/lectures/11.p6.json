@@ -1,0 +1,103 @@
+{
+  "id": "p6",
+  "title_ar": "الكود: من DICOM لمجسّم متحرك",
+  "range": "٦١–٦٩",
+  "summary_ar": "كود pydicom لقراءة الملف، وتحويل المحاور التلاتة، وإعداد إطارات الأنيميشن، وتخطيط الشاشة (scene layout)، والأزرار والسلايدر، وفلاتر cv2 للتنعيم والتحديد والمعادلة، وعرض سلسلة ملفات كشبكة، وتشريح الرسم المتحرك.",
+  "slides": [
+    {
+      "n": 61,
+      "title_ar": "قراءة ملف DICOM",
+      "blocks": [
+        { "type": "explain",
+          "what": "الكود: import numpy وpydicom وplotly.graph_objects. وبعدها dicom_data = pydicom.dcmread(file) لقراءة ملف DICOM، وvol = dicom_data.pixel_array للحصول على البكسلات كمصفوفة ثلاثية الأبعاد، والبعد الأول هو عدد الإطارات. ولو الملف مش DICOM (زي tif) بنستخدم مكتبة قراءة الصور وShape = [N, rows, cols]. وبعدها min_val وmax_val للقيم، وbrightness_factor = 2 لتحجيم القيم، ثم vol_transpose بـ(0,1,2) للعرض السهمي (Sagittal)، و(2,1,0) للإكليلي (Frontal)، و(1,0,2) للمستعرض (Axial).",
+          "why": "لأن كل مستوى تشريحي هو نفس المجسّم بترتيب محاور مختلف — فمش لازم تحسب مجسّم جديد، بس تبدّل المحاور.",
+          "example": "vol_transpose = np.transpose(vol, [0,1,2]) للسهمي، و[2,1,0] للإكليلي.",
+          "trap": "نسيان التبديل بيخلي المقاطع تطلع من اتجاه غلط — والنتيجة تبان مقلوبة." },
+        { "type": "term", "t": "pixel_array", "d": "خاصية في pydicom فيها قيم البكسلات كمصفوفة NumPy." },
+        { "type": "term", "t": "transpose", "d": "تبديل ترتيب المحاور في المصفوفة." }
+      ]
+    },
+    {
+      "n": 62,
+      "title_ar": "إعداد إطارات الأنيميشن",
+      "blocks": [
+        { "type": "explain",
+          "what": "img_frames = []، ثم حلقة على عدد الإطارات: my_surface_color = volume[last_frame_num − k, :, :] — الإطار الأول بيظهر في الآخر (الأصل في الأسفل). وZ بيتحسب كـimage_mask × (last_frame_num − k) لتحويل محور Z، وimg_mask اختياري (binary mask لتحديد جزء من الصورة). ثم data.append(go.Frame(data=[go.Surface(...)], name=str(k))) لإعطاء كل إطار اسمًا.",
+          "why": "لأن الترتيب العكسي هو اللي بيخلي الأنيميشن يمشي صح من أول إطار لآخره — وده مصدر غلط شائع.",
+          "example": "frame_num = 76، فـk من 0 لـ75 والإطار المعروض 75−k.",
+          "trap": "لو مش عكست الترتيب، الأنيميشن هيبدأ من الآخر وينتهي بالأول." },
+        { "type": "term", "t": "go.Frame", "d": "إطار في رسم plotly المتحرك، بيتجمّع في قائمة frames." },
+        { "type": "term", "t": "image_mask", "d": "قناع اختياري لتحديد جزء من الصورة يتعرض." }
+      ]
+    },
+    {
+      "n": 63,
+      "title_ar": "Color bar والإطار العلوي",
+      "blocks": [
+        { "type": "explain",
+          "what": "min_val وmax_val وbrightness_factor، ثم رسم color bar بتحديد اللون والسطوع، وTop_Frame = volume[last_frame_num, :, :] — الإطار الأول، ثم go.Surface بـz = last_frame_num × image_mask وsurfacecolor = Top_Frame وcolorscale = 'gray' وcmin وcmax وcolorbar = my_color_bar.",
+          "why": "لأن cmin وcmax هما اللي بيحددوا مدى الألوان، ومن غيرهم الصورة الطبية (١٦ بت) بتتعرض رمادي مسطّح.",
+          "example": "colorscale='gray' مع cmin=min_val وcmax=max_val.",
+          "trap": "تثبيت cmin/cmax غلط بيخفي تفاصيل — لازم يكونوا من قيم الصورة نفسها." },
+        { "type": "term", "t": "colorscale", "d": "نظام الألوان المستخدم في الرسم (gray، bone، copper…)." }
+      ]
+    },
+    {
+      "n": 64,
+      "title_ar": "سلايدر الأنيميشن",
+      "blocks": [
+        { "type": "explain",
+          "what": "تعريف دوال الأنيميشن (duration بالملي ثانية، easing، transition)، ثم إنشاء سلايدر: my_steps فيها كل إطار بـmethod='animate' وlabel=اسم الإطار، ثم sliders=[dict(pad, len, x, y, currentvalue, steps=my_steps)].",
+          "why": "لأن السلايدر هو واجهة التحكم: بيسمح بالتنقل اليدوي وبتشغيل الأنيميشن التلقائي.",
+          "example": "duration = 1000 يعني ثانية واحدة لكل إطار.",
+          "trap": "نسيان method='animate' بيخلي السلايدر ينقل بدون حركة." },
+        { "type": "term", "t": "duration", "d": "مدة الإطار بالمللي ثانية (1000 = ثانية)." }
+      ]
+    },
+    {
+      "n": 65,
+      "title_ar": "تخطيط الشاشة (Scene Layout)",
+      "blocks": [
+        { "type": "explain",
+          "what": "حساب أبعاد الشاشة: max_x وmax_y وmax_z من أبعاد المجسّم، ثم تحديد X وY وZ للرسم، ونسب الأبعاد (aspect ratio) بحيث تكون متناسبة مع أبعاد البيانات، ثم Scene بـxaxis وyaxis وzaxis وaspectratio.",
+          "why": "لأن نسبة الأبعاد الغلط بتخلّي المجسّم يبان مضغوط أو مشدود — والتشخيص البصري بيتأثر.",
+          "example": "aspectratio = dict(x=..., y=..., z=...) محسوبة من أبعاد المجسّم.",
+          "trap": "استخدام نسب متساوية على بيانات غير متساوية الأبعاد بيشوّه الشكل." },
+        { "type": "term", "t": "Aspect ratio", "d": "نسبة أبعاد المحاور في الرسم ثلاثي الأبعاد." }
+      ]
+    },
+    {
+      "n": 66,
+      "title_ar": "القائمة والأزرار",
+      "blocks": [
+        { "type": "explain",
+          "what": "أزرار التحكم: button_1 بيعمل animate على speed، وbutton_2 بيعمل animate على slow (نصف السرعة). وكل زرار ليه args وlabel وmethod. وممكن نضيف Menu تانية بأزرار إضافية.",
+          "why": "لأن الأزرار بتدي تحكم في السرعة بدون تعديل الكود — وده اللي بيخلي الأداة قابلة للاستخدام في العرض.",
+          "example": "زر «speed» وزر «slow» في قائمة واحدة.",
+          "trap": "ربط الزر بدالة غلط بيخلي الأنيميشن يشتغل بسرعة واحدة مهما ضغطت." }
+      ]
+    },
+    {
+      "n": 67,
+      "title_ar": "التخطيط الكامل",
+      "blocks": [
+        { "type": "explain",
+          "what": "تجميع كل حاجة: title، وwidth وheight للشاشة، وspeed للأنيميشن، وsliders (السلايدر)، وupdatemenus (الأزرار)، وframes، وfig.update_layout ثم fig.show().",
+          "why": "لأن الرسم المتحرك في plotly بيتجمّع من أجزاء: إطارات + سلايدر + أزرار + تخطيط.",
+          "example": "fig.update_layout(title=..., width=700, height=700, updatemenus=my_menus, sliders=my_sliders).",
+          "trap": "لو نسيت frames، السلايدر هيشتغل على إطار واحد." }
+      ]
+    },
+    {
+      "n": 69,
+      "title_ar": "تشريح الرسم المتحرك",
+      "blocks": [
+        { "type": "explain",
+          "what": "مخطط بيسمّي أجزاء الرسم: Title، وMulti-Frame Image، وX-Y-Z Axis، وColor Bar، وAnimation Slider، وMenu (Buttons).",
+          "why": "لأن معرفة الأجزاء بتخليك تعرف أي جزء في الكود مسؤول عن أي عنصر على الشاشة.",
+          "example": "السلايدر تحت الصورة، والأزرار في الجنب، والـcolor bar على اليمين.",
+          "trap": "كل جزء بيتظبط من مكان مختلف في الكود — متخلطش بينهم." }
+      ]
+    }
+  ]
+}

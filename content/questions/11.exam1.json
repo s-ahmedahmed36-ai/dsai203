@@ -1,0 +1,342 @@
+{
+ "id": "11.exam1",
+ "intro": "الجزء الأول: خصائص الصورة الطبية وطرق تحسينها وcolormaps (شرائح ٢–١١).",
+ "questions": [
+  {
+   "type": "mcq",
+   "q": "أي فرق أساسي بين الصورة الطبية والصورة العادية؟",
+   "options": [
+    "الصورة الطبية ممكن تكون ١٦ بت بدل ٨",
+    "الصورة الطبية أصغر دايمًا",
+    "الصورة العادية بتتخزن DICOM",
+    "الصورة الطبية مش بتتصوّر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: May be 16 bits — والصورة العادية ٨ بت."
+  },
+  {
+   "type": "mcq",
+   "q": "ملف الصورة الطبية بيتطلع من الجهاز بصيغة:",
+   "options": [
+    "DICOM",
+    "PNG",
+    "JPG",
+    "MP4"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: DICOM file extracted from any medical device."
+  },
+  {
+   "type": "mcq",
+   "q": "مثال الموجات فوق الصوتية في المحاضرة فيه:",
+   "options": [
+    "٧٦ إطار في صورة واحدة، كل إطار 512×512 و١٦ بت",
+    "إطار واحد 512×512",
+    "١٠ إطارات 128×128",
+    "٧٦ صورة منفصلة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: One image contains 76 different frames، Each frame has size 512*512، resolution 16 bits."
+  },
+  {
+   "type": "mcq",
+   "q": "عمق ١٦ بت معناه عدد مستويات:",
+   "options": [
+    "٦٥٥٣٦",
+    "٢٥٦",
+    "١٢٨",
+    "١٠٢٤"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣–٤: 16 bits ⟹ ٢^١٦ = ٦٥٥٣٦ مستوى، مقابل ٢٥٦ في ٨ بت."
+  },
+  {
+   "type": "mcq",
+   "q": "طرق تحسين الصورة الطبية أحادية الإطار في المحاضرة:",
+   "options": [
+    "Gamma وSmoothing وSharpening وHistogram Equalization",
+    "PCA وK-means",
+    "DICOM وPNG",
+    "Zoom وRotate"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥: Enhancement using: Gamma correction، Smoothing، Sharpening، Histogram Equalization."
+  },
+  {
+   "type": "mcq",
+   "q": "الـcolormap بيغيّر:",
+   "options": [
+    "طريقة عرض القيم بالألوان",
+    "قيم البكسلات نفسها",
+    "حجم الصورة",
+    "عمق البت"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: We can select any color to display a medical image using supported coloring schemes."
+  },
+  {
+   "type": "mcq",
+   "q": "أي واحد من دول colormap في مكتبة Python Plot؟",
+   "options": [
+    "copper",
+    "DICOM",
+    "Sagittal",
+    "Octant"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦: القائمة فيها copper وbone وgray وhot وغيرها."
+  },
+  {
+   "type": "mcq",
+   "q": "Gamma correction في المثال اتطبّقت بـ:",
+   "options": [
+    "γ = 0.3 وcolormap copper",
+    "γ = 2 وcolormap gray",
+    "γ = 1 وcolormap bone",
+    "γ = 0.3 وcolormap hot"
+   ],
+   "answer": "A",
+   "why": "شريحة ٨–٩: Gamma Correction γ=0.3، وImage displayed with copper color."
+  },
+  {
+   "type": "mcq",
+   "q": "بعد Gamma، الهيستوجرام:",
+   "options": [
+    "اتغيّر وتوزّع على مدى أوسع",
+    "فضل زي ما هو",
+    "بقى عمود واحد",
+    "بقى كله أصفار"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٠: After applying enhancement, the pixel distribution of the new image is changed."
+  },
+  {
+   "type": "mcq",
+   "q": "ليه الصورة الأصلية كانت محتاجة تحسين؟",
+   "options": [
+    "لأنها غامقة وقيمها متجمّعة ناحية الصفر",
+    "لأنها كبيرة الحجم",
+    "لأن عدد إطاراتها قليل",
+    "لأنها ملوّنة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: Dark image — بنعرف من توزيع البكسلات في الهيستوجرام."
+  },
+  {
+   "type": "mcq",
+   "q": "Smoothing في المحاضرة اتعمل بـ:",
+   "options": [
+    "فلتر kernel مقاسه 3×3 و7×7",
+    "γ = 0.3",
+    "cv2.equalizeHist",
+    "go.Surface"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣–١٤: Filter Kernel = 3x3 ثم 7x7 بـPIL."
+  },
+  {
+   "type": "mcq",
+   "q": "Sharpening في المحاضرة اتعمل بفلاتر:",
+   "options": [
+    "3×3 و5×5",
+    "3×3 بس",
+    "7×7 و9×9",
+    "15×15"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٥–١٦: Filter Kernel = 3x3 ثم 5x5."
+  },
+  {
+   "type": "mcq",
+   "q": "Histogram Equalization على الصورة الطبية اتعمل بـ:",
+   "options": [
+    "cv2.equalizeHist",
+    "PIL filter",
+    "pydicom",
+    "plotly"
+   ],
+   "answer": "A",
+   "why": "شريحة ٦٤: equ = cv2.equalizeHist(img)."
+  },
+  {
+   "type": "mcq",
+   "q": "بعد معادلة الهيستوجرام، التباين بيبقى:",
+   "options": [
+    "عالي لأن البكسلات اتوزّعت على كل المدى",
+    "منخفض",
+    "صفر",
+    "مش بيتغير"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩–٢٠: High contrast due to the pixels distributed on all scale."
+  },
+  {
+   "type": "mcq",
+   "q": "الـcolormap المستخدم مع معادلة الهيستوجرام في المحاضرة:",
+   "options": [
+    "bone",
+    "copper",
+    "hot",
+    "viridis"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٩: Original after Equalization - bone."
+  },
+  {
+   "type": "mcq",
+   "q": "فلترة الصورة الطبية غلط ممكن:",
+   "options": [
+    "تخرّب الصورة (تشيل معلومة مهمة)",
+    "تحسّنها دايمًا",
+    "تكبّرها",
+    "تغيّر صيغتها"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: Due to may filter/remove the tumor region or points — Will corrupt the medical image."
+  },
+  {
+   "type": "mcq",
+   "q": "بيانات المريض في ملف DICOM:",
+   "options": [
+    "لازم تتشال عند العرض",
+    "لازم تظهر",
+    "مالهاش علاقة",
+    "بتتشال من الصورة نفسها"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Removing the information of the patient."
+  },
+  {
+   "type": "mcq",
+   "q": "٧٦ إطار في ملف واحد معناه إن المطلوب:",
+   "options": [
+    "عرضهم بالتسلسل لعمل أنيميشن",
+    "حذف ٧٥ منهم",
+    "دمجهم في إطار واحد",
+    "تحويلهم لـPDF"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: if we want to be displayed sequentially and make an animation."
+  },
+  {
+   "type": "mcq",
+   "q": "نوع الفحص في مثال DICOM:",
+   "options": [
+    "Ultrasound",
+    "MRI",
+    "CT",
+    "X-ray"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: Type of scan: Ultrasound."
+  },
+  {
+   "type": "mcq",
+   "q": "مشكلة الصورة ١٦ بت عند العرض على شاشة ٨ بت:",
+   "options": [
+    "بتفقد تفاصيل لأن المدى أكبر من قدرة العرض",
+    "بتبان أحسن",
+    "مفيش مشكلة",
+    "بتتحول لملف DICOM"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: 16 bits عالية الدقة، وبتحتاج تحجيم (brightness factor) للعرض زي ما في الكود (شريحة ٧١)."
+  },
+  {
+   "type": "mcq",
+   "q": "أي ترتيب منطقي للمعالجة؟",
+   "options": [
+    "تنعيم ثم تحسين ثم تحديد",
+    "تحديد ثم تنعيم",
+    "معادلة ثم تنعيم ثم تحديد بقوة",
+    "أي ترتيب بنفس النتيجة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٥ و١٣–١٦: التنعيم بيشيل الضوضاء الأول، والتحديد بيبرز التفاصيل بعدها — ولو عكست، التحديد بيكبّر الضوضاء."
+  },
+  {
+   "type": "mcq",
+   "q": "مقارنة قبل وبعد التحسين لازم تكون:",
+   "options": [
+    "بنفس الـcolormap",
+    "بألوان مختلفة",
+    "بحجم مختلف",
+    "بإطارات مختلفة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٩ و١٥: المقارنات في المحاضرة كلها بنفس نظام الألوان عشان تكون عادلة."
+  },
+  {
+   "type": "mcq",
+   "q": "التنعيم بـ7×7 مقارنة بـ3×3:",
+   "options": [
+    "أقوى في إزالة التفاصيل والضوضاء",
+    "أضعف",
+    "نفس النتيجة",
+    "بيزيد الحدة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٣–١٤: مقاس أكبر ⟹ تنعيم أقوى."
+  },
+  {
+   "type": "mcq",
+   "q": "التحديد بـ5×5 بـcolormap hot بيوضّح:",
+   "options": [
+    "تفاصيل أكتر لكن مع ضوضاء أكتر",
+    "تفاصيل أقل",
+    "نفس 3×3",
+    "صورة غامقة"
+   ],
+   "answer": "A",
+   "why": "شريحة ١٦: Filter Kernel = 5x5 - hot ⟹ Demonstrates details more clearly (مع إبراز الفروق الصغيرة)."
+  },
+  {
+   "type": "mcq",
+   "q": "الفرق بين Gamma ومعادلة الهيستوجرام في الشكل:",
+   "options": [
+    "Gamma بتحوّل بمنحنى ثابت، والمعادلة بتستخدم التكرار الفعلي",
+    "الاتنين نفس الحاجة",
+    "المعادلة أسرع بس",
+    "Gamma بتستخدم الاحتمال التراكمي"
+   ],
+   "answer": "A",
+   "why": "شريحة ١١: مقارنة الهيستوجرامات — Gamma بتوسّع التوزيع، والمعادلة بتوزّعه بالتساوي."
+  },
+  {
+   "type": "mcq",
+   "q": "عدد الإطارات في مثال الموجات فوق الصوتية:",
+   "options": [
+    "76",
+    "16",
+    "512",
+    "8"
+   ],
+   "answer": "A",
+   "why": "شريحة ٤: One image contains 76 different frames."
+  },
+  {
+   "type": "mcq",
+   "q": "الصورة الطبية ممكن تحتوي على:",
+   "options": [
+    "عشرات المقاطع لنفس المريض (MRI/CT)",
+    "مقطع واحد بس",
+    "نص",
+    "فيديو MP4"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣: e.g. Many MRI/CT sections/images."
+  },
+  {
+   "type": "mcq",
+   "q": "لو عرضت صورة طبية ١٦ بت بمدى 0–255 ثابت:",
+   "options": [
+    "هتفقد تفاصيل لأن معظم القيم هتقع برة المدى",
+    "هتبان كاملة",
+    "هتتحول لملف DICOM",
+    "مش هتتأثر"
+   ],
+   "answer": "A",
+   "why": "شريحة ٣ و٧١: الصورة الطبية 16 bits، والكود بيحسب min_val وmax_val من الصورة لتحجيم العرض."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "11.exam2",
+  "intro": "الجزء الثاني: إكمال فراغ على الصور الطبية والمستويات التشريحية والكود (بنفس شكل سؤال الـ ٥ درجات).",
+  "questions": [
+    {"type":"blank","q":"Medical images may be ……… bits instead of 8 bits.","a":"16","why":"شريحة ٣: May be 16 bits."},
+    {"type":"blank","q":"Medical image files are extracted from the device in ……… format.","a":"DICOM","why":"شريحة ٣: DICOM file extracted from any medical device."},
+    {"type":"blank","q":"Each frame in the ultrasound example has size ……… .","a":"512 × 512","why":"شريحة ٤: Each frame has size 512*512."},
+    {"type":"blank","q":"The ultrasound DICOM example contains ……… frames.","a":"76","why":"شريحة ٤: One image contains 76 different frames."},
+    {"type":"blank","q":"We can display a medical image in any color using ……… schemes in the Python Plot library.","a":"coloring (colormap)","why":"شريحة ٦: Supported coloring schemes in Python Plot Library."},
+    {"type":"blank","q":"In the example, gamma correction was applied with γ = ……… .","a":"0.3","why":"شريحة ٩–١١: Gamma Correction γ=0.3."},
+    {"type":"blank","q":"After enhancement, the pixel ……… of the new image is changed.","a":"distribution","why":"شريحة ١٠: the pixel distribution of the new image is changed."},
+    {"type":"blank","q":"Histogram equalization produces a ……… contrast image because pixels are distributed over the whole scale.","a":"high","why":"شريحة ١٩–٢٠: High contrast due to the pixels distributed on all scale."},
+    {"type":"blank","q":"The three planes of the patient coordinate system are sagittal, coronal and ……… .","a":"transverse (axial)","why":"شريحة ٢٧–٣٠: sagittal، coronal، transverse."},
+    {"type":"blank","q":"The sagittal plane is the z-y plane and divides the body into left and ……… .","a":"right","why":"شريحة ٢٨: A sagittal plane is a z-y plane which separates left from right."},
+    {"type":"blank","q":"The ……… plane is the only plane that is exactly in the middle of the body.","a":"mid-sagittal (median)","why":"شريحة ٢٨: The mid-sagittal plane is the specific sagittal plane exactly in the middle of the body."},
+    {"type":"blank","q":"The coronal plane is also called the ……… plane.","a":"frontal","why":"شريحة ٢٩: A coronal plane (also known as frontal plane)."},
+    {"type":"blank","q":"The transverse plane is also called the axial or ……… plane.","a":"horizontal","why":"شريحة ٣٠: transverse plane (also known as axial or horizontal plane)."},
+    {"type":"blank","q":"The three planes divide the 3-D space into eight subdivisions called ……… .","a":"octants","why":"شريحة ٢٧: eight subdivisions known as octants."},
+    {"type":"blank","q":"Reconstructing 3-D objects from multiple 2-D frames produces a ……… .","a":"volume","why":"شريحة ٣٣: 3-D Views (of frames sequences) → Volume."},
+    {"type":"blank","q":"In the code, the DICOM file is read with pydicom.……… .","a":"dcmread","why":"شريحة ٦١: dicom_data = pydicom.dcmread(file)."},
+    {"type":"blank","q":"The pixel values are obtained from dicom_data.……… .","a":"pixel_array","why":"شريحة ٦١: vol = dicom_data.pixel_array."},
+    {"type":"blank","q":"For a frontal view the volume is transposed with the order ……… .","a":"[2,1,0]","why":"شريحة ٦١: [2,1,0] Frontal."},
+    {"type":"blank","q":"For an axial view the volume is transposed with the order ……… .","a":"[1,0,2]","why":"شريحة ٦١: [1,0,2] Axial."},
+    {"type":"blank","q":"In plotly, each animation step is created with go.……… .","a":"Frame","why":"شريحة ٦٢: data.append(go.Frame(...))."},
+    {"type":"blank","q":"The smoothing kernel in the cv2 code has all values equal to 1 divided by the number of ……… .","a":"kernel pixels","why":"شريحة ٦٢ (ملحق): kernel_pixels = kernel_edge**2، وكل قيمة = 1/kernel_pixels."},
+    {"type":"blank","q":"The sharpening kernel of 3×3 has −1 in all neighbors and ……… at the center.","a":"9","why":"شريحة ٦٣ (ملحق): kernel[1,1] = kernel_pixels = 9 للمقاس 3×3."}
+  ]
+}
