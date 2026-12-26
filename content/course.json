@@ -44,8 +44,11 @@
    "n": 3,
    "title_ar": "أمثلة داشبورد (١)",
    "title_en": "Dashboard Examples 1",
-   "status": "soon",
-   "summary_ar": "داشبوردات حقيقية تتقرا وتتفكك: كل عنصر بيرد على أي سؤال."
+   "status": "published",
+   "summary_ar": "داشبوردات حقيقية تتقرا وتتفكك: كل عنصر بيرد على أي سؤال.",
+   "file": "content/lectures/03.json",
+   "pdf": "assets/pdf/DSAI203-L03-Dashboard-Design-1-AR.pdf",
+   "meta": "٤٤ شريحة · ٤ أجزاء · ملف PDF"
   },
   {
    "id": "04",

@@ -1,0 +1,306 @@
+{
+  "id": "p4",
+  "title_ar": "الكود: Plotly وDash",
+  "range": "٢٧–٤٤",
+  "summary_ar": "آخر جزء: إزاي الداشبورد ده يتبني بكود. Plotly للرسومات، وDash للإطار اللي بيحوّل بايثون لتطبيق ويب. الجزء ده فيه الكود الفعلي من الشرائح، من Hello World لحد radio button بيربط الجدول بالشارت.",
+  "slides": [
+    {
+      "n": 27,
+      "title_ar": "Sample Codes: Plotly + Dash",
+      "blocks": [
+        { "type": "explain",
+          "what": "المحاضرة بتعرض كود باستخدام مكتبة Plotly وإطار Dash.",
+          "why": "لأن Plotly بترسم، وDash بتحوّل الرسم لتطبيق ويب فيه تفاعل — وده اللي الداشبورد محتاجه.",
+          "example": "Plotly لوحدها بتطلع رسمة، Dash بتطلع صفحة فيها الرسمة وفلاتر." }
+      ]
+    },
+    {
+      "n": 28,
+      "title_ar": "[1] Plotly Sample Codes",
+      "blocks": [
+        { "type": "text", "text": "الجزء الأول من الكود: أمثلة Plotly بس، من غير تطبيق ويب." }
+      ]
+    },
+    {
+      "n": 29,
+      "title_ar": "Bar chart بـ Plotly Express",
+      "blocks": [
+        { "type": "explain",
+          "what": "كود بيبني DataFrame صغير وبيرسمه بار شارت تفاعلي.",
+          "why": "لأنه أبسط مثال: بيانات، رسم، عرض — بثلاث سطور تقريبًا.",
+          "example": "px.bar(df, x='Category', y='Value') — الأعمدة من عمود، والقيم من عمود تاني." },
+        { "type": "code", "lines": [
+          "import plotly.express as px",
+          "",
+          "# Sample data",
+          "data = {'Category': ['A', 'B', 'C', 'D'],",
+          "        'Value': [10, 20, 15, 25]}",
+          "",
+          "# Create a DataFrame",
+          "import pandas as pd",
+          "df = pd.DataFrame(data)",
+          "",
+          "# Create an interactive bar graph using Plotly Express",
+          "fig = px.bar(df, x='Category', y='Value', title='Simple Interactive Bar Graph')",
+          "# Show the graph",
+          "fig.show()"
+        ] },
+        { "type": "term", "t": "Plotly Express", "d": "الواجهة السريعة من Plotly: رسمة بسطر واحد بدل إعدادات كتير." }
+      ]
+    },
+    {
+      "n": 30,
+      "title_ar": "Scatter بـ Plotly — بيانات gapminder",
+      "blocks": [
+        { "type": "explain",
+          "what": "كود scatter على بيانات gapminder الجاهزة، مع أنيميشن على السنوات.",
+          "why": "لأنه بيوضّح إن Plotly بتقدر تحرّك البيانات مع الوقت (animation_frame)، وده مش موجود في matplotlib.",
+          "example": "x=gdpPercap، y=lifeExp، size=pop، color=continent، وكل سنة إطار." },
+        { "type": "code", "lines": [
+          "import plotly.express as px",
+          "",
+          "# Get data from Plotly dataset",
+          "df = px.data.gapminder()",
+          "",
+          "px.scatter(df, x=\"gdpPercap\", y=\"lifeExp\", animation_frame=\"year\", animation_group=\"country\",",
+          "       size=\"pop\", color=\"continent\", hover_name=\"country\",",
+          "       log_x=True, size_max=55, range_x=[100,100000], range_y=[25,90])"
+        ] },
+        { "type": "term", "t": "gapminder", "d": "مجموعة بيانات شهيرة (دخل الفرد ومتوسط العمر لكل دولة عبر السنين) بتيجي جاهزة جوه Plotly." },
+        { "type": "term", "t": "Animation frame", "d": "إطار أنيميشن: بعد بياني إضافي (زي السنة) بيتحرك عليه الرسم." }
+      ]
+    },
+    {
+      "n": 31,
+      "title_ar": "نفس الـ scatter بـ plot()",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس الكود بس باستخدام plot من plotly.offline، عشان تشتغل بره notebook.",
+          "why": "لأن الفرق بين iplot (جوه notebook) وplot (ملف HTML) مهم لما تحوّل الشغل لتطبيق.",
+          "example": "plot(fig) بتحفظ الرسم كملف HTML تفاعلي." },
+        { "type": "code", "lines": [
+          "import plotly.express as px",
+          "from plotly.offline import download_plotlyjs, init_notebook_mode, plot, iplot",
+          "",
+          "# Get data from Plotly dataset",
+          "df = px.data.gapminder()",
+          "",
+          "fig = px.scatter(df, x=\"gdpPercap\", y=\"lifeExp\", animation_frame=\"year\", animation_group=\"country\",",
+          "        size=\"pop\", color=\"continent\", hover_name=\"country\",",
+          "        log_x=True, size_max=55, range_x=[100,100000], range_y=[25,90])",
+          "plot(fig)"
+        ] },
+        { "type": "term", "t": "offline module", "d": "وحدة بتخلي Plotly تشتغل من غير اتصال بخدمة خارجية." }
+      ]
+    },
+    {
+      "n": 32,
+      "title_ar": "[2] Dash Sample Codes",
+      "blocks": [
+        { "type": "text", "text": "الجزء التاني: Dash — الإطار اللي بيحوّل بايثون لتطبيق ويب." }
+      ]
+    },
+    {
+      "n": 33,
+      "title_ar": "What is Dash",
+      "blocks": [
+        { "type": "explain",
+          "what": "Dash إطار بايثون لبناء تطبيقات ويب، مبني فوق Flask وPlotly.js وReact وReact Js. وبيخلّيك تبني داشبوردات ببايثون بس.",
+          "why": "لأنه بيشيل عنك HTML وJavaScript: بتكتب بايثون، وبيطلع تطبيق ويب.",
+          "example": "من غير Dash كنت محتاج تعرف فرونت إند؛ مع Dash بتكتب layout بايثون.",
+          "trap": "Dash مش مكتبة رسم — هي إطار تطبيق. الرسم فيها بييجي من Plotly." },
+        { "type": "term", "t": "Framework", "d": "إطار: مكتبة كبيرة بتفرض طريقة تنظيم الكود وتوفر لك حاجات جاهزة." },
+        { "type": "term", "t": "Flask", "d": "إطار ويب صغير في بايثون، Dash مبني فوقه." },
+        { "type": "term", "t": "React", "d": "مكتبة JavaScript لبناء واجهات المستخدم، Dash بيستخدمها في الخلفية." }
+      ]
+    },
+    {
+      "n": 34,
+      "title_ar": "What is a Web Application",
+      "blocks": [
+        { "type": "explain",
+          "what": "تطبيق الويب هو برنامج بيشتغل جوه متصفح الويب. وأي خدمة بتتقدم على الإنترنت — بحكم التعريف — شكل من أشكال تطبيق الويب: نماذج أونلاين، سلات شراء، بث فيديو، سوشيال ميديا، وألعاب. وتطبيق الويب متعدد المستخدمين (بيقدر يخدم أكتر من مستخدم في نفس الوقت بنسخ مختلفة).",
+          "why": "لأن الداشبورد اللي بتبنيه بـ Dash هو تطبيق ويب: بيتفتح في المتصفح، وممكن يستخدمه أكتر من حد.",
+          "example": "Dash app بتشتغل على localhost:8051 في المتصفح — ده تطبيق ويب." },
+        { "type": "term", "t": "Multi-user", "d": "متعدد المستخدمين: نفس التطبيق بيخدم مستخدمين كتير في نفس الوقت." }
+      ]
+    },
+    {
+      "n": 35,
+      "title_ar": "المتصفح والسيرفر",
+      "blocks": [
+        { "type": "explain",
+          "what": "تطبيقات الويب بتستضاف على web server (أو application server) بعنوان IP معين، وكل تطبيق ليه رقم بورت (port). بتتنادى من المتصفح بتحديد IP السيرفر والبورت (زي 192.168.5.20:8099). المتصفح بيبعت HTTP Request للسيرفر، وبياخد النتيجة في Response. والسيرفر ممكن يكون بعيد أو على نفس الجهاز (IP 127.0.0.1).",
+          "why": "لأنك لما تشغّل app.run_server(port=8051) إنت بتفتح تطبيق على localhost — والمتصفح بيكلمه على البورت ده.",
+          "example": "127.0.0.1:8051 = نفس جهازك، بورت ٨٠٥١.",
+          "trap": "لو البورت مشغول بتطبيق تاني، Dash هيفشل. عشان كده الشرايح بتغيّر البورت في كل مثال." },
+        { "type": "term", "t": "Port", "d": "بورت: رقم بيميّز التطبيق على نفس السيرفر." },
+        { "type": "term", "t": "HTTP request/response", "d": "طلب ورد: المتصفح بيطلب، والسيرفر بيرد بالصفحة أو البيانات." }
+      ]
+    },
+    {
+      "n": 36,
+      "title_ar": "Hello World بـ Dash",
+      "blocks": [
+        { "type": "explain",
+          "what": "أصغر تطبيق Dash: تهيئة التطبيق، وlayout فيه div فيه نص، وتشغيل على بورت 8051.",
+          "why": "لأن ده الهيكل الأساسي اللي كل تطبيق Dash بعده بيبني عليه.",
+          "example": "app.layout = html.Div([html.Div(children='Hello World')]) — الصفحة كلها div." },
+        { "type": "code", "lines": [
+          "from dash import Dash, html",
+          "",
+          "app = Dash(__name__)   # Initialize the app",
+          "",
+          "# App layout",
+          "app.layout = html.Div([html.Div(children='Hello World')])   # display title",
+          "",
+          "# run the Application",
+          "app.run_server(port=8051)   # use 127.0.0.1:8051 or localhost:8051"
+        ] },
+        { "type": "term", "t": "Layout", "d": "التخطيط: شجرة العناصر اللي بتكوّن الصفحة (div جوه div…)." }
+      ]
+    },
+    {
+      "n": 37,
+      "title_ar": "جدول بـ Dash",
+      "blocks": [
+        { "type": "explain",
+          "what": "تطبيق بيعرض جدول: بيقرا CSV من الإنترنت، وبيرسمه بـ dash_table.DataTable بصفحات ١٥ صف.",
+          "why": "لأن الجدول هو العنصر اللي بيسمح بالبحث عن قيمة بالظبط (زي ما اتفقنا في المحاضرة التانية).",
+          "example": "data=df.to_dict('records') — التحويل من DataFrame لصفوف يفهمها الجدول." },
+        { "type": "code", "lines": [
+          "from dash import Dash, html, dash_table",
+          "import pandas as pd",
+          "",
+          "# Incorporate data",
+          "df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder2007.csv')",
+          "",
+          "# Initialize the app",
+          "app = Dash(__name__)",
+          "",
+          "# App layout",
+          "app.layout = html.Div([html.Div(children='My First App with Data'),",
+          "                       dash_table.DataTable(data=df.to_dict('records'), page_size=15)])",
+          "",
+          "# run the Application",
+          "app.run_server(port=8052)   # localhost:8052"
+        ] },
+        { "type": "term", "t": "dash_table", "d": "مكوّن الجدول في Dash: بيعرض بيانات ويقسّمها صفحات." }
+      ]
+    },
+    {
+      "n": 38,
+      "title_ar": "[3] Dash + Plotly مع بعض",
+      "blocks": [
+        { "type": "text", "text": "الجزء التالت: دمج الجدول والشارت في تطبيق واحد — وده الشكل اللي الداشبورد بيبقى عليه." }
+      ]
+    },
+    {
+      "n": 39,
+      "title_ar": "جدول وبار شارت — مثال ١",
+      "blocks": [
+        { "type": "explain",
+          "what": "تطبيق بيجمع جدول وشارت في نفس الصفحة، باستخدام dcc.Graph وpx.histogram.",
+          "why": "لأن dcc (Dash Core Components) هي اللي بتوفر المكوّنات التفاعلية: رسومات، قوائم، أزرار، سلايدرز.",
+          "example": "dcc.Graph(figure=px.histogram(df, x='continent', y='lifeExp', histfunc='avg'))." },
+        { "type": "code", "lines": [
+          "# Dash Core Components module (dash.dcc) gives access to interactive components:",
+          "# dropdowns, checklists, and sliders.",
+          "from dash import Dash, html, dash_table, dcc",
+          "import pandas as pd",
+          "import plotly.express as px",
+          "",
+          "df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder2007.csv')",
+          "",
+          "app = Dash(__name__)",
+          "",
+          "app.layout = html.Div([html.Div(children='My First App with Data and a Graph'),",
+          "                      dash_table.DataTable(data=df.to_dict('records'), page_size=10),",
+          "                      dcc.Graph(figure=px.histogram(df, x='continent', y='lifeExp', histfunc='avg'))])",
+          "",
+          "app.run_server(port=8053)   # localhost:8053"
+        ] },
+        { "type": "term", "t": "dcc", "d": "Dash Core Components: المكوّنات التفاعلية (Graph، RadioItems، Dropdown، Slider…)." }
+      ]
+    },
+    {
+      "n": 40,
+      "title_ar": "نفس المثال بصيغة تانية",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس الكود على الشريحة اللي بعدها بصيغة أوضح/معدّلة.",
+          "why": "لأن الشريحتين بيعرضوا نفس المثال مرتين — مرة كود ومرة كود + نتيجة.",
+          "example": "نفس الـ layout: عنوان + جدول + شارت." }
+      ]
+    },
+    {
+      "n": 41,
+      "title_ar": "جدول وبار شارت تفاعلي — مثال ٢",
+      "blocks": [
+        { "type": "explain",
+          "what": "مثال متقدم: radio buttons بتختار عمود (pop أو lifeExp أو gdpPercap)، والشارت بيتحدث أوتوماتيك. الربط بيتم بدالة callback: الـ Output هو الشارت، والـ Input هو قيمة الـ radio.",
+          "why": "لأن ده قلب التفاعل في Dash: مكوّن بيتغير → دالة بتشتغل → مكوّن تاني بيتحدث. ومن غير callback مفيش تفاعل.",
+          "example": "تختار lifeExp، الـ callback بيستقبل القيمة ويبني histogram جديد ويرجّعه للشارت.",
+          "trap": "الـ callback بيشتغل أوتوماتيك مع أي تغيير في الـ Input — لو الـ Inputs كتير ومعقّدة، التطبيق بيبطأ." },
+        { "type": "code", "lines": [
+          "# Note: Callback function will be called automatically when changing an interactive component",
+          "from dash import Dash, html, dash_table, dcc, callback, Output, Input",
+          "import pandas as pd",
+          "import plotly.express as px",
+          "",
+          "df = pd.read_csv('https://raw.githubusercontent.com/plotly/datasets/master/gapminder2007.csv')",
+          "",
+          "app = Dash(__name__)",
+          "",
+          "app.layout = html.Div([html.Div(children='My First App with Data, Graph, and Controls'), html.Hr(),",
+          "                       dcc.RadioItems(options=['pop', 'lifeExp', 'gdpPercap'], value='lifeExp',",
+          "                                      id='controls-and-radio-item'),",
+          "                       dash_table.DataTable(data=df.to_dict('records'), page_size=6),",
+          "                       dcc.Graph(figure={}, id='controls-and-graph')])",
+          "",
+          "# Add controls to build the interaction",
+          "@callback(Output(component_id='controls-and-graph', component_property='figure'),   # Output: Updated Graph",
+          "          Input(component_id='controls-and-radio-item', component_property='value'))   # Input: change in Radio button",
+          "def update_graph(col_chosen):",
+          "    fig = px.histogram(df, x='continent', y=col_chosen, histfunc='avg')",
+          "    return fig",
+          "",
+          "app.run_server(port=8054)   # localhost:8054"
+        ] },
+        { "type": "term", "t": "Callback", "d": "دالة رد: بتشتغل لما مكوّن يتغير، وبترجّع تحديث لمكوّن تاني." },
+        { "type": "term", "t": "Output / Input", "d": "المخرج والمُدخل في الـ callback: إيه اللي بيتحدث، وإيه اللي بيسبب التحديث." }
+      ]
+    },
+    {
+      "n": 42,
+      "title_ar": "نتيجة التطبيق (١)",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريحة بتعرض التطبيق شغال: جدول + شارت + radio buttons.",
+          "why": "لأن ده الإثبات إن الكود بيشتغل، وهو نفس الشكل اللي الداشبورد النهائي بيبقى عليه.",
+          "example": "تختار lifeExp، الشارت بيتغير؛ تختار pop، بيتغير تاني." }
+      ]
+    },
+    {
+      "n": 43,
+      "title_ar": "نتيجة التطبيق (٢)",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس التطبيق بعد اختيار تاني.",
+          "why": "لأن مقارنة الشريحتين بتوضّح معنى التفاعل: نفس الصفحة، بيانات مختلفة.",
+          "example": "نفس المحاور، لكن العمود اللي بيتقاس اتغير." }
+      ]
+    },
+    {
+      "n": 44,
+      "title_ar": "نتيجة التطبيق (٣)",
+      "blocks": [
+        { "type": "explain",
+          "what": "آخر شريحة: نتيجة تالتة لنفس التطبيق.",
+          "why": "لأن المحاضرة بتقفل على التطبيق الشغال — من وصف شركة، لأسئلة، لتصميم، لكود، لتطبيق.",
+          "example": "الخلاصة: الداشبورد = أسئلة + تصميم + تفاعل + كود." },
+        { "type": "note", "text": "خلاصة المحاضرة: ابدأ من المستخدم والسؤال، وبعدها اختار الرسم، وبعدها التخطيط، وأخيرًا الكود. الترتيب ده هو اللي بيفرق بين داشبورد مفيد وشاشة مليانة رسومات." }
+      ]
+    }
+  ]
+}
