@@ -976,3 +976,12 @@ ol.opts .opt.right b { color: #256b32; }
 .design-q > p { margin: .6rem 0; color: #2a2a24; }
 ol.design-parts { margin: .5rem 0 1rem; padding-inline-start: 1.2rem; display: grid; gap: .35rem; }
 ol.design-parts li { line-height: 1.85; color: #2a2a24; }
+
+/* ---- lecture film ---- */
+.film { margin: 2.6rem 0 0; }
+.film-head .kicker { display: inline-block; font-size: .78rem; letter-spacing: .04em; color: #1d4ed8; font-weight: 700; }
+.film-head h2 { margin: .35rem 0 .5rem; font-size: 1.5rem; }
+.film-head p { color: #6b6f76; max-width: 62ch; line-height: 1.75; }
+.film-video { width: 100%; aspect-ratio: 16 / 9; background: #0e1116; border-radius: 16px; margin-top: 1rem; box-shadow: 0 18px 40px rgba(14,17,22,.18); }
+.film-foot { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .9rem; color: #6b6f76; font-size: .92rem; }
+@media (max-width: 640px) { .film-head h2 { font-size: 1.25rem; } }

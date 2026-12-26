@@ -26,7 +26,8 @@
    "file": "content/lectures/01.json",
    "pdf": "assets/pdf/DSAI203-L01-Introduction-to-Data-Visualization-AR.pdf",
    "summary_ar": "ليه بنحوّل الأرقام لرسم أصلًا، والـ preattentive attributes، وأنواع البيانات الثلاثة، وإزاي تستخدم اللون صح — وليه الأحمر والأخضر مع بعض غلط.",
-   "meta": "٧٥ شريحة · ٩ أجزاء · ملف PDF"
+   "meta": "٧٥ شريحة · ٩ أجزاء · ملف PDF",
+   "film": "assets/film/L01.mp4"
   },
   {
    "id": "02",
