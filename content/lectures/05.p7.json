@@ -1,0 +1,216 @@
+{
+  "id": "p7",
+  "title_ar": "البيانات والتنسيق والزوم",
+  "range": "٥٤–٧١",
+  "summary_ar": "آخر جزء: تلات طرق لتجهيز التاريخ (مللي ثانية، كائن، نص)، وبعدها تعديلات التنسيق بالكود: لون النقطة وحجمها، سُمك الخط ونوعه، الزوم، وحدة المحور، لون الأعمدة، مسافة الشبكة، وقيمة الأساس — والتكليف الأخير: اعمل legend بنفسك.",
+  "slides": [
+    {
+      "n": 54,
+      "title_ar": "Prepare Test Dataset",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريحة فاصلة بتفتح جزء تجهيز البيانات: تلات صيغ للتاريخ بتتعامل معاها المكتبة.",
+          "why": "لأن أغلب أخطاء الشارت الزمني سببها صيغة التاريخ مش الكود.",
+          "example": "نفس البيانات بثلاث صيغ: أرقام مللي ثانية، كائن Date، ونص." }
+      ]
+    },
+    {
+      "n": 55,
+      "title_ar": "الطريقة ١: التاريخ بالمللي ثانية",
+      "blocks": [
+        { "type": "explain",
+          "what": "لو التاريخ أرقام مللي ثانية، بتتربط بالسلسلة مباشرة من غير معالجة.",
+          "why": "لأنها الصيغة الأصلية اللي المكتبة بتفهمها.",
+          "example": "data.push({date: timestamp, value: v}) — خلاص، مفيش processor." },
+        { "type": "term", "t": "Timestamp", "d": "طابع زمني: رقم بيمثّل لحظة معينة بالمللي ثانية من ١٩٧٠." }
+      ]
+    },
+    {
+      "n": 56,
+      "title_ar": "الطريقة ٢: التاريخ ككائن (Object)",
+      "blocks": [
+        { "type": "explain",
+          "what": "لو التاريخ كائن Date، لازم تستدعي processor السلسلة عشان تعالجه قبل ما تربط البيانات.",
+          "why": "لأن الكائن مش رقم، والمكتبة محتاجة تحويل.",
+          "example": "series_1.data.processor = am5.DataProcessor.new(root, {dateFields: ['date'], dateFormat: 'yyyy-MM-dd'})",
+          "trap": "من غير processor، النقط مش هتترسم على المحور الزمني صح." },
+        { "type": "term", "t": "DataProcessor", "d": "معالج بيانات: بيحوّل الحقول (زي النص) لصيغة المكتبة قبل الرسم." }
+      ]
+    },
+    {
+      "n": 57,
+      "title_ar": "الطريقة ٣: التاريخ كنص",
+      "blocks": [
+        { "type": "explain",
+          "what": "لو التاريخ نص، لازم تحدد dateFormat في الـ processor عشان يتقرا صح.",
+          "why": "لأن صيغة النص لازم تطابق اللي في البيانات (سنة-شهر-يوم).",
+          "example": "dateFormat: 'yyyy-MM-dd' للنص 2026-01-05.",
+          "trap": "اختلاف الصيغة (dd/MM مقابل MM/dd) بيقلب التواريخ." },
+        { "type": "term", "t": "dateFormat", "d": "صيغة التاريخ: نمط قراءة النص كتاريخ." }
+      ]
+    },
+    {
+      "n": 58,
+      "title_ar": "الطريقة ٤: بيانات فئوية",
+      "blocks": [
+        { "type": "explain",
+          "what": "لو البيانات فئوية، لازم تغيّر نوع المحور X لـ CategoryAxis بـ categoryField بدل DateAxis.",
+          "why": "لأن الفئات مش تواريخ، والمحور لازم يعرضها كتسميات مرتّبة.",
+          "example": "am5xy.CategoryAxis.new(root, {renderer: ..., categoryField: 'category'})",
+          "trap": "نسيان تغيير نوع المحور بيخلي الشارت فاضي أو مش منطقي." },
+        { "type": "term", "t": "CategoryAxis", "d": "محور فئات: بيعرض تسميات نصية بدل أرقام أو تواريخ." }
+      ]
+    },
+    {
+      "n": 59,
+      "title_ar": "الشارت النهائي",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريحة بتعرض الشارت النهائي بعد كل الخطوات.",
+          "why": "لأنها نقطة المقارنة: كل التعديلات اللي بعدها بتتقاس عليها.",
+          "example": "خط بنقاط + أعمدة على نفس المحاور." }
+      ]
+    },
+    {
+      "n": 60,
+      "title_ar": "تغيير لون النقطة",
+      "blocks": [
+        { "type": "explain",
+          "what": "تغيير fill في الـ Circle لـ am5.color('#ff0000').",
+          "why": "لأن اللون هنا بيتحدد بالكود مباشرة، مش من الثيم.",
+          "example": "fill: am5.color('#ff0000') — أحمر." },
+        { "type": "code", "lines": [
+          "my_data_series_1.bullets.push(function (root) {",
+          "  return am5.Bullet.new(root, {",
+          "    sprite: am5.Circle.new(root, { radius: 6, fill: am5.color(\"#ff0000\") })",
+          "  });",
+          "});"
+        ] }
+      ]
+    },
+    {
+      "n": 61,
+      "title_ar": "تغيير حجم النقطة",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس الكود بس radius = 9 بدل 6.",
+          "why": "لأن الحجم خاصية preattentive — فتكبير النقط بيبرزها، بس بيقلل الدقة في التقدير.",
+          "example": "radius: 9",
+          "trap": "نقط كبيرة أوي بتحوّل الشارت لسحابة مش خط." },
+        { "type": "code", "lines": [
+          "my_data_series_1.bullets.push(function (root) {",
+          "  return am5.Bullet.new(root, {",
+          "    sprite: am5.Circle.new(root, { radius: 9, fill: am5.color(\"#ff0000\") })",
+          "  });",
+          "});"
+        ] }
+      ]
+    },
+    {
+      "n": 62,
+      "title_ar": "تغيير سُمك الخط",
+      "blocks": [
+        { "type": "explain",
+          "what": "setAll({'strokeWidth': 6}) على قوالب الـ strokes.",
+          "why": "لأن سُمك الخط بيحدد بروزه مقارنة بخطوط تانية في نفس الشارت.",
+          "example": "strokeWidth: 6",
+          "trap": "خط سميك أوي بيغطي على النقط." },
+        { "type": "code", "lines": [
+          "my_data_series_1.strokes.template.setAll({\"strokeWidth\": 6});"
+        ] }
+      ]
+    },
+    {
+      "n": 63,
+      "title_ar": "تغيير نمط الخط",
+      "blocks": [
+        { "type": "explain",
+          "what": "strokeDasharray: [6, 3, 2] — نمط متقطّع (٦ ثم فراغ ٣ ثم ٢).",
+          "why": "لأن النمط المتقطّع بيفرّق بين خطين من غير ما تستخدم لون مختلف — مفيد جدًا لعمى الألوان.",
+          "example": "خط متصل وخط متقطّع في نفس الشارت." },
+        { "type": "code", "lines": [
+          "my_data_series_1.strokes.template.setAll({\"strokeWidth\": 3, strokeDasharray: [6, 3, 2]});"
+        ] }
+      ]
+    },
+    {
+      "n": 64,
+      "title_ar": "الزوم: أقل وحدة يوم",
+      "blocks": [
+        { "type": "explain",
+          "what": "لما تحدد baseInterval بوحدة day وعدد ١، الزوم بيبقى على مستوى اليوم.",
+          "why": "لأن أقل وحدة في المحور بتحدد أقل مستوى تفصيل ممكن توصل له بالزوم.",
+          "example": "baseInterval: {timeUnit: 'day', count: 1}" }
+      ]
+    },
+    {
+      "n": 65,
+      "title_ar": "مقارنة: قبل الزوم وبعده",
+      "blocks": [
+        { "type": "explain",
+          "what": "مقارنة بين الشارت من غير زوم (كل الفترة) وبعد الزوم (فترة أقصر بتفاصيل أعلى).",
+          "why": "لأن الزوم بيحل تعارض «شوف كل حاجة» و«شوف التفاصيل».",
+          "example": "نفس البيانات: نظرة عامة مقابل تفاصيل أسبوع." }
+      ]
+    },
+    {
+      "n": 66,
+      "title_ar": "تغيير وحدة المحور لشهر",
+      "blocks": [
+        { "type": "explain",
+          "what": "تغيير baseInterval لـ timeUnit: 'month' وعدد ١ — أقل وحدة شهر.",
+          "why": "لأن البيانات الشهرية مش محتاجة تفصيل يومي، والوحدة الأكبر بتخلي المحور أنضف.",
+          "example": "baseInterval: {timeUnit: 'month', count: 1}",
+          "trap": "لو الوحدة أصغر من بياناتك، المحور بيتزحم بتواريخ مكررة." }
+      ]
+    },
+    {
+      "n": 67,
+      "title_ar": "تغيير لون الأعمدة",
+      "blocks": [
+        { "type": "explain",
+          "what": "my_data_series_2.set('fill', am5.color(0x0000ff)) — أزرق.",
+          "why": "لأن لون السلسلة بيتغير من بره الـ params، بعد إنشاء السلسلة.",
+          "example": "fill أزرق للأعمدة، والخط بلون تاني — تمييز واضح بين السلسلتين." },
+        { "type": "code", "lines": [
+          "my_data_series_2.set(\"fill\", am5.color(0x0000ff));   // set series color to blue"
+        ] }
+      ]
+    },
+    {
+      "n": 68,
+      "title_ar": "تغيير مسافة الشبكة",
+      "blocks": [
+        { "type": "explain",
+          "what": "minGridDistance: 5 بدل 30 في AxisRendererX.",
+          "why": "لأن المسافة بتحدد كام خط شبكة/تسمية بتظهر على المحور — صغيرة = تسميات أكتر.",
+          "example": "minGridDistance: 5 = تفاصيل أكتر على المحور.",
+          "trap": "تسميات كتير بتبقى متراكبة وغير مقروءة." }
+      ]
+    },
+    {
+      "n": 69,
+      "title_ar": "قيمة أساس محور Y",
+      "blocks": [
+        { "type": "explain",
+          "what": "baseValue: 100 في معاملات المحور Y — بيحدد من فين الأعمدة تبدأ.",
+          "why": "لأن قيمة الأساس بتغيّر معنى الطول: عمود من ١٠٠ لـ ١٢٠ بيبان قصير، رغم إن الفرق ٢٠٪.",
+          "example": "baseValue: 100",
+          "trap": "قيمة أساس مش صفر بتكبّر الفروق بصريًا — لازم تبقى واضحة للمستخدم." },
+        { "type": "term", "t": "baseValue", "d": "قيمة الأساس: النقطة اللي المحور بيبدأ منها (الافتراضي صفر)." }
+      ]
+    },
+    {
+      "n": 70,
+      "title_ar": "التكليف: اعمل Legend",
+      "blocks": [
+        { "type": "explain",
+          "what": "المحاضرة بتسيبها تمرين: اعمل legend للشارت يوضّح Series_1 وSeries_2.",
+          "why": "لأن من غير legend القارئ مش عارف الخط والأعمدة معناهم إيه.",
+          "example": "legend فيه اسم السلسلتين بلونهم.",
+          "trap": "الـ legend بلونين من غير أسماء بيبقى عديم الفايدة." },
+        { "type": "note", "text": "ده آخر تمرين في المحاضرة — والمفروض تعمله بنفسك بالكود: legend في amCharts بيتعمل بـ am5.Legend وبيتمرر له data: chart.series.values." }
+      ]
+    }
+  ]
+}

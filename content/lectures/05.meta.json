@@ -1,0 +1,17 @@
+{
+  "id": "05",
+  "n": 5,
+  "title_ar": "مكتبة amCharts",
+  "title_en": "amCharts Library",
+  "subtitle_ar": "مكتبة JavaScript للرسوم التفاعلية: تسعة أنواع من الشارتات، وإزاي تحطها في صفحة ويب بـ HTML وCSS وJavaScript، وخطوة بخطوة لبناء XY chart كامل بالكود.",
+  "pdf": "assets/pdf/DSAI203-L05-amCharts-Library-AR.pdf",
+  "stats": { "slides": 71, "parts": 7, "terms": 40, "minutes": 50 },
+  "outcomes": [
+    "تعدّد فئات amCharts الخمسة الأساسية على الأقل، وتقول كل فئة بتخدم إيه.",
+    "تفرّق بين أنواع الـ XY series: Line، Column، Candlestick، OHLC، StepLine، Smoothed.",
+    "تشرح إيه O وH وL وC في شمعة سهم واحد.",
+    "تشرح الفرق بين client-side وclient-server، وإيه اللي المتصفح مش قادر يعمله.",
+    "تبني XY chart خطوة بخطوة: root، chart، محاور، cursor، scrollbar، series، بيانات.",
+    "تغيّر لون النقطة، سُمك الخط، نوعه، وتضيف legend — بالكود."
+  ]
+}

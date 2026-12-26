@@ -1,0 +1,84 @@
+{
+  "id": "p3",
+  "title_ar": "Pie & Sliced وRadar",
+  "range": "١٤–١٩",
+  "summary_ar": "فئتين تانيين: الأولى للجزء من الكل (pie، funnel، pyramid، pictorial)، والتانية للمحاور الدايرية (radar وradial bar وpolar scatter). والجزء ده بيوضّح إن الـ radar هو نسخة دايرية من الـ XY.",
+  "slides": [
+    {
+      "n": 14,
+      "title_ar": "فئة Pie & Slice",
+      "blocks": [
+        { "type": "explain",
+          "what": "رسومات الـ pie والـ slice بتستخدم لتصوير إزاي إجمالي بيتقسم لفئات مختلفة، وبتساعدك تفهم النسبة اللي كل فئة بتساهم بيها في الكل. والفئات الفرعية: Pie Series (شارت دايري)، Funnel Series (قمع أفقي أو رأسي)، Pyramid Series (هرم أفقي أو رأسي)، Pictorial Stacked Series (شكل مخصص أفقي أو رأسي).",
+          "why": "لأن القمع والهرم بيعرضوا نفس فكرة «الجزء من الكل» لكن بترتيب مراحل (زي قمع المبيعات).",
+          "example": "Funnel: ١٠٠٠ زائر → ٣٠٠ مسجل → ٥٠ مشتري.",
+          "trap": "القمع مش pie: القمع بيوضّح تدفّق ومراحل، والـ pie بيوضّح أجزاء في نفس اللحظة." },
+        { "type": "term", "t": "Funnel", "d": "قمع: شكل بيضيق من مرحلة لمرحلة، بيوضّح الفاقد في كل خطوة." },
+        { "type": "term", "t": "Pyramid", "d": "هرم: زي القمع بس مقلوب، بيوضّح تسلسل هرمي في مستويات." }
+      ]
+    },
+    {
+      "n": 15,
+      "title_ar": "نموذج Pie",
+      "blocks": [
+        { "type": "explain",
+          "what": "نموذج شارت دايري من amCharts.",
+          "why": "لأنه الشكل الافتراضي للجزء من الكل — مع نفس تحذير المحاضرة التانية عن الزوايا.",
+          "example": "٣–٥ فئات بنسب واضحة الفرق." }
+      ]
+    },
+    {
+      "n": 16,
+      "title_ar": "نماذج Funnel وPyramid وPictorial",
+      "blocks": [
+        { "type": "explain",
+          "what": "نماذج للفئات الفرعية التانية: قمع، هرم، وشكل مخصص متراكب.",
+          "why": "لأن الشكل المخصص (pictorial) بيستخدم رمز له معنى (زي إنسان أو صندوق) بدل مستطيل.",
+          "example": "Pictorial stacked: أعمدة على شكل أشخاص بتمثّل فئات سكانية." },
+        { "type": "term", "t": "Pictorial stacked", "d": "شكل مخصص مقسوم لفئات، بدل الأعمدة العادية." }
+      ]
+    },
+    {
+      "n": 17,
+      "title_ar": "فئة Radar Charts",
+      "blocks": [
+        { "type": "explain",
+          "what": "الـ radar chart بيستخدم لإنشاء رسوم ثنائية الأبعاد على محاور دايرية، وكمان gauges. وفيه تشابه كبير بين فئات الـ radar وفئات الـ XY.",
+          "why": "لأن الـ radar هو نفس فكرة الـ XY بس المحاور ملفوفة على دايرة — فبتقارن عناصر على أكتر من محور في نفس الشكل.",
+          "example": "تقييم لاعب على ٦ صفات: كل صفة محور، والخط بيربط القيم في شكل مضلع.",
+          "trap": "الـ radar بيبقى مضلّل لو المحاور مش بنفس المقياس أو الترتيب — الترتيب بيغيّر شكل المضلع." },
+        { "type": "table",
+          "head": ["Radar chart", "المكافئ في XY"],
+          "rows": [
+            ["Radial Line Graph", "Line Graph"],
+            ["Polar Area Chart", "Area Chart"],
+            ["Radar Timeline", "Timeline chart"],
+            ["Radar with Date Axis", "XY with Date and Value"],
+            ["Radial Bar Chart", "Bar Chart"],
+            ["Polar Scatter", "Scatter Plot"]
+          ] }
+      ]
+    },
+    {
+      "n": 18,
+      "title_ar": "فئات Radar مقابل فئات XY (بالكود)",
+      "blocks": [
+        { "type": "explain",
+          "what": "نفس المقارنة على مستوى الكلاسات: RadarChart = XYChart، Radar Column = ColumnSeries، Radar Line = LineSeries، Smoothed RadarLine = SmoothedXLineSeries، RadarCursor = XYCursor، Axis Renderer Circular = AxisRendererX، Axis Renderer Radial = AxisRendererY.",
+          "why": "لأن ده معناه إنك لو عرفت XY، تقدر تعمل radar بتغيير الكلاس بس.",
+          "example": "Series من نوع Radar Column بدل ColumnSeries — نفس البيانات." },
+        { "type": "term", "t": "Renderer", "d": "مُرسِّل: الجزء المسؤول عن رسم المحور (خطي أو دايري)." }
+      ]
+    },
+    {
+      "n": 19,
+      "title_ar": "نماذج Radar",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريحة بتعرض نماذج من رسومات الـ radar.",
+          "why": "لأن المقارنة البصرية بين الأنواع بتوضّح إمتى تستخدم كل واحد.",
+          "example": "radial bar للمقارنة بين عناصر على دايرة، وpolar scatter للعلاقات." }
+      ]
+    }
+  ]
+}

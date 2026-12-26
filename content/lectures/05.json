@@ -1,0 +1,1397 @@
+{
+ "id": "05",
+ "n": 5,
+ "title_ar": "مكتبة amCharts",
+ "title_en": "amCharts Library",
+ "subtitle_ar": "مكتبة JavaScript للرسوم التفاعلية: تسعة أنواع من الشارتات، وإزاي تحطها في صفحة ويب بـ HTML وCSS وJavaScript، وخطوة بخطوة لبناء XY chart كامل بالكود.",
+ "pdf": "assets/pdf/DSAI203-L05-amCharts-Library-AR.pdf",
+ "stats": {
+  "slides": 69,
+  "parts": 7,
+  "terms": 43,
+  "minutes": 50
+ },
+ "outcomes": [
+  "تعدّد فئات amCharts الخمسة الأساسية على الأقل، وتقول كل فئة بتخدم إيه.",
+  "تفرّق بين أنواع الـ XY series: Line، Column، Candlestick، OHLC، StepLine، Smoothed.",
+  "تشرح إيه O وH وL وC في شمعة سهم واحد.",
+  "تشرح الفرق بين client-side وclient-server، وإيه اللي المتصفح مش قادر يعمله.",
+  "تبني XY chart خطوة بخطوة: root، chart، محاور، cursor، scrollbar، series، بيانات.",
+  "تغيّر لون النقطة، سُمك الخط، نوعه، وتضيف legend — بالكود."
+ ],
+ "parts": [
+  {
+   "id": "p1",
+   "title_ar": "amCharts 5 وفئات الشارتات التسعة",
+   "range": "١–٣",
+   "summary_ar": "مكتبة JavaScript بتعمل رسوم تفاعلية في المتصفح. الجزء ده بيعرّفها ويعدّد الفئات التسعة اللي بتوفرها، وكل فئة تحتها أنواع فرعية.",
+   "slides": [
+    {
+     "n": 2,
+     "title_ar": "Main Features of amCharts 5",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "amCharts 5 هي الإصدار الخامس من مكتبة amCharts للرسم بـ JavaScript. المكتبة بتستخدم لإنشاء رسوم تفاعلية وتصوير بيانات للمواقع وتطبيقات الويب.",
+       "why": "لأنها بتشتغل جوه المتصفح، فمش محتاجة سيرفر عشان ترسم — والمستخدم بيقدر يتفاعل مع الرسم (zoom، tooltip، اختيار).",
+       "example": "شارت في صفحة ويب بتزوم فيه وتسحب وتشوف القيم بالتولتيب — ده شغل amCharts.",
+       "trap": "amCharts مكتبة JavaScript، مش مكتبة بايثون. اللي بيرسم في بايثون هو Plotly/Matplotlib، واللي بيرسم في المتصفح هو amCharts."
+      },
+      {
+       "type": "term",
+       "t": "amCharts 5",
+       "d": "الإصدار الخامس من مكتبة amCharts لرسم الشارتات التفاعلية بـ JavaScript."
+      },
+      {
+       "type": "term",
+       "t": "Interactive chart",
+       "d": "رسم تفاعلي: بيتغير مع المستخدم (زوم، تمرير، اختيار، تولتيب)."
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title_ar": "فئات الشارتات التسعة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "amCharts 5 بتوفر ٩ فئات أساسية، وتحت كل فئة فيه فئات فرعية متعددة.",
+       "why": "لأن الفئة بتحدد نوع البيانات اللي بتناسبها: بيانات على محورين، أجزاء من كل، خرائط، تسلسل هرمي، مسارات…",
+       "example": "XY charts للبيانات على محورين، Pie لأجزاء الكل، Map للجغرافيا، Flow لمسارات القيم."
+      },
+      {
+       "type": "table",
+       "head": [
+        "#",
+        "الفئة",
+        "بتخدم إيه"
+       ],
+       "rows": [
+        [
+         "١",
+         "XY charts",
+         "بيانات خطية أو متفرقة في بعدين (خط، عمود، شموع)"
+        ],
+        [
+         "٢",
+         "Pie and sliced charts",
+         "إزاي إجمالي بيتقسم لفئات (pie، funnel، pyramid)"
+        ],
+        [
+         "٣",
+         "Radar charts",
+         "محاور دايرية (radar، radial bar، polar scatter)"
+        ],
+        [
+         "٤",
+         "Map charts",
+         "خرايط جغرافية (دول، نقاط، خطوط)"
+        ],
+        [
+         "٥",
+         "Hierarchy charts",
+         "بيانات متعددة المستويات في شجرة (treemap، sunburst)"
+        ],
+        [
+         "٦",
+         "Flow charts",
+         "مسار قيمة عبر نقاط (Sankey، chord، arc)"
+        ],
+        [
+         "٧",
+         "Word cloud",
+         "وزن/أهمية الكلمات في نص"
+        ],
+        [
+         "٨",
+         "Venn diagram",
+         "السمات المشتركة بين عناصر (دواير متقاطعة)"
+        ],
+        [
+         "٩",
+         "Stock chart",
+         "بيانات زمنية للأسهم مع مؤشرات تحليل"
+        ]
+       ]
+      },
+      {
+       "type": "term",
+       "t": "Series",
+       "d": "سلسلة: مجموعة بيانات مرسومة بنوع واحد داخل الشارت (خط، عمود…)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "title_ar": "فئة XY: أنواع السلاسل",
+   "range": "٤–١٣",
+   "summary_ar": "أهم فئة في المحاضرة: كل رسم على محورين. الجزء ده بيعدّد أنواع السلاسل (شمعة، عمود، خط، OHLC، خط متدرّج)، وبيشرح O وH وL وC في شمعة سهم واحد.",
+   "slides": [
+    {
+     "n": 4,
+     "title_ar": "XY Charts — يعني إيه وأنواعه",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "XY chart بيستخدم لعرض أي بيانات خطية أو متفرقة في بعدين. وفيه أنواع سلاسل: Candlestick (شموع بـ open/high/low/close)، Column (أعمدة)، Line (خطوط أو مساحة)، OHLC (أعواد بـ open/high/low/close)، SmoothedX/XY/YLine (خطوط ناعمة بدرجة انحناء قابلة للظبط)، StepLine (خط متدرّج).",
+       "why": "لأن كل نوع سلسلة بيخدم سؤال: عمود للمقارنة، خط للاتجاه، شمعة/OHLC للأسعار، خط متدرّج للقيم اللي بتتغير في لحظات.",
+       "example": "بيانات سهم يومي = candlestick. مبيعات شهرية = column أو line.",
+       "trap": "كلهم تحت نفس الفئة XY — الفرق في شكل السلسلة، مش في المحاور."
+      },
+      {
+       "type": "term",
+       "t": "Candlestick",
+       "d": "شمعة: شكل بيمثّل أربع قيم في فترة واحدة (فتح، أعلى، أدنى، إغلاق)."
+      },
+      {
+       "type": "term",
+       "t": "OHLC",
+       "d": "Open-High-Low-Close: أعواد رأسية بتوضّح الأربع قيم."
+      },
+      {
+       "type": "term",
+       "t": "StepLine",
+       "d": "خط متدرّج: بيفضل ثابت وبعدين ينط لمستوى جديد — مناسب للقيم اللي بتتغير في لحظات."
+      },
+      {
+       "type": "term",
+       "t": "Smoothed line",
+       "d": "خط ناعم: منحني بدل مستقيم، بدرجة انحناء (tension) قابلة للظبط."
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title_ar": "نموذج Candlestick",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريحة بتعرض نموذج شارت شموع من amCharts.",
+       "why": "لأن الشكل ده هو اللي بيستخدم في الأسهم والبيانات المالية.",
+       "example": "كل شمعة = فترة زمنية واحدة (يوم مثلًا)."
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title_ar": "نموذج Column (١)",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج شارت أعمدة.",
+       "why": "لأن العمود هو الأنسب لمقارنة قيم في فترات أو فئات.",
+       "example": "أعمدة على محور قيمة ومحور فئة/تاريخ."
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title_ar": "نموذج Column (٢)",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "نموذج تاني لنفس النوع بصيغة أو بيانات مختلفة."
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title_ar": "نموذج Column (٣)",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "نموذج تالت — عشان تشوف إن نفس النوع بيتظبط بأشكال مختلفة."
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title_ar": "نموذج Line",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج شارت خط.",
+       "why": "لأن الخط للاتجاه مع الوقت، وبيتقري من ميله وارتفاعه.",
+       "example": "خط واحد أو أكتر على نفس المحاور."
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "title_ar": "نموذج OHLC",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج شارت OHLC.",
+       "why": "لأنه بديل الشموع: نفس الأربع قيم بشكل أعواد.",
+       "example": "عصا رأسية من الأدنى للأعلى، وعلامات للفتح والإغلاق."
+      }
+     ]
+    },
+    {
+     "n": 11,
+     "title_ar": "OHLC — الأربع قيم",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "مثال سهم بيتداول في يوم واحد، وفيه أربع قيم: O = Open سعر بداية الفترة، H = High أعلى سعر في الفترة، L = Low أقل سعر، C = Close سعر نهاية الفترة.",
+       "why": "لأن الشمعة بتلخّص حركة السعر كاملة في فترة واحدة، والمقارنة بين الشموع بتوضّح الاتجاه.",
+       "example": "سهم فتح ١٠٠، وصل ١١٠، نزل ٩٥، وقفل ١٠٥: الشمعة بتوضّح الأربعة في شكل واحد.",
+       "trap": "الشمعة مش بتقول الترتيب اللي حصل بيه (إمتى العالي وإمتى الواطي) — بتقول القيم بس."
+      },
+      {
+       "type": "term",
+       "t": "Open / High / Low / Close",
+       "d": "أربع قيم لكل فترة تداول: البداية، الأعلى، الأدنى، النهاية."
+      }
+     ]
+    },
+    {
+     "n": 12,
+     "title_ar": "نموذج Smoothed Line",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج خط ناعم (smoothed).",
+       "why": "لأن الخط الناعم بيقلل الإحساس بالتذبذب الحادّ، وبيبان أنعم في العروض.",
+       "example": "نفس بيانات الخط، بس بمنحنى بدل مستقيم.",
+       "trap": "التنعيم بيكدب في القيم الدقيقة: ممكن يبان إن فيه صعود وهو مش موجود."
+      }
+     ]
+    },
+    {
+     "n": 13,
+     "title_ar": "نموذج Step Line",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج خط متدرّج (step line).",
+       "why": "لأن فيه بيانات بتفضل ثابتة وبعدين تنط مرة واحدة (زي سعر متغير أو حد أدنى للأجور).",
+       "example": "الحد الأدنى للأجور عبر السنين: ثابت فترة، وبعدين ينط لمستوى جديد."
+      },
+      {
+       "type": "term",
+       "t": "Step line",
+       "d": "خط متدرّج: بيمشي أفقي وبعدين ينط رأسي — بيمثّل تغيّر مفاجئ في لحظة."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title_ar": "Pie & Sliced وRadar",
+   "range": "١٤–١٩",
+   "summary_ar": "فئتين تانيين: الأولى للجزء من الكل (pie، funnel، pyramid، pictorial)، والتانية للمحاور الدايرية (radar وradial bar وpolar scatter). والجزء ده بيوضّح إن الـ radar هو نسخة دايرية من الـ XY.",
+   "slides": [
+    {
+     "n": 14,
+     "title_ar": "فئة Pie & Slice",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "رسومات الـ pie والـ slice بتستخدم لتصوير إزاي إجمالي بيتقسم لفئات مختلفة، وبتساعدك تفهم النسبة اللي كل فئة بتساهم بيها في الكل. والفئات الفرعية: Pie Series (شارت دايري)، Funnel Series (قمع أفقي أو رأسي)، Pyramid Series (هرم أفقي أو رأسي)، Pictorial Stacked Series (شكل مخصص أفقي أو رأسي).",
+       "why": "لأن القمع والهرم بيعرضوا نفس فكرة «الجزء من الكل» لكن بترتيب مراحل (زي قمع المبيعات).",
+       "example": "Funnel: ١٠٠٠ زائر → ٣٠٠ مسجل → ٥٠ مشتري.",
+       "trap": "القمع مش pie: القمع بيوضّح تدفّق ومراحل، والـ pie بيوضّح أجزاء في نفس اللحظة."
+      },
+      {
+       "type": "term",
+       "t": "Funnel",
+       "d": "قمع: شكل بيضيق من مرحلة لمرحلة، بيوضّح الفاقد في كل خطوة."
+      },
+      {
+       "type": "term",
+       "t": "Pyramid",
+       "d": "هرم: زي القمع بس مقلوب، بيوضّح تسلسل هرمي في مستويات."
+      }
+     ]
+    },
+    {
+     "n": 15,
+     "title_ar": "نموذج Pie",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نموذج شارت دايري من amCharts.",
+       "why": "لأنه الشكل الافتراضي للجزء من الكل — مع نفس تحذير المحاضرة التانية عن الزوايا.",
+       "example": "٣–٥ فئات بنسب واضحة الفرق."
+      }
+     ]
+    },
+    {
+     "n": 16,
+     "title_ar": "نماذج Funnel وPyramid وPictorial",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نماذج للفئات الفرعية التانية: قمع، هرم، وشكل مخصص متراكب.",
+       "why": "لأن الشكل المخصص (pictorial) بيستخدم رمز له معنى (زي إنسان أو صندوق) بدل مستطيل.",
+       "example": "Pictorial stacked: أعمدة على شكل أشخاص بتمثّل فئات سكانية."
+      },
+      {
+       "type": "term",
+       "t": "Pictorial stacked",
+       "d": "شكل مخصص مقسوم لفئات، بدل الأعمدة العادية."
+      }
+     ]
+    },
+    {
+     "n": 17,
+     "title_ar": "فئة Radar Charts",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "الـ radar chart بيستخدم لإنشاء رسوم ثنائية الأبعاد على محاور دايرية، وكمان gauges. وفيه تشابه كبير بين فئات الـ radar وفئات الـ XY.",
+       "why": "لأن الـ radar هو نفس فكرة الـ XY بس المحاور ملفوفة على دايرة — فبتقارن عناصر على أكتر من محور في نفس الشكل.",
+       "example": "تقييم لاعب على ٦ صفات: كل صفة محور، والخط بيربط القيم في شكل مضلع.",
+       "trap": "الـ radar بيبقى مضلّل لو المحاور مش بنفس المقياس أو الترتيب — الترتيب بيغيّر شكل المضلع."
+      },
+      {
+       "type": "table",
+       "head": [
+        "Radar chart",
+        "المكافئ في XY"
+       ],
+       "rows": [
+        [
+         "Radial Line Graph",
+         "Line Graph"
+        ],
+        [
+         "Polar Area Chart",
+         "Area Chart"
+        ],
+        [
+         "Radar Timeline",
+         "Timeline chart"
+        ],
+        [
+         "Radar with Date Axis",
+         "XY with Date and Value"
+        ],
+        [
+         "Radial Bar Chart",
+         "Bar Chart"
+        ],
+        [
+         "Polar Scatter",
+         "Scatter Plot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "n": 18,
+     "title_ar": "فئات Radar مقابل فئات XY (بالكود)",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نفس المقارنة على مستوى الكلاسات: RadarChart = XYChart، Radar Column = ColumnSeries، Radar Line = LineSeries، Smoothed RadarLine = SmoothedXLineSeries، RadarCursor = XYCursor، Axis Renderer Circular = AxisRendererX، Axis Renderer Radial = AxisRendererY.",
+       "why": "لأن ده معناه إنك لو عرفت XY، تقدر تعمل radar بتغيير الكلاس بس.",
+       "example": "Series من نوع Radar Column بدل ColumnSeries — نفس البيانات."
+      },
+      {
+       "type": "term",
+       "t": "Renderer",
+       "d": "مُرسِّل: الجزء المسؤول عن رسم المحور (خطي أو دايري)."
+      }
+     ]
+    },
+    {
+     "n": 19,
+     "title_ar": "نماذج Radar",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريحة بتعرض نماذج من رسومات الـ radar.",
+       "why": "لأن المقارنة البصرية بين الأنواع بتوضّح إمتى تستخدم كل واحد.",
+       "example": "radial bar للمقارنة بين عناصر على دايرة، وpolar scatter للعلاقات."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title_ar": "الخرايط والهرمية والتدفّق والكلمات وفين والـ Stock",
+   "range": "٢٠–٣١",
+   "summary_ar": "الخمس فئات الباقية: خرايط جغرافية، تسلسل هرمي، مسارات تدفّق، سحابة كلمات، مخططات فين، وشارت الأسهم بمؤشراته. الجزء ده تعريف سريع بكل فئة وأمثلتها.",
+   "slides": [
+    {
+     "n": 20,
+     "title_ar": "فئة Map Charts",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "خرايط جغرافية. المكونات: MapPolygon (أشكال الدول والمناطق)، MapLine (خطوط على الخريطة)، MapPoint (علامات/نقاط)، Graticule (شبكة الخريطة).",
+       "why": "لأن كل مكوّن بيعمل حاجة: الشكل بيمثّل المنطقة، والنقطة بتمثّل مكان محدد، والخط بيربط مسار.",
+       "example": "خريطة مبيعات: polygon ملوّن لكل دولة + points للمدن الكبيرة.",
+       "trap": "زي أي خريطة: مساحة الدولة بتبان مهمة حتى لو رقمها صغير."
+      },
+      {
+       "type": "term",
+       "t": "MapPolygon",
+       "d": "شكل مضلّع بيمثّل حدود منطقة على الخريطة."
+      },
+      {
+       "type": "term",
+       "t": "Graticule",
+       "d": "شبكة خطوط الطول والعرض على الخريطة."
+      }
+     ]
+    },
+    {
+     "n": 21,
+     "title_ar": "نماذج Map",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريحة بتعرض نماذج لخرايط amCharts.",
+       "why": "لأن الخرايط بتحتاج ملفات بيانات جغرافية (geodata)، والمحاضرة بتذكرها لاحقًا في أمثلة الكود.",
+       "example": "germanyLow.js في مثال الـ HTML — ملف بيانات خريطة ألمانيا."
+      },
+      {
+       "type": "term",
+       "t": "Geodata",
+       "d": "بيانات جغرافية: ملف فيه حدود المناطق اللي الخريطة هترسمها."
+      }
+     ]
+    },
+    {
+     "n": 22,
+     "title_ar": "فئة Hierarchy Charts",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "رسومات التسلسل الهرمي بتعرض بيانات متعددة المستويات في شجرة متفرعة بعلاقات أب-ابن. أمثلة: Treemap، Sunburst، Force-directed tree وغيرها. والفئات الفرعية: Force Directed Tree (ثابت أو قابل للطي)، Partition Chart (أفقي/رأسي)، Tree Chart (ثابت، قابل للطي، متعدد المستويات)، Drill down Voronoi Tree Map (دايري/مستطيل)، Packed Circle Chart، Sunburst Chart (ثابت/مع drill down).",
+       "why": "لأن البيانات الهرمية (زي أقسام فيها فرق فيها موظفين) مش بتنفع تتفرسم على محورين — محتاجة شجرة.",
+       "example": "Treemap: مساحة كل قسم بنسبة حجمه، وجواه مساحات أصغر للفرق.",
+       "trap": "Treemap بيشفّر القيمة بالمساحة — فالمقارنة الدقيقة صعبة، زي أي تشفير بالمساحة."
+      },
+      {
+       "type": "term",
+       "t": "Treemap",
+       "d": "خريطة شجرية: مستطيلات متداخلة، مساحة كل واحدة بنسبة قيمتها."
+      },
+      {
+       "type": "term",
+       "t": "Sunburst",
+       "d": "شمس مشرقة: حلقات متداخلة من المركز للخارج، كل حلقة مستوى في الشجرة."
+      },
+      {
+       "type": "term",
+       "t": "Drill down",
+       "d": "نزول لمستوى أعمق بالضغط على عنصر."
+      }
+     ]
+    },
+    {
+     "n": 23,
+     "title_ar": "نماذج Hierarchy (١)",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نماذج لرسومات هرمية.",
+       "why": "لأن المقارنة بين الأنواع بتوضّح إمتى treemap أنسب من sunburst.",
+       "example": "treemap للمقارنة بين أحجام الفئات، sunburst للتنقل بين المستويات."
+      }
+     ]
+    },
+    {
+     "n": 24,
+     "title_ar": "نماذج Hierarchy (٢)",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "نماذج إضافية لنفس الفئة بصيغ مختلفة (force-directed، packed circles)."
+      }
+     ]
+    },
+    {
+     "n": 25,
+     "title_ar": "نماذج Hierarchy (٣)",
+     "blocks": [
+      {
+       "type": "text",
+       "text": "نماذج إضافية — التنوّع هنا بيوضّح إن الفئة نفسها ليها أشكال كتير."
+      }
+     ]
+    },
+    {
+     "n": 26,
+     "title_ar": "فئة Flow Charts",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "رسومات التدفّق بتوضّح المسار الطبيعي لقيمة أو عنصر عبر نقاط. وأشهر أنواعها: Sankey diagram (أفقي، رأسي، قابل للتتبع)، Chord diagram (موجّه، رصاص متحرك)، Arc diagram (أفقي/رأسي).",
+       "why": "لأن السؤال هنا مش «كام؟» بل «راح فين؟» — تتبّع التدفّق بين المراحل.",
+       "example": "Sankey: طلاب من ٦ كليات → ١٢ برنامج → سوق العمل.",
+       "trap": "سُمك المسار في Sankey بيشفّر الحجم — فالتقاطعات الكتير بتصعّب القراءة."
+      },
+      {
+       "type": "term",
+       "t": "Sankey",
+       "d": "رسم تدفّق بمسارات سمكها بنسبة الكمية المتحركة بين المراحل."
+      },
+      {
+       "type": "term",
+       "t": "Chord",
+       "d": "رسم بيوضّح علاقات بين عناصر على دايرة، وسُمك الوتر بيقول حجم العلاقة."
+      }
+     ]
+    },
+    {
+     "n": 27,
+     "title_ar": "نماذج Flow",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نماذج لرسومات التدفّق.",
+       "why": "لأن الشكل بيختلف حسب اتجاه التدفّق وعدد المراحل.",
+       "example": "Sankey أفقي لثلاث مراحل."
+      }
+     ]
+    },
+    {
+     "n": 28,
+     "title_ar": "فئة Word Cloud",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "سحابة الكلمات (tag cloud) بتستخدم لتصوير وزن أو أهمية كل كلمة من قائمة كلمات أو نص حر.",
+       "why": "لأن حجم الكلمة بيعكس تكرارها أو أهميتها، فبتلقط الموضوع العام بسرعة.",
+       "example": "نص تقييمات طلبة: الكلمات المتكررة بتظهر أكبر.",
+       "trap": "حجم الكلمة بيكدب في التقدير الدقيق، وترتيب الكلمات مش محور — فمش رسم للمقارنة."
+      },
+      {
+       "type": "term",
+       "t": "Word cloud",
+       "d": "سحابة كلمات: كلمات بحجوم مختلفة حسب وزنها."
+      }
+     ]
+    },
+    {
+     "n": 29,
+     "title_ar": "فئة Venn Diagrams",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "مخططات فين بتستخدم لتصوير السمات المشتركة بين عناصر مختلفة، عن طريق دواير متقاطعة.",
+       "why": "لأن التقاطع نفسه هو المعلومة: إيه اللي بينتمي للاتنين مع بعض.",
+       "example": "الطلاب اللي بيدرسوا مقررين في نفس الوقت = التقاطع.",
+       "trap": "فين مفيد لتلات مجموعات أو أقل؛ أكتر من كده التقاطعات بتتلخبط."
+      },
+      {
+       "type": "term",
+       "t": "Venn diagram",
+       "d": "دواير متقاطعة، والمنطقة المشتركة بتوضّح السمات المشتركة."
+      }
+     ]
+    },
+    {
+     "n": 30,
+     "title_ar": "فئة Stock Chart",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شارت الأسهم أداة لتصوير البيانات الزمنية وتحليلها، والمؤشرات (indicators) أدوات تحليل جاهزة. المؤشرات الشائعة: Median Price، Moving Average، Moving Average Deviation، Moving Average Envelope، OnBalance Volume، Standard Deviation، Typical Price، Volume، Accumulation Distribution. والمؤشرات المستخدمة كتير: Accumulative Swing Index، Awesome Oscillator، Bollinger Bands، Commodity Channel Index، Disparity Index، Stochastic Oscillator، ZigZag، Chaikin Money Flow، Chaikin Oscillator.",
+       "why": "لأن شارت الأسهم مش بس رسم: بيضيف طبقات تحليل جاهزة فوق البيانات الزمنية.",
+       "example": "Bollinger Bands بتضيف نطاقات حوالين السعر، والمتوسط المتحرك بينعّم الاتجاه.",
+       "trap": "المؤشرات مش بتتنبأ بالسعر — هي أوصاف رياضية لحركة سابقة."
+      },
+      {
+       "type": "term",
+       "t": "Indicator",
+       "d": "مؤشر: حساب جاهز (زي متوسط متحرك) بيتضاف كخط أو نطاق فوق الشارت."
+      },
+      {
+       "type": "term",
+       "t": "Moving average",
+       "d": "متوسط متحرك: متوسط آخر N فترة، بيتحرك مع الوقت عشان ينعّم التذبذب."
+      }
+     ]
+    },
+    {
+     "n": 31,
+     "title_ar": "نماذج Stock",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نماذج لشارت الأسهم بمؤشراته.",
+       "why": "لأن الشكل بيوضّح إزاي المؤشرات بتتراكب فوق شموع السعر.",
+       "example": "شموع + خط متوسط متحرك + نطاقات."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "title_ar": "إزاي تحط amCharts في صفحة ويب",
+   "range": "٣٢–٣٩",
+   "summary_ar": "قبل الكود: الصفحة محتاجة تلات لغات (HTML للبنية، CSS للشكل، JavaScript للسلوك)، والمكتبة بتتحمّل من جهازك أو من CDN. والجزء ده كمان بيشرح الفرق بين تطبيق client-side وتطبيق client-server، وإزاي البيانات بتوصل للمكتبة.",
+   "slides": [
+    {
+     "n": 32,
+     "title_ar": "How to use amCharts in a web page",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "عشان تعمل شارت تفاعلي بيظهر في المتصفح، محتاج تعرف إزاي المكتبة بتتحط في صفحة.",
+       "why": "لأن الشارت في amCharts مش صورة — هو كود JavaScript بيرسم جوه عنصر في الصفحة.",
+       "example": "صفحة فيها div بـ id='chartdiv'، والكود بيرسم جواه."
+      },
+      {
+       "type": "term",
+       "t": "chartdiv",
+       "d": "العنصر (div) اللي الشارت بيترسم جواه في الصفحة."
+      }
+     ]
+    },
+    {
+     "n": 33,
+     "title_ar": "التلات لغات اللي الصفحة محتاجاها",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "صفحة الويب محتاجة تلات لغات: HTML للبنية (العناوين والنص والحاوية اللي الشارت هيظهر فيها)، CSS للشكل (ألوان الصفحة، الأحجام، الخطوط، التخطيط)، JavaScript للسلوك والتفاعل (منطق الشارت، معالجة البيانات، وإنشاء الرسومات).",
+       "why": "لأن amCharts مكتبة JavaScript، فبتشتغل في الطبقة التالتة — وHTML بيديها المكان، وCSS بيديها الحجم.",
+       "example": "div في HTML، و#chartdiv في CSS بتحدد العرض والارتفاع، وكود amCharts في JavaScript.",
+       "trap": "لو الحاوية (div) ملهاش ارتفاع في CSS، الشارت مش هيبان — أشهر غلطة للمبتدئين."
+      },
+      {
+       "type": "term",
+       "t": "HTML",
+       "d": "لغة البنية: العناصر اللي بتكوّن الصفحة."
+      },
+      {
+       "type": "term",
+       "t": "CSS",
+       "d": "لغة التنسيق: ألوان وأحجام وخطوط وتخطيط."
+      },
+      {
+       "type": "term",
+       "t": "JavaScript",
+       "d": "لغة السلوك: المنطق والتفاعل والرسم."
+      }
+     ]
+    },
+    {
+     "n": 34,
+     "title_ar": "طريقتين لتنظيم الكود",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "فيه طريقتين: (١) كل حاجة في ملف HTML واحد — HTML Tags + CSS جوه <style> + JavaScript جوه <script> وكود amCharts. (٢) فصل الكود في ملفات: HTML بيربط بملف CSS وملف JavaScript، وكل ملف فيه شغله.",
+       "why": "لأن الفصل بيسهّل الصيانة والتعديل، والملف الواحد أسرع للتجربة.",
+       "example": "xy-chart.html + xy-chart.css + my_xy-chart.js — ده اللي المحاضرة بتعمله.",
+       "trap": "لو حطيت كود amCharts في ملف HTML كبير مع كل حاجة، أي تعديل بيبقى مخاطرة."
+      },
+      {
+       "type": "term",
+       "t": "Inline",
+       "d": "مدمج: كود جوه نفس الملف (داخل style أو script)."
+      }
+     ]
+    },
+    {
+     "n": 35,
+     "title_ar": "الشكلين على بعض",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "مقارنة بين الطريقتين: الملف الواحد بيتشغّل من المتصفح مباشرة، والملفات المنفصلة بتترابط بالمسارات.",
+       "why": "لأن الاختيار بيعتمد على حجم المشروع وعدد الناس اللي بيشتغلوا عليه.",
+       "example": "مشروع صغير = ملف واحد. مشروع بيتكبر = ملفات منفصلة."
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "title_ar": "تحميل ملفات amCharts: Standalone أو CDN",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "فيه طريقتين: Standalone (تنزيل ملفات amCharts على جهازك، وHTML بيشير لمساراتها المحلية زي c:/amChart/amcharts5/index.js)، أو CDN (تاخد الملفات من الإنترنت وتتخزن مؤقتًا في المتصفح، وHTML بيشير لـ //cdn.amcharts.com/lib/5/index.js).",
+       "why": "لأن الـ CDN مش محتاج تنزيل، لكنه محتاج إنترنت أول مرة؛ والـ standalone بيشتغل أوفلاين.",
+       "example": "الملفات الأساسية: index.js، xy.js، themes/Animated.js، وبعدها ملف الكود بتاعك.",
+       "trap": "لو نسيت ملف النوع (xy.js) الشارت مش هيشتغل — كل نوع شارت ليه ملف."
+      },
+      {
+       "type": "term",
+       "t": "CDN",
+       "d": "شبكة توصيل محتوى: بتجيب الملفات من سيرفرات جاهزة وتتخزن في المتصفح."
+      }
+     ]
+    },
+    {
+     "n": 37,
+     "title_ar": "Client-side مقابل Client-Server",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "في تطبيق client-side، المتصفح بيعمل: عرض HTML، تطبيق CSS، تشغيل JavaScript (بمحرك JS)، والوصول لعناوين بعيدة. والمتصفح مش بيعمل: تشغيل ملفات exe، قراءة ملفات من الجهاز، الكتابة على الجهاز (بس ممكن يكتب cookies وcache) — لأسباب أمنية وخصوصية.",
+       "why": "لأن ده اللي بيحدد إيه اللي amCharts تقدر تعمله: ترسم في المتصفح، لكن مش تقرا ملفات من جهاز المستخدم من غير إذن.",
+       "example": "صفحة فيها شارت بتشتغل من غير سيرفر = client-side.",
+       "trap": "لما تحمّل ملف CSV من جهازك في صفحة، المتصفح بيطلب إذن — مش بيقدر يقرا من نفسه."
+      },
+      {
+       "type": "term",
+       "t": "Client-side",
+       "d": "تطبيق بيشتغل كله في المتصفح من غير سيرفر تطبيق."
+      }
+     ]
+    },
+    {
+     "n": 38,
+     "title_ar": "تطبيق Client-Server",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "في تطبيق client-server، المتصفح بيبعت Request لسيرفر تطبيق، والسيرفر: بيستضيف التطبيقات، بيدعم لغات كتير (Python، Node JS، Java، php…)، بيستقبل الطلبات ويوجّهها للتطبيقات، بيرجّع الردود، بيدعم مستخدمين كتير في نفس الوقت، وبيوصل لقواعد بيانات وينفّذ استعلامات ويصدّرها CSV/JSON. أمثلة السيرفرات: Apache، WebLogic، WebSphere، MS IIS، Dash.",
+       "why": "لأن أي داشبورد حقيقي بيحتاج بيانات من قاعدة بيانات، وده شغل السيرفر مش المتصفح.",
+       "example": "Dash app على سيرفر بيقرا من قاعدة بيانات ويرسم في المتصفح.",
+       "trap": "المتصفح مش بيوصل لقاعدة البيانات مباشرة — السيرفر هو اللي بيعمل ده."
+      },
+      {
+       "type": "term",
+       "t": "Application server",
+       "d": "سيرفر بيشغّل التطبيقات ويرد على طلبات المتصفح."
+      }
+     ]
+    },
+    {
+     "n": 39,
+     "title_ar": "توصيل البيانات للمكتبة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "البيانات بتوصل لـ amCharts بطريقتين: بيانات in-line (جوه ملف الـ JS، إما مولّدة بدوال أو مكتوبة بالإيد)، أو من ملف بصيغتين: JSON (xxx.json) أو CSV (xxx.csv) — والملف ممكن يكون من الجهاز أو من سيرفر بعيد (URL).",
+       "why": "لأن شكل البيانات هو اللي بيحدد طريقة التحميل: مولّدة للتجربة، وملف للبيانات الحقيقية.",
+       "example": "بيانات تجريبية ٣٠ زوج (تاريخ، قيمة) مولّدة بـ JavaScript، أو ملف CSV من سيرفر.",
+       "trap": "الملف المحلي بيتقرا في المتصفح بس بإذن المستخدم (ملف يختاره)، مش بمسار على جهازه."
+      },
+      {
+       "type": "term",
+       "t": "In-line data",
+       "d": "بيانات مكتوبة أو مولّدة جوه الكود نفسه."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "title_ar": "بناء XY Chart خطوة بخطوة",
+   "range": "٤٠–٥٣",
+   "summary_ar": "أهم جزء عملي في المحاضرة: من ملف HTML وCSS، لإنشاء root وchart ومحاور وcursor وscrollbar، لسلسلة خط وسلسلة عمود على نفس المحاور. الكود هنا هو كود الشرائح نفسه.",
+   "slides": [
+    {
+     "n": 40,
+     "title_ar": "المثال: بناء XY Chart",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "المحاضرة بتبني XY chart كامل في الصفحة، بخط وعمود على نفس المحاور.",
+       "why": "لأن المثال ده بيجمع كل المكوّنات اللي هتتشرح: محاور، cursor، scrollbar، سلاسل، وبيانات.",
+       "example": "النتيجة النهائية: شارت تفاعلي فيه خط ونقاط وأعمدة."
+      }
+     ]
+    },
+    {
+     "n": 41,
+     "title_ar": "عناصر XY Chart",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "عناصر الشارت اللي لازم تاخدها في الحسبان في الكود: محور Y للقيم، محور X للتواريخ، خط، أعمدة، bullets، cursor، tooltip، وscroll bar.",
+       "why": "لأن كل عنصر بيتظبط بمعاملاته، ومكانه في الكود بيحدد ترتيب الرسم.",
+       "example": "المحور X نوعه Date، والمحور Y نوعه Value."
+      },
+      {
+       "type": "term",
+       "t": "Cursor",
+       "d": "مؤشر: خط عمودي/أفقي بيتحرك مع الماوس وبيوضّح القيمة عند الموضع."
+      },
+      {
+       "type": "term",
+       "t": "Bullet",
+       "d": "نقطة/علامة بتتحط على نقاط السلسلة (زي دايرة على كل قيمة)."
+      }
+     ]
+    },
+    {
+     "n": 42,
+     "title_ar": "الخطوة ١: ملف HTML",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "ملف HTML فيه العنوان، رابط CSS، div اسمه chartdiv، وروابط ملفات amCharts (index.js وthemes/Animated.js وxy.js وغيرها) وبعدها ملف الكود بتاعك.",
+       "why": "لأن ترتيب الـ script مهم: ملفات المكتبة لازم تتحمّل قبل ملف الكود بتاعك.",
+       "example": "index.js ثم Animated.js ثم xy.js ثم my_xy-chart.js.",
+       "trap": "لو حطيت ملفك قبل المكتبة، هتطلع أخطاء لأن الكلاسات لسه مش موجودة."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "<html>",
+        " <head>",
+        "  <meta charset=\"UTF-8\" />",
+        "  <title>Bar Chart Example</title>",
+        "  <link rel=\"stylesheet\" href=\".../my_xy-chart/index.css\" />",
+        " </head>",
+        " <body>",
+        "  <h1>Bar Chart Example - DSAI 203</h1>",
+        "  <div id=\"chartdiv\"></div>",
+        "  <script src=\".../amcharts5/index.js\"></script>",
+        "  <script src=\".../amcharts5/themes/Animated.js\"></script>",
+        "  <script src=\".../amcharts5/xy.js\"></script>",
+        "  <script src=\".../my_xy-chart/my_xy-chart.js\"></script>",
+        " </body>",
+        "</html>"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 43,
+     "title_ar": "الخطوة ٢: ملف CSS",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "ملف CSS بيحدد خط الصفحة (وهو معتمد على النظام)، وpadding وmargin صفر، وخلفية بيضا، و#chartdiv بعرض ١٠٠٪ وارتفاع ٨٠vh.",
+       "why": "لأن الارتفاع هو اللي بيدي الشارت مساحة يترسم فيها — من غيره مش هيبان.",
+       "example": "#chartdiv { width: 100%; height: 80vh; }",
+       "trap": "نسيان height على الحاوية = شارت مش ظاهر، وهو أشهر خطأ."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "body {",
+        "  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;",
+        "  padding: 0;",
+        "  margin: 0;",
+        "  background-color: #ffffff;",
+        "}",
+        "",
+        "#chartdiv {",
+        "  width: 100%;",
+        "  height: 80vh;",
+        "}"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 44,
+     "title_ar": "الخطوة ٣: root والشارت",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "[١] إنشاء عنصر root (وهو اللي بيتمرر لأي new() وقت إنشاء أي instance). [٢] إنشاء XY chart ودفعه في حاوية root مع إعدادات panX/panY/wheelX/wheelY.",
+       "why": "لأن root هو جذر الشجرة اللي كل العناصر بتتولد منه؛ ومن غيره مفيش رسم.",
+       "example": "wheelX: 'panX' معناها عجلة الماوس بتحرّك أفقي، وwheelY: 'zoomX' بتزوم أفقي.",
+       "trap": "نسيان تمرير root لـ new() بيمنع الرسم."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "// [1] Create root element",
+        "var root = am5.Root.new(\"chartdiv\");",
+        "",
+        "// [2] Create XY chart",
+        "var chart = root.container.children.push(",
+        "  am5xy.XYChart.new(root, {",
+        "    panX: false, panY: false,",
+        "    wheelX: \"panX\", wheelY: \"zoomX\"",
+        "  })",
+        ");"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 45,
+     "title_ar": "الخطوة ٤: معاملات المحور X (تاريخ)",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "معاملات المحور X: maxDeviation = 0، baseInterval بوحدة day وعدد ١، renderer من نوع AxisRendererX بمسافة شبكة ٣٠، وtooltip.",
+       "why": "لأن baseInterval هو اللي بيقول للمكتبة إن أقل وحدة زمنية هي اليوم — وده اللي بيحدد شكل الزوم.",
+       "example": "baseInterval: { timeUnit: 'day', count: 1 } — أقل وحدة يوم.",
+       "trap": "لو الوحدة مش مطابقة للبيانات (شهر مع بيانات يومية)، المحور هيبقى مش دقيق."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "var X_Axis_parameters = {",
+        "  maxDeviation: 0,",
+        "  baseInterval: { timeUnit: \"day\", count: 1 },",
+        "  renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 30 }),",
+        "  tooltip: am5.Tooltip.new(root, {})",
+        "};"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 46,
+     "title_ar": "الخطوة ٥: إنشاء المحورين",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "إنشاء المحور X من نوع DateAxis ودفعه في chart.xAxes، والمحور Y من نوع ValueAxis بمعاملات بسيطة.",
+       "why": "لأن نوع المحور بيحدد نوع البيانات المقبولة: DateAxis للتواريخ، ValueAxis للأرقام.",
+       "example": "chart.xAxes.push(am5xy.DateAxis.new(root, X_Axis_parameters))",
+       "trap": "استخدام ValueAxis للتواريخ بيخلي المحور يتعامل معها كأرقام مش كزمن."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "var Designed_xAxis = chart.xAxes.push(am5xy.DateAxis.new(root, X_Axis_parameters));",
+        "",
+        "var Designed_yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, Y_Axis_parameters));"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 47,
+     "title_ar": "الخطوة ٦: الـ Cursor",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "إنشاء cursor بـ behavior: 'zoomX'، وإخفاء الخط الرأسي بخطأ cursor.lineY.set('visible', false). والسلوكيات الممكنة: zoomX، zoomY، zoomXY، selectX، selectY، selectXY — والـ select معناها اختيار من غير زوم.",
+       "why": "لأن الـ cursor هو اللي بيخلي المستخدم يقرا قيمة عند موضع معيّن بالماوس.",
+       "example": "behavior: 'zoomX' = التحديد بيزوم على المحور الأفقي."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "var cursor_parameters = { behavior: \"zoomX\" };",
+        "var cursor = chart.set(\"cursor\", am5xy.XYCursor.new(root, cursor_parameters));",
+        "cursor.lineY.set(\"visible\", false);   // Cursor is a vertical line"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 48,
+     "title_ar": "الخطوة ٧: الـ Scrollbar",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريط تمرير بـ orientation: 'horizontal' على المحور X.",
+       "why": "لأن لما البيانات كتير، الـ scrollbar بيسمح تشوف نافذة زمنية وتتحرك فيها.",
+       "example": "chart.set('scrollbarX', am5.Scrollbar.new(root, {orientation:'horizontal'}))",
+       "trap": "شريط رأسي على محور X بيبقى مش منطقي — الاتجاه لازم يطابق المحور."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "var Scrollbar_parameters = { orientation: \"horizontal\" };",
+        "chart.set(\"scrollbarX\", am5.Scrollbar.new(root, Scrollbar_parameters));"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 49,
+     "title_ar": "تجهيز بيانات الاختبار",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "البيانات بتتخزن كقاموس بالشكل {'date': xxx, 'value': yyy}، والمفاتيح هي date للمحور X وvalue للمحور Y. وتُجهّز بـ JavaScript: عدد مناسب من الأزواج (زي ٣٠ زوج)، وفيه طرق كتير لتوليد التاريخ.",
+       "why": "لأن أسماء المفاتيح لازم تطابق xField وyField في السلسلة.",
+       "example": "{ date: 20260101, value: 45 }",
+       "trap": "لو المفاتيح مختلفة، السلسلة هتترسم فاضية."
+      },
+      {
+       "type": "term",
+       "t": "Dataset",
+       "d": "مجموعة البيانات: مصفوفة أزواج (تاريخ، قيمة) بتتمرر للسلسلة."
+      }
+     ]
+    },
+    {
+     "n": 50,
+     "title_ar": "الخطوة ٨: سلسلة الخط",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "تعريف Series_1 كـ LineSeries: name، xAxis وyAxis المحددين، xField: 'date'، yField: 'value'، وtooltip بـ labelText: '{valueY}'.",
+       "why": "لأن xField وyField هما الربط بين البيانات والمحاور.",
+       "example": "tooltip: am5.Tooltip.new(root, {labelText: '{valueY}'}) — بيعرض قيمة Y مش X."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "data_params = {",
+        "  name: \"Series\",",
+        "  xAxis: Designed_xAxis,",
+        "  yAxis: Designed_yAxis,",
+        "  valueXField: \"date\",",
+        "  valueYField: \"value\",",
+        "  tooltip: am5.Tooltip.new(root, { labelText: \"{valueY}\" })",
+        "};",
+        "var my_data_series_1 = chart.series.push(am5xy.LineSeries.new(root, data_params));"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 51,
+     "title_ar": "الخطوة ٩: سلسلة العمود",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "تعريف Series_2 كـ ColumnSeries بنفس data_params. والأنواع التانية: LineSeries، ColumnSeries، CandlestickSeries، StepLineSeries.",
+       "why": "لأن نفس المعاملات بتشتغل مع أنواع مختلفة — الفرق في الكلاس بس.",
+       "example": "نفس البيانات على خط وعمود في نفس الشارت.",
+       "trap": "لو استخدمت نفس الـ name للاتنين، الـ legend هيبقى ملغبط."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "var my_data_series_2 = chart.series.push(am5xy.ColumnSeries.new(root, data_params));"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 52,
+     "title_ar": "الخطوة ١٠: النقاط وسُمك الخط",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "إضافة bullets للخط بس: دايرة نصف قطرها ٦ ولونها نفس لون السلسلة (my_data_series_1.get('fill'))، وسُمك الخط ٣.",
+       "why": "لأن النقاط بتبيّن إن فيه قيم فعلية عند كل تاريخ، مش خط تقريبي.",
+       "example": "fill: my_data_series_1.get('fill') — النقطة بنفس لون الخط."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_1.bullets.push(function (root) {",
+        "  return am5.Bullet.new(root, {",
+        "    sprite: am5.Circle.new(root, { radius: 6, fill: my_data_series_1.get(\"fill\") })",
+        "  });",
+        "});",
+        "my_data_series_1.strokes.template.set(\"strokeWidth\", 3);"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 53,
+     "title_ar": "الخطوة ١١: ربط البيانات وعرض الشارت",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "ربط مجموعات البيانات (أزواج تاريخ وقيمة) بكل سلسلة، وعرض الخط والعمود مع بعض على نفس المحاور مع أنيميشن. وكل زوج قاموس بمفتاحين date وvalue، والتاريخ بالمللي ثانية (جاهز للاستخدام في amCharts من غير معالجة).",
+       "why": "لأن المللي ثانية هي الصيغة اللي المكتبة بتفهمها للتاريخ.",
+       "example": "series.data.setAll(my_generated_data_1)",
+       "trap": "لو التاريخ نص أو كائن تاريخ، لازم تمرره على processor الأول."
+      },
+      {
+       "type": "term",
+       "t": "Milliseconds",
+       "d": "مللي ثانية: صيغة التاريخ اللي بتفهمها المكتبة (عدد المللي ثانية من ١٩٧٠)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "title_ar": "البيانات والتنسيق والزوم",
+   "range": "٥٤–٧١",
+   "summary_ar": "آخر جزء: تلات طرق لتجهيز التاريخ (مللي ثانية، كائن، نص)، وبعدها تعديلات التنسيق بالكود: لون النقطة وحجمها، سُمك الخط ونوعه، الزوم، وحدة المحور، لون الأعمدة، مسافة الشبكة، وقيمة الأساس — والتكليف الأخير: اعمل legend بنفسك.",
+   "slides": [
+    {
+     "n": 54,
+     "title_ar": "Prepare Test Dataset",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريحة فاصلة بتفتح جزء تجهيز البيانات: تلات صيغ للتاريخ بتتعامل معاها المكتبة.",
+       "why": "لأن أغلب أخطاء الشارت الزمني سببها صيغة التاريخ مش الكود.",
+       "example": "نفس البيانات بثلاث صيغ: أرقام مللي ثانية، كائن Date، ونص."
+      }
+     ]
+    },
+    {
+     "n": 55,
+     "title_ar": "الطريقة ١: التاريخ بالمللي ثانية",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "لو التاريخ أرقام مللي ثانية، بتتربط بالسلسلة مباشرة من غير معالجة.",
+       "why": "لأنها الصيغة الأصلية اللي المكتبة بتفهمها.",
+       "example": "data.push({date: timestamp, value: v}) — خلاص، مفيش processor."
+      },
+      {
+       "type": "term",
+       "t": "Timestamp",
+       "d": "طابع زمني: رقم بيمثّل لحظة معينة بالمللي ثانية من ١٩٧٠."
+      }
+     ]
+    },
+    {
+     "n": 56,
+     "title_ar": "الطريقة ٢: التاريخ ككائن (Object)",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "لو التاريخ كائن Date، لازم تستدعي processor السلسلة عشان تعالجه قبل ما تربط البيانات.",
+       "why": "لأن الكائن مش رقم، والمكتبة محتاجة تحويل.",
+       "example": "series_1.data.processor = am5.DataProcessor.new(root, {dateFields: ['date'], dateFormat: 'yyyy-MM-dd'})",
+       "trap": "من غير processor، النقط مش هتترسم على المحور الزمني صح."
+      },
+      {
+       "type": "term",
+       "t": "DataProcessor",
+       "d": "معالج بيانات: بيحوّل الحقول (زي النص) لصيغة المكتبة قبل الرسم."
+      }
+     ]
+    },
+    {
+     "n": 57,
+     "title_ar": "الطريقة ٣: التاريخ كنص",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "لو التاريخ نص، لازم تحدد dateFormat في الـ processor عشان يتقرا صح.",
+       "why": "لأن صيغة النص لازم تطابق اللي في البيانات (سنة-شهر-يوم).",
+       "example": "dateFormat: 'yyyy-MM-dd' للنص 2026-01-05.",
+       "trap": "اختلاف الصيغة (dd/MM مقابل MM/dd) بيقلب التواريخ."
+      },
+      {
+       "type": "term",
+       "t": "dateFormat",
+       "d": "صيغة التاريخ: نمط قراءة النص كتاريخ."
+      }
+     ]
+    },
+    {
+     "n": 58,
+     "title_ar": "الطريقة ٤: بيانات فئوية",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "لو البيانات فئوية، لازم تغيّر نوع المحور X لـ CategoryAxis بـ categoryField بدل DateAxis.",
+       "why": "لأن الفئات مش تواريخ، والمحور لازم يعرضها كتسميات مرتّبة.",
+       "example": "am5xy.CategoryAxis.new(root, {renderer: ..., categoryField: 'category'})",
+       "trap": "نسيان تغيير نوع المحور بيخلي الشارت فاضي أو مش منطقي."
+      },
+      {
+       "type": "term",
+       "t": "CategoryAxis",
+       "d": "محور فئات: بيعرض تسميات نصية بدل أرقام أو تواريخ."
+      }
+     ]
+    },
+    {
+     "n": 59,
+     "title_ar": "الشارت النهائي",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "شريحة بتعرض الشارت النهائي بعد كل الخطوات.",
+       "why": "لأنها نقطة المقارنة: كل التعديلات اللي بعدها بتتقاس عليها.",
+       "example": "خط بنقاط + أعمدة على نفس المحاور."
+      }
+     ]
+    },
+    {
+     "n": 60,
+     "title_ar": "تغيير لون النقطة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "تغيير fill في الـ Circle لـ am5.color('#ff0000').",
+       "why": "لأن اللون هنا بيتحدد بالكود مباشرة، مش من الثيم.",
+       "example": "fill: am5.color('#ff0000') — أحمر."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_1.bullets.push(function (root) {",
+        "  return am5.Bullet.new(root, {",
+        "    sprite: am5.Circle.new(root, { radius: 6, fill: am5.color(\"#ff0000\") })",
+        "  });",
+        "});"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 61,
+     "title_ar": "تغيير حجم النقطة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "نفس الكود بس radius = 9 بدل 6.",
+       "why": "لأن الحجم خاصية preattentive — فتكبير النقط بيبرزها، بس بيقلل الدقة في التقدير.",
+       "example": "radius: 9",
+       "trap": "نقط كبيرة أوي بتحوّل الشارت لسحابة مش خط."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_1.bullets.push(function (root) {",
+        "  return am5.Bullet.new(root, {",
+        "    sprite: am5.Circle.new(root, { radius: 9, fill: am5.color(\"#ff0000\") })",
+        "  });",
+        "});"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 62,
+     "title_ar": "تغيير سُمك الخط",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "setAll({'strokeWidth': 6}) على قوالب الـ strokes.",
+       "why": "لأن سُمك الخط بيحدد بروزه مقارنة بخطوط تانية في نفس الشارت.",
+       "example": "strokeWidth: 6",
+       "trap": "خط سميك أوي بيغطي على النقط."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_1.strokes.template.setAll({\"strokeWidth\": 6});"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 63,
+     "title_ar": "تغيير نمط الخط",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "strokeDasharray: [6, 3, 2] — نمط متقطّع (٦ ثم فراغ ٣ ثم ٢).",
+       "why": "لأن النمط المتقطّع بيفرّق بين خطين من غير ما تستخدم لون مختلف — مفيد جدًا لعمى الألوان.",
+       "example": "خط متصل وخط متقطّع في نفس الشارت."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_1.strokes.template.setAll({\"strokeWidth\": 3, strokeDasharray: [6, 3, 2]});"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 64,
+     "title_ar": "الزوم: أقل وحدة يوم",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "لما تحدد baseInterval بوحدة day وعدد ١، الزوم بيبقى على مستوى اليوم.",
+       "why": "لأن أقل وحدة في المحور بتحدد أقل مستوى تفصيل ممكن توصل له بالزوم.",
+       "example": "baseInterval: {timeUnit: 'day', count: 1}"
+      }
+     ]
+    },
+    {
+     "n": 65,
+     "title_ar": "مقارنة: قبل الزوم وبعده",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "مقارنة بين الشارت من غير زوم (كل الفترة) وبعد الزوم (فترة أقصر بتفاصيل أعلى).",
+       "why": "لأن الزوم بيحل تعارض «شوف كل حاجة» و«شوف التفاصيل».",
+       "example": "نفس البيانات: نظرة عامة مقابل تفاصيل أسبوع."
+      }
+     ]
+    },
+    {
+     "n": 66,
+     "title_ar": "تغيير وحدة المحور لشهر",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "تغيير baseInterval لـ timeUnit: 'month' وعدد ١ — أقل وحدة شهر.",
+       "why": "لأن البيانات الشهرية مش محتاجة تفصيل يومي، والوحدة الأكبر بتخلي المحور أنضف.",
+       "example": "baseInterval: {timeUnit: 'month', count: 1}",
+       "trap": "لو الوحدة أصغر من بياناتك، المحور بيتزحم بتواريخ مكررة."
+      }
+     ]
+    },
+    {
+     "n": 67,
+     "title_ar": "تغيير لون الأعمدة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "my_data_series_2.set('fill', am5.color(0x0000ff)) — أزرق.",
+       "why": "لأن لون السلسلة بيتغير من بره الـ params، بعد إنشاء السلسلة.",
+       "example": "fill أزرق للأعمدة، والخط بلون تاني — تمييز واضح بين السلسلتين."
+      },
+      {
+       "type": "code",
+       "lines": [
+        "my_data_series_2.set(\"fill\", am5.color(0x0000ff));   // set series color to blue"
+       ]
+      }
+     ]
+    },
+    {
+     "n": 68,
+     "title_ar": "تغيير مسافة الشبكة",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "minGridDistance: 5 بدل 30 في AxisRendererX.",
+       "why": "لأن المسافة بتحدد كام خط شبكة/تسمية بتظهر على المحور — صغيرة = تسميات أكتر.",
+       "example": "minGridDistance: 5 = تفاصيل أكتر على المحور.",
+       "trap": "تسميات كتير بتبقى متراكبة وغير مقروءة."
+      }
+     ]
+    },
+    {
+     "n": 69,
+     "title_ar": "قيمة أساس محور Y",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "baseValue: 100 في معاملات المحور Y — بيحدد من فين الأعمدة تبدأ.",
+       "why": "لأن قيمة الأساس بتغيّر معنى الطول: عمود من ١٠٠ لـ ١٢٠ بيبان قصير، رغم إن الفرق ٢٠٪.",
+       "example": "baseValue: 100",
+       "trap": "قيمة أساس مش صفر بتكبّر الفروق بصريًا — لازم تبقى واضحة للمستخدم."
+      },
+      {
+       "type": "term",
+       "t": "baseValue",
+       "d": "قيمة الأساس: النقطة اللي المحور بيبدأ منها (الافتراضي صفر)."
+      }
+     ]
+    },
+    {
+     "n": 70,
+     "title_ar": "التكليف: اعمل Legend",
+     "blocks": [
+      {
+       "type": "explain",
+       "what": "المحاضرة بتسيبها تمرين: اعمل legend للشارت يوضّح Series_1 وSeries_2.",
+       "why": "لأن من غير legend القارئ مش عارف الخط والأعمدة معناهم إيه.",
+       "example": "legend فيه اسم السلسلتين بلونهم.",
+       "trap": "الـ legend بلونين من غير أسماء بيبقى عديم الفايدة."
+      },
+      {
+       "type": "note",
+       "text": "ده آخر تمرين في المحاضرة — والمفروض تعمله بنفسك بالكود: legend في amCharts بيتعمل بـ am5.Legend وبيتمرر له data: chart.series.values."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "p6",
+  "title_ar": "بناء XY Chart خطوة بخطوة",
+  "range": "٤٠–٥٣",
+  "summary_ar": "أهم جزء عملي في المحاضرة: من ملف HTML وCSS، لإنشاء root وchart ومحاور وcursor وscrollbar، لسلسلة خط وسلسلة عمود على نفس المحاور. الكود هنا هو كود الشرائح نفسه.",
+  "slides": [
+    {
+      "n": 40,
+      "title_ar": "المثال: بناء XY Chart",
+      "blocks": [
+        { "type": "explain",
+          "what": "المحاضرة بتبني XY chart كامل في الصفحة، بخط وعمود على نفس المحاور.",
+          "why": "لأن المثال ده بيجمع كل المكوّنات اللي هتتشرح: محاور، cursor، scrollbar، سلاسل، وبيانات.",
+          "example": "النتيجة النهائية: شارت تفاعلي فيه خط ونقاط وأعمدة." }
+      ]
+    },
+    {
+      "n": 41,
+      "title_ar": "عناصر XY Chart",
+      "blocks": [
+        { "type": "explain",
+          "what": "عناصر الشارت اللي لازم تاخدها في الحسبان في الكود: محور Y للقيم، محور X للتواريخ، خط، أعمدة، bullets، cursor، tooltip، وscroll bar.",
+          "why": "لأن كل عنصر بيتظبط بمعاملاته، ومكانه في الكود بيحدد ترتيب الرسم.",
+          "example": "المحور X نوعه Date، والمحور Y نوعه Value." },
+        { "type": "term", "t": "Cursor", "d": "مؤشر: خط عمودي/أفقي بيتحرك مع الماوس وبيوضّح القيمة عند الموضع." },
+        { "type": "term", "t": "Bullet", "d": "نقطة/علامة بتتحط على نقاط السلسلة (زي دايرة على كل قيمة)." }
+      ]
+    },
+    {
+      "n": 42,
+      "title_ar": "الخطوة ١: ملف HTML",
+      "blocks": [
+        { "type": "explain",
+          "what": "ملف HTML فيه العنوان، رابط CSS، div اسمه chartdiv، وروابط ملفات amCharts (index.js وthemes/Animated.js وxy.js وغيرها) وبعدها ملف الكود بتاعك.",
+          "why": "لأن ترتيب الـ script مهم: ملفات المكتبة لازم تتحمّل قبل ملف الكود بتاعك.",
+          "example": "index.js ثم Animated.js ثم xy.js ثم my_xy-chart.js.",
+          "trap": "لو حطيت ملفك قبل المكتبة، هتطلع أخطاء لأن الكلاسات لسه مش موجودة." },
+        { "type": "code", "lines": [
+          "<html>",
+          " <head>",
+          "  <meta charset=\"UTF-8\" />",
+          "  <title>Bar Chart Example</title>",
+          "  <link rel=\"stylesheet\" href=\".../my_xy-chart/index.css\" />",
+          " </head>",
+          " <body>",
+          "  <h1>Bar Chart Example - DSAI 203</h1>",
+          "  <div id=\"chartdiv\"></div>",
+          "  <script src=\".../amcharts5/index.js\"></script>",
+          "  <script src=\".../amcharts5/themes/Animated.js\"></script>",
+          "  <script src=\".../amcharts5/xy.js\"></script>",
+          "  <script src=\".../my_xy-chart/my_xy-chart.js\"></script>",
+          " </body>",
+          "</html>"
+        ] }
+      ]
+    },
+    {
+      "n": 43,
+      "title_ar": "الخطوة ٢: ملف CSS",
+      "blocks": [
+        { "type": "explain",
+          "what": "ملف CSS بيحدد خط الصفحة (وهو معتمد على النظام)، وpadding وmargin صفر، وخلفية بيضا، و#chartdiv بعرض ١٠٠٪ وارتفاع ٨٠vh.",
+          "why": "لأن الارتفاع هو اللي بيدي الشارت مساحة يترسم فيها — من غيره مش هيبان.",
+          "example": "#chartdiv { width: 100%; height: 80vh; }",
+          "trap": "نسيان height على الحاوية = شارت مش ظاهر، وهو أشهر خطأ." },
+        { "type": "code", "lines": [
+          "body {",
+          "  font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif;",
+          "  padding: 0;",
+          "  margin: 0;",
+          "  background-color: #ffffff;",
+          "}",
+          "",
+          "#chartdiv {",
+          "  width: 100%;",
+          "  height: 80vh;",
+          "}"
+        ] }
+      ]
+    },
+    {
+      "n": 44,
+      "title_ar": "الخطوة ٣: root والشارت",
+      "blocks": [
+        { "type": "explain",
+          "what": "[١] إنشاء عنصر root (وهو اللي بيتمرر لأي new() وقت إنشاء أي instance). [٢] إنشاء XY chart ودفعه في حاوية root مع إعدادات panX/panY/wheelX/wheelY.",
+          "why": "لأن root هو جذر الشجرة اللي كل العناصر بتتولد منه؛ ومن غيره مفيش رسم.",
+          "example": "wheelX: 'panX' معناها عجلة الماوس بتحرّك أفقي، وwheelY: 'zoomX' بتزوم أفقي.",
+          "trap": "نسيان تمرير root لـ new() بيمنع الرسم." },
+        { "type": "code", "lines": [
+          "// [1] Create root element",
+          "var root = am5.Root.new(\"chartdiv\");",
+          "",
+          "// [2] Create XY chart",
+          "var chart = root.container.children.push(",
+          "  am5xy.XYChart.new(root, {",
+          "    panX: false, panY: false,",
+          "    wheelX: \"panX\", wheelY: \"zoomX\"",
+          "  })",
+          ");"
+        ] }
+      ]
+    },
+    {
+      "n": 45,
+      "title_ar": "الخطوة ٤: معاملات المحور X (تاريخ)",
+      "blocks": [
+        { "type": "explain",
+          "what": "معاملات المحور X: maxDeviation = 0، baseInterval بوحدة day وعدد ١، renderer من نوع AxisRendererX بمسافة شبكة ٣٠، وtooltip.",
+          "why": "لأن baseInterval هو اللي بيقول للمكتبة إن أقل وحدة زمنية هي اليوم — وده اللي بيحدد شكل الزوم.",
+          "example": "baseInterval: { timeUnit: 'day', count: 1 } — أقل وحدة يوم.",
+          "trap": "لو الوحدة مش مطابقة للبيانات (شهر مع بيانات يومية)، المحور هيبقى مش دقيق." },
+        { "type": "code", "lines": [
+          "var X_Axis_parameters = {",
+          "  maxDeviation: 0,",
+          "  baseInterval: { timeUnit: \"day\", count: 1 },",
+          "  renderer: am5xy.AxisRendererX.new(root, { minGridDistance: 30 }),",
+          "  tooltip: am5.Tooltip.new(root, {})",
+          "};"
+        ] }
+      ]
+    },
+    {
+      "n": 46,
+      "title_ar": "الخطوة ٥: إنشاء المحورين",
+      "blocks": [
+        { "type": "explain",
+          "what": "إنشاء المحور X من نوع DateAxis ودفعه في chart.xAxes، والمحور Y من نوع ValueAxis بمعاملات بسيطة.",
+          "why": "لأن نوع المحور بيحدد نوع البيانات المقبولة: DateAxis للتواريخ، ValueAxis للأرقام.",
+          "example": "chart.xAxes.push(am5xy.DateAxis.new(root, X_Axis_parameters))",
+          "trap": "استخدام ValueAxis للتواريخ بيخلي المحور يتعامل معها كأرقام مش كزمن." },
+        { "type": "code", "lines": [
+          "var Designed_xAxis = chart.xAxes.push(am5xy.DateAxis.new(root, X_Axis_parameters));",
+          "",
+          "var Designed_yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, Y_Axis_parameters));"
+        ] }
+      ]
+    },
+    {
+      "n": 47,
+      "title_ar": "الخطوة ٦: الـ Cursor",
+      "blocks": [
+        { "type": "explain",
+          "what": "إنشاء cursor بـ behavior: 'zoomX'، وإخفاء الخط الرأسي بخطأ cursor.lineY.set('visible', false). والسلوكيات الممكنة: zoomX، zoomY، zoomXY، selectX، selectY، selectXY — والـ select معناها اختيار من غير زوم.",
+          "why": "لأن الـ cursor هو اللي بيخلي المستخدم يقرا قيمة عند موضع معيّن بالماوس.",
+          "example": "behavior: 'zoomX' = التحديد بيزوم على المحور الأفقي." },
+        { "type": "code", "lines": [
+          "var cursor_parameters = { behavior: \"zoomX\" };",
+          "var cursor = chart.set(\"cursor\", am5xy.XYCursor.new(root, cursor_parameters));",
+          "cursor.lineY.set(\"visible\", false);   // Cursor is a vertical line"
+        ] }
+      ]
+    },
+    {
+      "n": 48,
+      "title_ar": "الخطوة ٧: الـ Scrollbar",
+      "blocks": [
+        { "type": "explain",
+          "what": "شريط تمرير بـ orientation: 'horizontal' على المحور X.",
+          "why": "لأن لما البيانات كتير، الـ scrollbar بيسمح تشوف نافذة زمنية وتتحرك فيها.",
+          "example": "chart.set('scrollbarX', am5.Scrollbar.new(root, {orientation:'horizontal'}))",
+          "trap": "شريط رأسي على محور X بيبقى مش منطقي — الاتجاه لازم يطابق المحور." },
+        { "type": "code", "lines": [
+          "var Scrollbar_parameters = { orientation: \"horizontal\" };",
+          "chart.set(\"scrollbarX\", am5.Scrollbar.new(root, Scrollbar_parameters));"
+        ] }
+      ]
+    },
+    {
+      "n": 49,
+      "title_ar": "تجهيز بيانات الاختبار",
+      "blocks": [
+        { "type": "explain",
+          "what": "البيانات بتتخزن كقاموس بالشكل {'date': xxx, 'value': yyy}، والمفاتيح هي date للمحور X وvalue للمحور Y. وتُجهّز بـ JavaScript: عدد مناسب من الأزواج (زي ٣٠ زوج)، وفيه طرق كتير لتوليد التاريخ.",
+          "why": "لأن أسماء المفاتيح لازم تطابق xField وyField في السلسلة.",
+          "example": "{ date: 20260101, value: 45 }",
+          "trap": "لو المفاتيح مختلفة، السلسلة هتترسم فاضية." },
+        { "type": "term", "t": "Dataset", "d": "مجموعة البيانات: مصفوفة أزواج (تاريخ، قيمة) بتتمرر للسلسلة." }
+      ]
+    },
+    {
+      "n": 50,
+      "title_ar": "الخطوة ٨: سلسلة الخط",
+      "blocks": [
+        { "type": "explain",
+          "what": "تعريف Series_1 كـ LineSeries: name، xAxis وyAxis المحددين، xField: 'date'، yField: 'value'، وtooltip بـ labelText: '{valueY}'.",
+          "why": "لأن xField وyField هما الربط بين البيانات والمحاور.",
+          "example": "tooltip: am5.Tooltip.new(root, {labelText: '{valueY}'}) — بيعرض قيمة Y مش X." },
+        { "type": "code", "lines": [
+          "data_params = {",
+          "  name: \"Series\",",
+          "  xAxis: Designed_xAxis,",
+          "  yAxis: Designed_yAxis,",
+          "  valueXField: \"date\",",
+          "  valueYField: \"value\",",
+          "  tooltip: am5.Tooltip.new(root, { labelText: \"{valueY}\" })",
+          "};",
+          "var my_data_series_1 = chart.series.push(am5xy.LineSeries.new(root, data_params));"
+        ] }
+      ]
+    },
+    {
+      "n": 51,
+      "title_ar": "الخطوة ٩: سلسلة العمود",
+      "blocks": [
+        { "type": "explain",
+          "what": "تعريف Series_2 كـ ColumnSeries بنفس data_params. والأنواع التانية: LineSeries، ColumnSeries، CandlestickSeries، StepLineSeries.",
+          "why": "لأن نفس المعاملات بتشتغل مع أنواع مختلفة — الفرق في الكلاس بس.",
+          "example": "نفس البيانات على خط وعمود في نفس الشارت.",
+          "trap": "لو استخدمت نفس الـ name للاتنين، الـ legend هيبقى ملغبط." },
+        { "type": "code", "lines": [
+          "var my_data_series_2 = chart.series.push(am5xy.ColumnSeries.new(root, data_params));"
+        ] }
+      ]
+    },
+    {
+      "n": 52,
+      "title_ar": "الخطوة ١٠: النقاط وسُمك الخط",
+      "blocks": [
+        { "type": "explain",
+          "what": "إضافة bullets للخط بس: دايرة نصف قطرها ٦ ولونها نفس لون السلسلة (my_data_series_1.get('fill'))، وسُمك الخط ٣.",
+          "why": "لأن النقاط بتبيّن إن فيه قيم فعلية عند كل تاريخ، مش خط تقريبي.",
+          "example": "fill: my_data_series_1.get('fill') — النقطة بنفس لون الخط." },
+        { "type": "code", "lines": [
+          "my_data_series_1.bullets.push(function (root) {",
+          "  return am5.Bullet.new(root, {",
+          "    sprite: am5.Circle.new(root, { radius: 6, fill: my_data_series_1.get(\"fill\") })",
+          "  });",
+          "});",
+          "my_data_series_1.strokes.template.set(\"strokeWidth\", 3);"
+        ] }
+      ]
+    },
+    {
+      "n": 53,
+      "title_ar": "الخطوة ١١: ربط البيانات وعرض الشارت",
+      "blocks": [
+        { "type": "explain",
+          "what": "ربط مجموعات البيانات (أزواج تاريخ وقيمة) بكل سلسلة، وعرض الخط والعمود مع بعض على نفس المحاور مع أنيميشن. وكل زوج قاموس بمفتاحين date وvalue، والتاريخ بالمللي ثانية (جاهز للاستخدام في amCharts من غير معالجة).",
+          "why": "لأن المللي ثانية هي الصيغة اللي المكتبة بتفهمها للتاريخ.",
+          "example": "series.data.setAll(my_generated_data_1)",
+          "trap": "لو التاريخ نص أو كائن تاريخ، لازم تمرره على processor الأول." },
+        { "type": "term", "t": "Milliseconds", "d": "مللي ثانية: صيغة التاريخ اللي بتفهمها المكتبة (عدد المللي ثانية من ١٩٧٠)." }
+      ]
+    }
+  ]
+}
