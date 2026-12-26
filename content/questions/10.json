@@ -339,6 +339,18 @@
    "why": "شريحة ٧–١٠: γ أصغر بتفتّح أكتر؛ والزيادة في التفتيح بتقلل التباين."
   },
   {
+   "type": "mcq",
+   "q": "تحويل Gamma بـγ = 1 وc = 1 بيدي:",
+   "options": [
+    "s = r، أي بدون تغيير",
+    "صورة سالبة",
+    "صورة باهتة",
+    "حواف حادة"
+   ],
+   "answer": "A",
+   "why": "شريحة ٧: s = c r^γ، وبـc = 1 وγ = 1 يبقى s = r."
+  },
+  {
    "type": "blank",
    "q": "Image enhancement changes pixel values to improve the ……… of the image.",
    "a": "contrast",
