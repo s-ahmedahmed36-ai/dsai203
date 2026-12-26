@@ -232,17 +232,6 @@ function renderLecture(course, lec, data, qdata) {
       <h1>${esc(data.title_ar)}</h1>
       <div class="en-title">${esc(data.title_en || "")}</div>
       <p class="lede">${esc(data.subtitle_ar || "")}</p>
-      ${data.film ? `<div class="film-hero">
-        <div class="film-badge">فيلم المحاضرة · شوفها الأول</div>
-        <div class="film-wrap">
-          <video class="film-video" controls preload="metadata" playsinline poster="${esc(data.film_poster || "")}" src="${esc(data.film)}"></video>
-          <button class="film-play" type="button" aria-label="شغّل الفيلم"><span>▶</span> شغّل الفيلم</button>
-        </div>
-        <div class="film-foot">
-          <span>المحاضرة كاملة بالصوت، فصل ورا فصل — كل فصل بيقف على رقم شفته بيتغيّر، وبعده غلطة شائعة، وبعده وقفة.</span>
-          <a class="btn btn-ghost" href="${esc(data.film)}" download>نزّل الفيلم (MP4)</a>
-        </div>
-      </div>` : ""}
       <div class="lec-meta">
         <span>${num(data.stats.slides)} شريحة</span><span class="sep">·</span>
         <span>${num(data.stats.parts)} أجزاء</span><span class="sep">·</span>

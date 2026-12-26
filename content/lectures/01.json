@@ -1352,9 +1352,5 @@
     }
    ]
   }
- ],
- "film": "assets/film/L01.mp4",
- "film_poster": "assets/film/L01.jpg",
- "film_chapters": 8,
- "film_minutes": 9
+ ]
 }
