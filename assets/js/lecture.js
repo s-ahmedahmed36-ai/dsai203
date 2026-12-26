@@ -129,14 +129,25 @@ function questionsHTML(q) {
     (groups[t] || groups.open).push(item);
   });
 
+  const shuffleQ = (it, seed) => {
+    const idx = (it.options || []).map((_, i) => i);
+    let s = 0; const key = String(it.q || "") + "|" + seed;
+    for (let i = 0; i < key.length; i++) s = (s * 31 + key.charCodeAt(i)) >>> 0;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    const orig = Math.max(0, String(it.answer || "A").charCodeAt(0) - 65);
+    const pos = Math.max(0, idx.indexOf(orig));
+    return { opts: idx.map((i) => it.options[i]), ans: String.fromCharCode(65 + pos) };
+  };
   const mcqHTML = groups.mcq.map((it) => {
     n++;
-    const opts = (it.options || []).map((o, i) =>
-      `<li class="opt${String.fromCharCode(65 + i) === it.answer ? " right" : ""}"><b>${String.fromCharCode(65 + i)}</b> ${prose(o)}</li>`).join("");
+    const sh = shuffleQ(it, n);
+    const opts = sh.opts.map((o, i) =>
+      `<li class="opt${String.fromCharCode(65 + i) === sh.ans ? " right" : ""}"><b>${String.fromCharCode(65 + i)}</b> ${prose(o)}</li>`).join("");
     return `<details class="qa qa-mcq">
       <summary><span class="qnum">${num(n)}</span>${prose(it.q)}</summary>
       <ol class="opts">${opts}</ol>
-      <div class="qa-a"><span class="qa-label">الإجابة ${esc(it.answer || "")}${it.why ? " — ليه" : ""}</span>${it.why ? `<p>${prose(it.why)}</p>` : ""}</div>
+      <div class="qa-a"><span class="qa-label">الإجابة ${esc(sh.ans)}${it.why ? " — ليه" : ""}</span>${it.why ? `<p>${prose(it.why)}</p>` : ""}</div>
     </details>`;
   }).join("");
 

@@ -199,6 +199,16 @@ function doc(course, d, q) {
       ${p.slides.map(slide).join("")}
     </section>`).join("");
 
+  const shuffleQ = (it, seed) => {
+    const idx = (it.options || []).map((_, i) => i);
+    let s = 0; const key = String(it.q || "") + "|" + seed;
+    for (let i = 0; i < key.length; i++) s = (s * 31 + key.charCodeAt(i)) >>> 0;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    const orig = Math.max(0, String(it.answer || "A").charCodeAt(0) - 65);
+    const pos = Math.max(0, idx.indexOf(orig));
+    return { opts: idx.map((i) => it.options[i]), ans: String.fromCharCode(65 + pos) };
+  };
   const qsec = (q && q.questions && q.questions.length) ? `
     <section class="part">
       <div class="part-range">أسئلة</div>
@@ -207,8 +217,8 @@ function doc(course, d, q) {
       ${q.questions.map((it, i) => {
         if (it.type === "mcq") {
           return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p>
-            <ol class="opts">${(it.options || []).map((o, k) => `<li class="${String.fromCharCode(65 + k) === it.answer ? "right" : ""}"><b>${String.fromCharCode(65 + k)}</b> ${P(o)}</li>`).join("")}</ol>
-            <p class="qa-a"><b>الإجابة ${esc(it.answer || "")}:</b> ${P(it.why || "")}</p></div>`;
+            ${(() => { const sh = shuffleQ(it, i + 1); return `<ol class="opts">${sh.opts.map((o, k) => `<li class="${String.fromCharCode(65 + k) === sh.ans ? "right" : ""}"><b>${String.fromCharCode(65 + k)}</b> ${P(o)}</li>`).join("")}</ol>
+            <p class="qa-a"><b>الإجابة ${sh.ans}:</b> ${P(it.why || "")}</p>`; })()}</div>`;
         }
         if (it.type === "blank") {
           return `<div class="qa"><p class="qq"><b>${num(i + 1)}.</b> ${P(it.q)}</p><p class="qa-a"><b>الإجابة:</b> ${P(it.a)}</p></div>`;
